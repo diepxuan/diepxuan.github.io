@@ -68,3 +68,7 @@ MEMORY.md
 /tmp/
 /workspace/
 /output/
+
+
+# Cache sitemap crawler (tải lại mỗi lần chạy, không commit)
+automation/crawl/sitemap/

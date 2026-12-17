@@ -10,6 +10,7 @@
   <url><loc>https://docs.diepxuan.com/documents/README.html</loc></url>
   <url><loc>https://docs.diepxuan.com/documents/README_DOCUMENTS.html</loc></url>
   <url><loc>https://docs.diepxuan.com/documents/TASK_AUTOMATION_RESTORE.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/documents/TASK_CRAWL_LEGAL_AUTOMATION.html</loc></url>
   <url><loc>https://docs.diepxuan.com/documents/TASK_OCR_FREE_MODEL.html</loc></url>
   <url><loc>https://docs.diepxuan.com/documents/review-log/2026-06-28-review-lan-22.html</loc></url>
   <url><loc>https://docs.diepxuan.com/linux/proxmox/osd/zfs/2024/10/25/proxmox-osd-zfs.html</loc></url>
@@ -115,6 +116,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-sach-xa-hoi/nguoi-khuyet-tat/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-sach-xa-hoi/phong-chong-mai-dam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-sach-xa-hoi/uu-dai-nguoi-co-cong-voi-cach-mang/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/chua-phan-loai/441-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chung-khoan/nghi-dinh-200-2026-nd-cp-chao-ban-giao-dich-trai-phieu-doanh-nghiep.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/297-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/298-2026-nd-cp.html</loc></url>
@@ -389,6 +391,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/thong-tu-03-2026-tt-bng-phan-cap-tham-quyen-chung-nhan-lanh-su.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu-hanh-chinh/thong-tu-09-2026-tt-bnv.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/19-2026-tt-bnv/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/35-2026-tt-bnv.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/thong-tu-06-2026-tt-bnv-sua-doi-tt-10-2025-chuc-nang-so-noi-vu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/thong-tu-16-2026-tt-bnv-danh-muc-san-pham-hang-hoa-rui-ro-trung-binh-va-cao/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-nong-thon/</loc></url>

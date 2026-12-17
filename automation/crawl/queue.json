@@ -1,0 +1,513 @@
+{
+ "schema_version": 1,
+ "entries": [
+  {
+   "docid": "220693",
+   "so_hieu": "49/2026/NQ-CP",
+   "so_hieu_norm": "49/2026/NQCP",
+   "issue_date": "16/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:47:16",
+   "output": "van-ban/chua-phan-loai/49-2026-nq-cp.md"
+  },
+  {
+   "docid": "220683",
+   "so_hieu": "442/2026/NĐ-CP",
+   "so_hieu_norm": "442/2026/NDCP",
+   "issue_date": "15/12/2026",
+   "stage": "discover",
+   "status": "blocked",
+   "attempts": 0,
+   "last_crawl": null,
+   "note": "khong thay URL trong sitemap luatvietnam"
+  },
+  {
+   "docid": "220716",
+   "so_hieu": "109/2026/QĐ-UBND",
+   "so_hieu_norm": "109/2026/QDUBND",
+   "issue_date": "15/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:47:32",
+   "output": "van-ban/chua-phan-loai/109-2026-qd-ubnd.md"
+  },
+  {
+   "docid": "220704",
+   "so_hieu": "81/2026/TT-BCT",
+   "so_hieu_norm": "81/2026/TTBCT",
+   "issue_date": "15/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:47:33",
+   "output": "van-ban/cong-thuong/81-2026-tt-bct.md"
+  },
+  {
+   "docid": "220681",
+   "so_hieu": "56/2026/QĐ-TTg",
+   "so_hieu_norm": "56/2026/QDTTG",
+   "issue_date": "15/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:47:35",
+   "output": "van-ban/chinh-phu/56-2026-qd-ttg.md"
+  },
+  {
+   "docid": "220698",
+   "so_hieu": "35/2026/TT-BNV",
+   "so_hieu_norm": "35/2026/TTBNV",
+   "issue_date": "15/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:49:08",
+   "output": "van-ban/noi-vu/35-2026-tt-bnv.md"
+  },
+  {
+   "docid": "220682",
+   "so_hieu": "441/2026/NĐ-CP",
+   "so_hieu_norm": "441/2026/NDCP",
+   "issue_date": "14/12/2026",
+   "stage": "gate",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": "2026-12-18T00:49:10",
+   "output": "van-ban/chua-phan-loai/441-2026-nd-cp.md"
+  },
+  {
+   "docid": "220689",
+   "so_hieu": "89/2026/TT-BXD",
+   "so_hieu_norm": "89/2026/TTBXD",
+   "issue_date": "14/12/2026",
+   "stage": "discover",
+   "status": "blocked",
+   "attempts": 0,
+   "last_crawl": null,
+   "note": "khong thay URL trong sitemap luatvietnam"
+  },
+  {
+   "docid": "220647",
+   "so_hieu": "440/2026/NĐ-CP",
+   "so_hieu_norm": "440/2026/NDCP",
+   "issue_date": "13/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220690",
+   "so_hieu": "179/2026/TT-BTC",
+   "so_hieu_norm": "179/2026/TTBTC",
+   "issue_date": "12/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220580",
+   "so_hieu": "439/2026/NĐ-CP",
+   "so_hieu_norm": "439/2026/NDCP",
+   "issue_date": "11/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220631",
+   "so_hieu": "81/2026/TT-BNNMT",
+   "so_hieu_norm": "81/2026/TTBNNMT",
+   "issue_date": "11/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220603",
+   "so_hieu": "55/2026/QĐ-TTg",
+   "so_hieu_norm": "55/2026/QDTTG",
+   "issue_date": "11/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220616",
+   "so_hieu": "177/2026/TT-BTC",
+   "so_hieu_norm": "177/2026/TTBTC",
+   "issue_date": "10/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220636",
+   "so_hieu": "176/2026/TT-BTC",
+   "so_hieu_norm": "176/2026/TTBTC",
+   "issue_date": "10/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220615",
+   "so_hieu": "175/2026/TT-BTC",
+   "so_hieu_norm": "175/2026/TTBTC",
+   "issue_date": "09/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220567",
+   "so_hieu": "88/2026/TT-BXD",
+   "so_hieu_norm": "88/2026/TTBXD",
+   "issue_date": "09/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220562",
+   "so_hieu": "59/2026/TT-NHNN",
+   "so_hieu_norm": "59/2026/TTNHNN",
+   "issue_date": "09/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220557",
+   "so_hieu": "438/2026/NĐ-CP",
+   "so_hieu_norm": "438/2026/NDCP",
+   "issue_date": "08/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220551",
+   "so_hieu": "437/2026/NĐ-CP",
+   "so_hieu_norm": "437/2026/NDCP",
+   "issue_date": "08/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220555",
+   "so_hieu": "221/2026/TT-BQP",
+   "so_hieu_norm": "221/2026/TTBQP",
+   "issue_date": "08/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220714",
+   "so_hieu": "80/2026/TT-BNNMT",
+   "so_hieu_norm": "80/2026/TTBNNMT",
+   "issue_date": "08/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220553",
+   "so_hieu": "29/2026/TT-BVHTTDL",
+   "so_hieu_norm": "29/2026/TTBVHTTDL",
+   "issue_date": "08/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220546",
+   "so_hieu": "436/2026/NĐ-CР",
+   "so_hieu_norm": "436/2026/NDCP",
+   "issue_date": "05/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220529",
+   "so_hieu": "435/2026/NĐ-CP",
+   "so_hieu_norm": "435/2026/NDCP",
+   "issue_date": "05/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220541",
+   "so_hieu": "434/2026/NĐ-CР",
+   "so_hieu_norm": "434/2026/NDCP",
+   "issue_date": "04/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220530",
+   "so_hieu": "21/2026/TT-BTP",
+   "so_hieu_norm": "21/2026/TTBTP",
+   "issue_date": "04/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220540",
+   "so_hieu": "433/2026/NĐ-CP",
+   "so_hieu_norm": "433/2026/NDCP",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220566",
+   "so_hieu": "87/2026/TT-BXD",
+   "so_hieu_norm": "87/2026/TTBXD",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220565",
+   "so_hieu": "86/2026/TT-BXD",
+   "so_hieu_norm": "86/2026/TTBXD",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220606",
+   "so_hieu": "65/2026/L-CTN",
+   "so_hieu_norm": "65/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220605",
+   "so_hieu": "64/2026/L-CTN",
+   "so_hieu_norm": "64/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220604",
+   "so_hieu": "61/2026/L-CTN",
+   "so_hieu_norm": "61/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220626",
+   "so_hieu": "60/2026/L-CTN",
+   "so_hieu_norm": "60/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220602",
+   "so_hieu": "59/2026/L-CTN",
+   "so_hieu_norm": "59/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220625",
+   "so_hieu": "58/2026/L-CTN",
+   "so_hieu_norm": "58/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220624",
+   "so_hieu": "57/2026/L-CTN",
+   "so_hieu_norm": "57/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220601",
+   "so_hieu": "54/2026/L-CTN",
+   "so_hieu_norm": "54/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220623",
+   "so_hieu": "53/2026/L-CTN",
+   "so_hieu_norm": "53/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220622",
+   "so_hieu": "52/2026/L-CTN",
+   "so_hieu_norm": "52/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220621",
+   "so_hieu": "51/2026/L-CTN",
+   "so_hieu_norm": "51/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220600",
+   "so_hieu": "50/2026/L-CTN",
+   "so_hieu_norm": "50/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220620",
+   "so_hieu": "49/2026/L-CTN",
+   "so_hieu_norm": "49/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220599",
+   "so_hieu": "48/2026/L-CTN",
+   "so_hieu_norm": "48/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220598",
+   "so_hieu": "47/2026/L-CTN",
+   "so_hieu_norm": "47/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220619",
+   "so_hieu": "46/2026/L-CTN",
+   "so_hieu_norm": "46/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220597",
+   "so_hieu": "45/2026/L-CTN",
+   "so_hieu_norm": "45/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220596",
+   "so_hieu": "44/2026/L-CTN",
+   "so_hieu_norm": "44/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220595",
+   "so_hieu": "43/2026/L-CTN",
+   "so_hieu_norm": "43/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220594",
+   "so_hieu": "41/2026/L-CTN",
+   "so_hieu_norm": "41/2026/LCTN",
+   "issue_date": "03/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  }
+ ]
+}
