@@ -127,7 +127,7 @@ def build_content(fm, title, sections):
 def main():
     """Main refactor workflow."""
     # Get list of files from error list
-    error_file = Path('/tmp/vanban_errors.txt')
+    error_file = Path(__file__).resolve().parent.parent / 'tmp' / 'vanban_errors.txt'
     if not error_file.exists():
         print("Error list not found!")
         return
@@ -185,10 +185,10 @@ def main():
     
     # Write failed list
     if failed:
-        with open('/tmp/vanban_failed.txt', 'w') as f:
+        with open(Path(__file__).resolve().parent.parent / 'tmp' / 'vanban_failed.txt', 'w') as f:
             for f_path in failed:
                 f.write(f"{f_path}\n")
-        print(f"\nFailed files logged to /tmp/vanban_failed.txt ({len(failed)} files)")
+        print(f"\nFailed files logged to tmp/vanban_failed.txt ({len(failed)} files)")
     
     print(f"\nDone! {len(md_files) - len(failed)} succeeded, {len(failed)} failed")
 

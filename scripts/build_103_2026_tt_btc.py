@@ -4,7 +4,7 @@ Build script: Extract and format Thông tư 103/2026/TT-BTC
 Source: luatvietnam.vn HTML (slug 441176)
 Date: 2026-08-05
 
-Input: /tmp/luatvietnam-103.html (downloaded with curl + Cloudflare bypass)
+Input: tmp/luatvietnam-103.html (hoac truyen duong dan qua argv[1])
 Output: van-ban/tai-chinh/103-2026-tt-btc-huong-dan-co-phan-hoa-dnnn.md
 
 Usage:
@@ -16,7 +16,8 @@ import sys
 from pathlib import Path
 from bs4 import BeautifulSoup
 
-HTML_SOURCE = "/tmp/luatvietnam-103.html"
+REPO = Path(__file__).resolve().parent.parent
+HTML_SOURCE = sys.argv[1] if len(sys.argv) > 1 else str(REPO / "tmp" / "luatvietnam-103.html")
 OUTPUT = Path(__file__).resolve().parent.parent / "van-ban" / "tai-chinh" / "103-2026-tt-btc-huong-dan-co-phan-hoa-dnnn.md"
 
 

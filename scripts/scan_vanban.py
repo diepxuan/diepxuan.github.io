@@ -260,10 +260,12 @@ def main():
         "root_files_list": root_files
     }
     
-    with open("/tmp/vanban_scan.json", "w", encoding="utf-8") as f:
+    out_path = Path(__file__).resolve().parent.parent / "tmp" / "vanban_scan.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    with open(out_path, "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
     
-    print(f"\nĐã ghi kết quả vào /tmp/vanban_scan.json")
+    print(f"\nĐã ghi kết quả vào {out_path}")
     
     # Print sample of each category
     for cat, label in [("can_xoa", "CẦN XOÁ"), ("can_cap_nhat", "CẦN CẬP NHẬT"), ("can_bo_sung", "CẦN BỔ SUNG")]:

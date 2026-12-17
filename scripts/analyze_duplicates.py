@@ -94,11 +94,14 @@ def md5_of(path: Path) -> str:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json")
+    ap.add_argument("--audit-file", default=str(Path(__file__).resolve().parent.parent / "tmp" / "audit-pending.json"),
+                    help="duong dan file audit JSON (mac dinh .tmp/audit-pending.json trong repo)")
     args = ap.parse_args()
 
-    audit_file = Path("/tmp/audit-pending.json")
+    audit_file = Path(args.audit_file)
     if not audit_file.exists():
-        print("Chay scripts/audit_vanban_quality.py --pending-only --json /tmp/audit-pending.json truoc")
+        print(f"Khong tim thay {audit_file}. Chay truoc: "
+              f"scripts/audit_vanban_quality.py --pending-only --json {audit_file}")
         return 1
     groups = json.loads(audit_file.read_text(encoding="utf-8"))["duplicates"]
 
