@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Scan toàn bộ file .md trong van-ban/ và phân loại chất lượng."""
 
+from pathlib import Path
 import os
 import re
 import json
 
-VAN_BAN_DIR = "/root/.openclaw/workspace/projects/github-io/van-ban"
+VAN_BAN_DIR = str(Path(__file__).resolve().parent.parent / "van-ban")
 
 results = {
     "can_xoa": [],

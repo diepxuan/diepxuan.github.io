@@ -51,7 +51,7 @@ python scripts/crawl-legal-documents.py
 
 ### 1. Chạy thủ công
 ```bash
-cd /root/.openclaw/workspace/projects/github-io
+cd /data/github-io
 python scripts/crawl-legal-documents.py
 ```
 

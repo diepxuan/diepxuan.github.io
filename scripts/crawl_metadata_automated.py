@@ -4,6 +4,7 @@ Crawl metadata từ vanban.chinhphu.vn tự động cho các file van-ban/.
 Dùng Brave Search API để tìm docid, sau đó scrape metadata.
 """
 
+from pathlib import Path
 import os
 import re
 import sys
@@ -12,16 +13,9 @@ import urllib.parse
 import subprocess
 import time
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(WORKSPACE, "van-ban")
 LOG_ENTRIES = []
-
-
-def run_brave_search(query):
-    """Search dùng Brave Search API qua openclaw CLI."""
-    cmd = f"openclaw web search --query '{urllib.parse.quote(query)}' --count 3 2>/dev/null"
-    result = subprocess.run(cmd, shell=True, capture_output=True, text=True, timeout=15)
-    return result.stdout
 
 
 def extract_docid_from_search(query):

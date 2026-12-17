@@ -13,7 +13,7 @@ import urllib.request
 import urllib.parse
 from pathlib import Path
 
-BASE_DIR = "/root/.openclaw/workspace/projects/github-io"
+BASE_DIR = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(BASE_DIR, "van-ban")
 LOG_FILE = os.path.join(BASE_DIR, "scripts", "metadata_crawl_log.md")
 

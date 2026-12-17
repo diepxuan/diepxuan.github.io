@@ -4,15 +4,15 @@ Script tự động thêm bảng THÔNG TIN VĂN BẢN cho tất cả file van-b
 - Files có số hiệu cụ thể: tìm metadata qua web search
 - Files compilation/index: "Đang cập nhật" + URL tra cứu
 """
+from pathlib import Path
 import os
 import re
 import sys
 import json
-import subprocess
 import time
 
-VANBAN_DIR = "/root/.openclaw/workspace/projects/github-io/van-ban"
-LOG_FILE = "/root/.openclaw/workspace/projects/github-io/scripts/metadata_update_log.md"
+VANBAN_DIR = str(Path(__file__).resolve().parent.parent / "van-ban")
+LOG_FILE = str(Path(__file__).resolve().parent.parent / "scripts" / "metadata_update_log.md")
 BATCH_SIZE = 50
 
 # Files đã có bảng (list from command)
@@ -74,17 +74,6 @@ def build_vbpl_search(title):
 def build_luatvietnam_search(title):
     """Build luatvietnam search URL"""
     return f"https://luatvietnam.vn/search?q={title.replace(' ', '+')}"
-
-def web_search(query):
-    """Use web_search via openclaw CLI to search"""
-    try:
-        result = subprocess.run(
-            ['openclaw', 'tools', 'web_search', '--query', query, '--count', '3'],
-            capture_output=True, text=True, timeout=15
-        )
-        return result.stdout
-    except:
-        return None
 
 def search_metadata(title, filename):
     """Try to find metadata for a document using web search"""

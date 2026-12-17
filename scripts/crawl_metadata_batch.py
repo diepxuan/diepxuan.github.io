@@ -4,6 +4,7 @@ Crawl metadata từ vanban.chinhphu.vn cho các file van-ban/ còn lại.
 Tự động hóa: đọc file -> tìm docid -> scrape metadata -> update file -> log.
 """
 
+from pathlib import Path
 import os
 import re
 import sys
@@ -12,7 +13,7 @@ import subprocess
 import time
 import glob
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(WORKSPACE, "van-ban")
 LOG_FILE = os.path.join(WORKSPACE, "scripts", "metadata_crawl_log.md")
 

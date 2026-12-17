@@ -3,9 +3,10 @@
 Batch crawl & update metadata cho van-ban/ files.
 Dùng firecrawl_search để tìm docid, firecrawl_scrape để lấy metadata, edit để update file.
 """
+from pathlib import Path
 import os, re, sys, json, time, urllib.parse
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(WORKSPACE, "van-ban")
 LOG_FILE = os.path.join(WORKSPACE, "scripts", "metadata_crawl_log.md")
 

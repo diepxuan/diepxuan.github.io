@@ -2,6 +2,7 @@
 """Refactor van-ban files using Firecrawl API to fetch content.
 Reads empty/errored files and fills in content from legal sources."""
 
+from pathlib import Path
 import json
 import os
 import subprocess
@@ -11,7 +12,7 @@ import time
 
 REMAINING_FILE = "/tmp/vanban_remaining2.txt"
 FAILED_FILE = "/tmp/vanban_failed.txt"
-VAN_BAN_ROOT = "/root/.openclaw/workspace/projects/github-io"
+VAN_BAN_ROOT = str(Path(__file__).resolve().parent.parent)
 
 # Common legal search mappings
 SEARCH_MAPPINGS = {

@@ -3,6 +3,7 @@
 Test HTML to Markdown conversion với một vài file đầu tiên
 """
 
+from pathlib import Path
 import os
 import re
 import mysql.connector
@@ -85,7 +86,7 @@ def html_to_markdown_simple(html_content):
 
 def test_conversion():
     """Test conversion với 5 file đầu tiên"""
-    demuc_dir = '/root/.openclaw/workspace/projects/github-io/van-ban/crawled/BoPhapDienDienTu/demuc'
+    demuc_dir = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'van-ban', 'crawled', 'BoPhapDienDienTu', 'demuc')
     
     if not os.path.exists(demuc_dir):
         print(f"✗ Thư mục không tồn tại: {demuc_dir}")

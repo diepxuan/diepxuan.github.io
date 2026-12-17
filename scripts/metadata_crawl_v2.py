@@ -4,6 +4,7 @@ Crawl metadata từ vanban.chinhphu.vn cho các file van-ban/ còn lại.
 Dùng requests + BeautifulSoup với session để search và scrape.
 """
 
+from pathlib import Path
 import os
 import re
 import sys
@@ -14,7 +15,7 @@ import urllib.parse
 import requests
 from bs4 import BeautifulSoup
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(WORKSPACE, "van-ban")
 LOG_FILE = os.path.join(WORKSPACE, "scripts", "metadata_crawl_log.md")
 

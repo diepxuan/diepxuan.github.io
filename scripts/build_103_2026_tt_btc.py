@@ -17,7 +17,7 @@ from pathlib import Path
 from bs4 import BeautifulSoup
 
 HTML_SOURCE = "/tmp/luatvietnam-103.html"
-OUTPUT = Path("/root/.openclaw/workspace/projects/github-io/van-ban/tai-chinh/103-2026-tt-btc-huong-dan-co-phan-hoa-dnnn.md")
+OUTPUT = Path(__file__).resolve().parent.parent / "van-ban" / "tai-chinh" / "103-2026-tt-btc-huong-dan-co-phan-hoa-dnnn.md"
 
 
 def extract_document(html_path):
