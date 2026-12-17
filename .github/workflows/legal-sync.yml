@@ -96,8 +96,12 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "Không có thay đổi — bỏ qua PR."
+          # Chỉ tạo PR khi có thay đổi NỘI DUNG (van-ban/ hoặc documents/).
+          # Thay đổi state/queue (automation/) mà không có nội dung mới -> bỏ qua,
+          # tránh PR rỗng: discovery idempotent nhờ khớp số hiệu với van-ban/,
+          # không phụ thuộc seen_docids.
+          if [ -z "$(git status --porcelain -- van-ban documents)" ]; then
+            echo "Không có văn bản mới — bỏ qua PR (state không commit)."
             exit 0
           fi
           BRANCH="crawl/legal-$(date +%Y%m%d-%H%M)"
