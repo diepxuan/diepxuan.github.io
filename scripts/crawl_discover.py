@@ -34,6 +34,13 @@ DETAIL_URL = "https://vanban.chinhphu.vn/?pageid=27160&docid={}"
 AUTOMATION = ROOT / "automation" / "crawl"
 QUEUE_FILE = AUTOMATION / "queue.json"
 STATE_FILE = AUTOMATION / "state.json"
+SITEMAP_DIR = AUTOMATION / "sitemap"
+
+# luatvietnam: WAF chan UA ngan ("Mozilla/5.0" -> 403), can UA day du.
+LV_UA = ("Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 "
+         "(KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36")
+LV_SITEMAPS = [f"document{i}" for i in range(1, 6)]
+LV_SITEMAP_URL = "https://luatvietnam.vn/sitemap_document{}.xml"
 
 
 def fetch(url: str, timeout: int = 30) -> str:
@@ -60,10 +67,17 @@ def parse_list(page_html: str) -> list[dict]:
     )
     out = []
     for docid, code, date in rows:
+        raw_code = html_mod.unescape(code).strip()
+        # vanban.chinhphu.vn co ban tra Cyrillic (Р U+0420) trong so hieu ->
+        # chuan hoa de hien thi va so khop, tranh 2 file cho cung van ban.
+        clean_code = raw_code.translate(str.maketrans({
+            "\u0420": "P", "\u0421": "C", "\u041d": "H", "\u0422": "T",
+            "\u0423": "Y", "\u0410": "A", "\u0412": "B", "\u0415": "E",
+        })).replace("\u00d0", "D")
         out.append({
             "docid": docid.strip(),
-            "so_hieu": html_mod.unescape(code).strip(),
-            "so_hieu_norm": norm_code(html_mod.unescape(code)),
+            "so_hieu": clean_code,
+            "so_hieu_norm": norm_code(clean_code),
             "issue_date": date.strip(),
         })
     # Xoa trung docid trong cung trang
@@ -75,6 +89,52 @@ def parse_list(page_html: str) -> list[dict]:
         seen.add(r["docid"])
         uniq.append(r)
     return uniq
+
+
+def lv_fetch(url: str, timeout: int = 45) -> str:
+    req = urllib.request.Request(url, headers={
+        "User-Agent": LV_UA,
+        "Accept-Language": "vi-VN,vi;q=0.9",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
+    })
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def lv_sitemap_urls(name: str) -> list[str]:
+    """Doc sitemap luatvietnam (cache trong automation/crawl/sitemap/)."""
+    SITEMAP_DIR.mkdir(parents=True, exist_ok=True)
+    cache = SITEMAP_DIR / f"{name}.xml"
+    if not cache.exists():
+        cache.write_text(lv_fetch(LV_SITEMAP_URL.format(name[8:] if name.startswith("document") else name)),
+                        encoding="utf-8")
+    xml = cache.read_text(encoding="utf-8", errors="ignore")
+    return re.findall(r"<loc>\s*(https?://[^<\s]+)\s*</loc>", xml)
+
+
+def lv_doc_code(url: str) -> tuple[str, str] | None:
+    """URL -> ('57-2026-qh16', '57/2026/QH16').
+
+    Ten file dang: nghi-quyet-57-2026-qh16-dau-tu-...-460693-d1.html
+    """
+    fn = url.rsplit("/", 1)[-1]
+    m = re.match(
+        r"^(nghi-dinh|nghi-quyet|thong-tu|quyet-dinh|luat|phap-lenh|chi-thi|lenh|cong-van)"
+        r"-(\d+)-(\d{4})-(.+?)-(\d+)-d\d+\.html$", fn)
+    if not m:
+        return None
+    _typ, num, year, rest, _vid = m.groups()
+    toks = rest.split("-")
+    for take in (2, 1, 3):
+        cand = "-".join(toks[:take]).lower()
+        if re.fullmatch(r"(nq|nd|tt|qd)-[a-z]{2,6}|qh\d{1,2}", cand):
+            return f"{num}-{year}-{cand}", f"{num}/{year}/{cand.upper()}"
+    return None
+
+
+def existing_slugs() -> set[str]:
+    """Tap stem file da co trong van-ban/ (179-2026-tt-btc)."""
+    return {p.stem for p in (ROOT / "van-ban").rglob("*.md")}
 
 
 def existing_codes() -> set[str]:
@@ -103,6 +163,8 @@ def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--json", help="ghi ket qua ra file")
+    ap.add_argument("--backfill", action="store_true",
+                    help="nap them van ban con thieu tu sitemap luatvietnam (documentN)")
     args = ap.parse_args()
 
     page = fetch(LIST_URL)
@@ -122,6 +184,42 @@ def main() -> int:
         if r["so_hieu_norm"] in have:
             continue  # da co file trong van-ban/
         fresh.append(r)
+
+    # --- Backfill tu sitemap luatvietnam -------------------------------------
+    # Listing vanban.chinhphu.vn chi tra 50 hang trang dau -> khong bao gio phu
+    # duoc backlog. Sitemap luatvietnam (document1..385, sort giam dan theo id)
+    # la danh muc day du hon; dung no de nap lai nhung van ban bi bo lot.
+    backfill = 0
+    if args.backfill:
+        stems = existing_slugs()
+        seen_codes = {e.get("so_hieu_norm") for e in queue.get("entries", [])}
+        for name in LV_SITEMAPS:
+            try:
+                urls = lv_sitemap_urls(name)
+            except Exception as ex:
+                print(f"  [backfill] loi sitemap {name}: {ex}")
+                continue
+            for u in urls:
+                if not u.endswith("-d1.html"):
+                    continue
+                parsed = lv_doc_code(u)
+                if not parsed:
+                    continue
+                slug, code = parsed
+                if slug in stems:
+                    continue
+                norm = norm_code(code)
+                if norm in seen_codes:
+                    continue
+                seen_codes.add(norm)
+                queue["entries"].append({
+                    "docid": "", "so_hieu": code, "so_hieu_norm": norm,
+                    "issue_date": "", "nguon_url": u,
+                    "stage": "discover", "status": "queued", "attempts": 0,
+                    "last_crawl": None,
+                })
+                backfill += 1
+        print(f"Backfill tu sitemap: {backfill} van ban moi")
 
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     print(f"Listing: {len(rows)} van ban | da thay: {len(seen)} | moi: {len(fresh)}")
@@ -158,6 +256,7 @@ def main() -> int:
         "listing_rows": len(rows),
         "queued": len(queue["entries"]),
         "seen": len(state["seen_docids"]),
+        "backfill": backfill,
     }
 
     QUEUE_FILE.write_text(json.dumps(queue, ensure_ascii=False, indent=1), encoding="utf-8")
