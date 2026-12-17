@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
 """Batch fix remaining broken van-ban markdown files."""
 
+from pathlib import Path
 import json
 import os
 import subprocess
 import re
 import sys
 
-VAN_BAN = "/root/.openclaw/workspace/projects/github-io/van-ban"
+VAN_BAN = str(Path(__file__).resolve().parent.parent / "van-ban")
 
 FILES = [
     {

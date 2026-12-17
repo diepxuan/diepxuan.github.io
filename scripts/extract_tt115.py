@@ -15,8 +15,8 @@ from pathlib import Path
 from datetime import date
 from bs4 import BeautifulSoup, NavigableString, Tag
 
-HTML_FILE = "/root/.openclaw/workspace/projects/github-io/tmp/discovery-v58/442577.html"
-OUTPUT_DIR = Path("/root/.openclaw/workspace/projects/github-io/van-ban/tai-chinh")
+HTML_FILE = str(Path(__file__).resolve().parent.parent / "tmp" / "discovery-v58" / "442577.html")
+OUTPUT_DIR = Path(__file__).resolve().parent.parent / "van-ban" / "tai-chinh"
 OUTPUT_FILE = OUTPUT_DIR / "115-2026-tt-btc-quan-ly-tai-san-cong-la-cong-vien-cay-xanh.md"
 
 def extract_content_html(soup, raw_html):

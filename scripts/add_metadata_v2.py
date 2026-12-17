@@ -2,12 +2,13 @@
 """
 Script v2 - Bổ sung metadata + URL nguồn cho BẢNG THÔNG TIN VĂN BẢN
 """
+from pathlib import Path
 import os
 import re
 import sys
 
-VANBAN_DIR = "/root/.openclaw/workspace/projects/github-io/van-ban"
-LOG_FILE = "/root/.openclaw/workspace/projects/github-io/scripts/metadata_update_log.md"
+VANBAN_DIR = str(Path(__file__).resolve().parent.parent / "van-ban")
+LOG_FILE = str(Path(__file__).resolve().parent.parent / "scripts" / "metadata_update_log.md")
 
 def extract_title(filepath):
     """Extract title from YAML front matter"""

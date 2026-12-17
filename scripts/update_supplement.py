@@ -8,9 +8,10 @@ Giữ nguyên front matter, thay body bằng chuẩn:
   ## VĂN BẢN [full text]
 """
 
+from pathlib import Path
 import subprocess, os, re, datetime
 
-REPO = "/root/.openclaw/workspace/projects/github-io"
+REPO = str(Path(__file__).resolve().parent.parent)
 
 # ---- FILE PATHS ----
 FILES_16 = [

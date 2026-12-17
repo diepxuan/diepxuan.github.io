@@ -43,7 +43,7 @@ Sửa script `generate_vanban.py` để bổ sung nội dung điều khoản khi
 - **Content coverage**: 95.3% (72,749/76,303 trong database)
 
 ### Output directories:
-- **Main output**: `/root/.openclaw/workspace/projects/github-io/van-ban/`
+- **Main output**: `van-ban/`
 - **Topic pages**: `an-ninh-quoc-gia.md`, `bao-hiem.md`, ...
 - **Subtopic directories**: `an-ninh-quoc-gia/`, `bao-hiem/`, ...
 - **Index page**: `index.md` (main website index)

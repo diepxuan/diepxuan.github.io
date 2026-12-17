@@ -152,11 +152,11 @@ def get_subtopic_content(subtopic_id):
   - `de_muc_markdown` (Markdown, 140/306 records)
 
 ### Source Files
-- **Location**: `/root/.openclaw/workspace/projects/github-io/van-ban/crawled/BoPhapDienDienTu/demuc/`
+- **Location**: `van-ban/crawled/BoPhapDienDienTu/`
 - **Total**: 306 HTML files
 
 ### Scripts
-- **Location**: `/root/.openclaw/workspace/projects/github-io/scripts/`
+- **Location**: `scripts/`
 - **Key files**: `import_demuc_batch.py`, `test_markdown_conversion.py`
 
 ---

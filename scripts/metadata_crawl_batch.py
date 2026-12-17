@@ -13,7 +13,7 @@ import urllib.parse
 from bs4 import BeautifulSoup
 from pathlib import Path
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN_DIR = os.path.join(WORKSPACE, "van-ban")
 LOG_FILE = os.path.join(WORKSPACE, "scripts", "metadata_crawl_log.md")
 

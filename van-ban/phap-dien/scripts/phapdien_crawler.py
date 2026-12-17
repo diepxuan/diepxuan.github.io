@@ -343,7 +343,7 @@ class PhapDienCrawler:
 
 def main():
     # Kiểm tra thư mục dữ liệu
-    data_dir = "/root/.openclaw/workspace/BoPhapDienDienTu"
+    data_dir = str(Path(__file__).resolve().parents[2] / "crawled" / "BoPhapDienDienTu")
     
     if not os.path.exists(data_dir):
         print(f"Không tìm thấy thư mục dữ liệu: {data_dir}")
@@ -361,7 +361,7 @@ def main():
     crawler.analyze_hierarchy()
     
     # Xuất ra Markdown
-    output_dir = "/root/.openclaw/workspace/BoPhapDienDienTu/markdown_output"
+    output_dir = str(Path(__file__).resolve().parents[2] / "crawled" / "BoPhapDienDienTu" / "markdown_output")
     crawler.export_to_markdown(output_dir)
     
     print("\n" + "="*60)

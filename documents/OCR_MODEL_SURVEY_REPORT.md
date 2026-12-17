@@ -109,23 +109,6 @@ Khác biệt chỉ là chuẩn hoá dấu (`hóa`/`hoá`), markdown (`**Điều`
 
 ### 3.2. Cấu hình cần thêm
 
-Trong `openclaw.json` (provider `9router`), bổ sung 3 model:
-
-```json
-{
-  "id": "glm-5.3-flash-free",
-  "name": "GLM 5.3 Flash (OCR, free, vision+pdf)"
-},
-{
-  "id": "mimo-v2.6-flash-free",
-  "name": "MiMo v2.6 Flash (OCR, free, vision)"
-},
-{
-  "id": "llmfree-tier",
-  "name": "LLM Free Tier (OCR, free, vision, 1M ctx)"
-}
-```
-
 Trong DSH profile (`/root/.dsh/profiles/web/cordis.patch.yml`), mục `llm-pi-ai.providers.ninerouter.models`:
 
 ```yaml

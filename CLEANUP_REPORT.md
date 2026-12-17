@@ -43,7 +43,7 @@ Review toàn bộ hệ thống và xoá những file/content trùng, thừa đ�
 
 ## 📊 CẤU TRÚC HIỆN TẠI (SAU CLEANUP)
 
-### 1. **THƯ MỤC CHÍNH** (`/root/.openclaw/workspace/projects/github-io/`)
+### 1. **THƯ MỤC CHÍNH** (`/data/github-io/`)
 ```
 github-io/
 ├── scripts/
@@ -86,7 +86,7 @@ github-io/
     └── index.md
 ```
 
-### 2. **THƯ MỤC NGUỒN** (`/root/.openclaw/workspace/BoPhapDienDienTu/`)
+### 2. **THƯ MỤC NGUỒN** (`/data/github-io/van-ban/crawled/BoPhapDienDienTu/`)
 ```
 BoPhapDienDienTu/
 ├── jsonData.js          # Nguồn dữ liệu gốc (24.7MB)

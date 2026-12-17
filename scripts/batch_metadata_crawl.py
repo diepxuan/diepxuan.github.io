@@ -6,7 +6,7 @@ Dùng Brave Search API để tìm docid, scrape metadata, update file.
 import os, re, sys, time, json, subprocess, urllib.parse
 from pathlib import Path
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 VAN_BAN = os.path.join(WORKSPACE, "van-ban")
 LOG_FILE = os.path.join(WORKSPACE, "scripts", "metadata_crawl_log.md")
 

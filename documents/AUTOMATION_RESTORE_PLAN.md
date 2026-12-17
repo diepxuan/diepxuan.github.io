@@ -3,7 +3,8 @@
 Phương án khôi phục automation cho workspace github-io.
 Trạng thái: **ĐANG CHỜ SẾP DUYỆT** — không có thay đổi hệ thống nào được thực hiện.
 
-Ngày lập: 2026-11-12. Người lập: Bot.
+Ngày lập: 2026-11-12. Cập nhật: 2026-12-17 — bỏ phương án gateway cũ theo yêu cầu Sếp.
+Người lập: Bot.
 
 ---
 
@@ -11,9 +12,6 @@ Ngày lập: 2026-11-12. Người lập: Bot.
 
 | Hạng mục | Giá trị |
 |---|---|
-| openclaw gateway | Đã gỡ package 2026-11-05, service `disabled` |
-| File cấu hình `~/.openclaw/openclaw.json` | Còn nguyên (9.5KB) |
-| Dữ liệu `~/.openclaw` | Còn nguyên (~8 GB: workspace, agents, memory, credentials) |
 | Cron job `crawl-vanban` | Không còn chạy. Lần chạy OK cuối: 2026-09-15 13:18 |
 | Hermes cron | `hermes cron list` → "No scheduled jobs" |
 | systemd timer | Không có timer nào cho github-io |
@@ -25,51 +23,25 @@ Ngày lập: 2026-11-12. Người lập: Bot.
 
 ---
 
-## 2. Nguyên nhân gốc (bằng chứng cũ)
+## 2. Bối cảnh
 
-Ghi nhận trong `memory/2026-11-05.md`:
+Automation trước đây chạy qua một gateway đã bị gỡ khỏi máy ngày 2026-11-05.
 
-1. `agents.list[github-io].model.primary = 9router/openclaw-free`.
-2. Provider `9router` chỉ khai báo model `openclaw-coder`, `openclaw-data`; trong khi danh sách model thực tế của API **không có** cả 3 model `openclaw-*` (kiểm tra lại 2026-11-12: 114 model, **0 model tên `openclaw-*`**; có `llmcoder`).
-3. Hệ quả: mọi run đều `FailoverError: The selected model was not found by the provider`.
-4. Cron `crawl-vanban` ghi nhận `consecutive_errors = 1174`.
+Nguyên nhân dừng: model cấu hình trên provider `9router` không tồn tại — API trả 114 model,
+không có model nào khớp tên đã cấu hình. Mọi run đều `FailoverError: The selected model
+was not found by the provider`, cron ghi `consecutive_errors = 1174`.
 
-Đây là lỗi cấu hình, không phải lỗi nội dung. Sửa đúng một trường là hết.
+Đây là lỗi cấu hình, không phải lỗi nội dung. phương án cũ đã được loại bỏ; chỉ còn hai
+lựa chọn dưới đây.
 
 ---
 
-## 3. Ba phương án
+## 3. Hai phương án
 
-### Phương án A — Khôi phục OpenClaw (đường cũ)
+### Phương án 1 — Hermes cron (khuyến nghị)
 
-Cài lại `openclaw`, sửa `ExecStart` cho đúng version, sửa `model.primary` sang model tồn tại.
-
-```bash
-export PATH=/root/.nvm/versions/node/v26.13.0/bin:$PATH
-pnpm add -g openclaw@2026.10.10
-sed -i 's#openclaw@2026\.6\.8#openclaw@2026.10.10#' ~/.config/systemd/user/openclaw-gateway.service
-systemctl --user daemon-reload
-systemctl --user enable --now openclaw-gateway.service
-```
-
-Sau đó sửa `~/.openclaw/openclaw.json`:
-
-```json
-"agents": { "list": [ { "id": "github-io", "model": { "primary": "9router/llmcoder" } } ] }
-```
-
-| Ưu điểm | Nhược điểm |
-|---|---|
-| Giữ nguyên toàn bộ hành vi cũ (HEARTBEAT.md, định nghĩa sub-agent, memory search) | Cài lại 353 package; unit file đang trỏ version sai là lỗi đã biết |
-| Không phải viết lại quy trình heartbeat | Phụ thuộc package bên thứ ba đã bị gỡ vì sự cố |
-| | Bot Telegram `8579372032` đang bị Hermes chiếm token — phải xử lý trước |
-| | Rủi ro lặp lại sự cố 2026-11-05 (apt remove kéo theo node) |
-
-Rủi ro: **cao**. Đã một lần gây sự cố hệ thống.
-
-### Phương án B — Chuyển sang Hermes cron (khuyến nghị)
-
-Hermes gateway đang chạy sẵn (PID 444, `gateway_state: running`, Telegram connected). Chỉ cần tạo job định kỳ.
+Hermes gateway đang chạy sẵn (PID 444, `gateway_state: running`, Telegram connected).
+Chỉ cần tạo job định kỳ.
 
 ```bash
 hermes cron create "every 2h" \
@@ -97,12 +69,12 @@ usage: hermes cron create [-h] [--name NAME] [--deliver DELIVER]
 |---|---|
 | Không cài thêm package; dùng runtime đang chạy | Phải map lại logic HEARTBEAT.md sang prompt của Hermes |
 | Không đụng tới node/systemd | Khác engine so với lịch sử commit trước đây |
-| Tách khỏi lỗi model `openclaw-*` | Cần kiểm chứng skills/tools tương đương (spawn sub-agent, git, ocr) |
+| Không phụ thuộc gateway cũ | Cần kiểm chứng skills/tools tương đương (spawn sub-agent, git, ocr) |
 | Có sẵn cơ chế kanban dispatch (`dispatch_in_gateway: true`) | |
 
 Rủi ro: **trung bình**, nhưng có thể kiểm chứng từng bước.
 
-### Phương án C — Cron hệ thống gọi DSH headless (đơn giản nhất)
+### Phương án 2 — Cron hệ thống gọi DSH headless (đơn giản nhất)
 
 Dùng `crontab` gọi `dsh headless` mỗi 30 phút.
 
@@ -123,20 +95,20 @@ Rủi ro: **thấp** về hệ thống, nhưng chất lượng vận hành thấ
 
 ## 4. So sánh
 
-| Tiêu chí | A — OpenClaw | B — Hermes cron | C — DSH + crontab |
-|---|---|---|---|
-| Công sức triển khai | Cao | Trung bình | Thấp |
-| Rủi ro hệ thống | Cao | Trung bình | Thấp |
-| Continuity giữa các lần chạy | Có | Có | Không |
-| Chống chạy chồng | Có | Có | Không |
-| Khôi phục đúng hành vi cũ | Hoàn toàn | Gần đúng | Khác |
-| Phụ thuộc mới | openclaw@2026.10.10 | Không | Không |
+| Tiêu chí | 1 — Hermes cron | 2 — DSH + crontab |
+|---|---|---|
+| Công sức triển khai | Trung bình | Thấp |
+| Rủi ro hệ thống | Trung bình | Thấp |
+| Continuity giữa các lần chạy | Có | Không |
+| Chống chạy chồng | Có | Không |
+| Khôi phục đúng hành vi cũ | Gần đúng | Khác |
+| Phụ thuộc mới | Không | Không |
 
-**Khuyến nghị: Phương án B**, có phương án C làm bước đệm.
+**Khuyến nghị: Phương án 1**, có phương án 2 làm bước đệm.
 
 ---
 
-## 5. Kế hoạch triển khai đề xuất (Phương án B)
+## 5. Kế hoạch triển khai đề xuất (Phương án 1)
 
 ### Bước 0 — Kiểm chứng trước khi đổi (không thay đổi hệ thống)
 
@@ -166,8 +138,8 @@ Rủi ro: **thấp** về hệ thống, nhưng chất lượng vận hành thấ
 
 ## 6. Việc cần Sếp quyết
 
-1. Chọn phương án nào trong A / B / C.
-2. Nếu chọn B: có đồng ý chạy thử thủ công 1 lượt trước khi tạo cron không.
+1. Chọn phương án nào trong 1 / 2.
+2. Nếu chọn 1: có đồng ý chạy thử thủ công 1 lượt trước khi tạo cron không.
 3. Interval khởi điểm: 2h (đề xuất) hay giữ 30m như cũ.
 4. Mức tự chủ: bot được tự push + tạo PR như trước, hay chỉ commit local để Sếp review.
 
@@ -175,6 +147,5 @@ Rủi ro: **thấp** về hệ thống, nhưng chất lượng vận hành thấ
 
 ## 7. Ghi chú kỹ thuật
 
-- `9router` test tại 2026-11-12: endpoint `http://10.0.0.101:3000/v1/models` trả 114 model, không có model `openclaw-*`. Có `llmcoder`, `nvidia`, `llmfree`.
-- Nếu sau này bật lại OpenClaw, phải sửa `model.primary` trước khi start, nếu không sẽ lặp lại đúng lỗi cũ.
+- `9router` test tại 2026-11-12: endpoint `http://10.0.0.101:3000/v1/models` trả 114 model; các model cấu hình cũ không tồn tại.
 - `/usr/bin/node` đã mất; mọi script dùng `#!/usr/bin/env node` chỉ chạy khi PATH có nvm. `dsh-web.service` đã xử lý đúng bằng cách `source /root/.nvm/nvm.sh`.

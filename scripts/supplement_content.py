@@ -5,10 +5,11 @@ Supplement short-content van-ban/ files with full text from LuatVietnam.
 - Nghị định 04/2015/NĐ-CP (Dân chủ)
 - Nghị định 85/2012/NĐ-CP (Y tế)
 """
+from pathlib import Path
 import re
 import os
 
-WORKSPACE = "/root/.openclaw/workspace/projects/github-io"
+WORKSPACE = str(Path(__file__).resolve().parent.parent)
 
 # ============================================================
 # 1. Raw scraped full-text markdown bodies from LuatVietnam
