@@ -133,13 +133,12 @@ def has_table(filepath):
     return "## THÔNG TIN VĂN BẢN" in content
 
 def main():
-    # Load all files
-    with open("/tmp/vanban_all.txt") as f:
-        all_files = [line.strip() for line in f if line.strip()]
-    
-    with open("/tmp/vanban_has_table.txt") as f:
-        has_table_files = set(line.strip() for line in f if line.strip())
-    
+    # Load all files (tinh tu van-ban, khong phu thuoc file tam ngoai repo)
+    all_files = [str(p) for p in Path(VANBAN_DIR).rglob("*.md")]
+    has_table_files = {
+        str(p) for p in Path(VANBAN_DIR).rglob("*.md")
+        if "## THÔNG TIN VĂN BẢN" in p.read_text(encoding="utf-8", errors="ignore")
+    }
     no_table_files = [f for f in all_files if f not in has_table_files]
     
     status = {

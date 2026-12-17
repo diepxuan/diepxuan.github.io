@@ -87,11 +87,14 @@ def analyze(path: Path) -> dict:
 def main() -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--json")
+    ap.add_argument("--audit-file", default=str(Path(__file__).resolve().parent.parent / "tmp" / "audit-pending.json"),
+                    help="duong dan file audit JSON (mac dinh .tmp/audit-pending.json trong repo)")
     ap.add_argument("--threshold", type=float, default=0.98,
                     help="do phu toi thieu de cho phep xoa ban kia")
     args = ap.parse_args()
 
-    groups = json.loads(Path("/tmp/audit-pending.json").read_text(encoding="utf-8"))["duplicates"]
+    audit_file = Path(args.audit_file)
+    groups = json.loads(audit_file.read_text(encoding="utf-8"))["duplicates"]
     decisions = {}
     need_merge = []
 

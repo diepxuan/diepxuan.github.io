@@ -23,7 +23,9 @@ def search_chinhphu(query):
     print(f"Content length: {len(r.text)}")
     
     # Save HTML for inspection
-    with open('/tmp/search_result.html', 'w') as f:
+    out = __import__('pathlib').Path(__file__).resolve().parent.parent / 'tmp' / 'search_result.html'
+    out.parent.mkdir(parents=True, exist_ok=True)
+    with open(out, 'w') as f:
         f.write(r.text)
     
     soup = BeautifulSoup(r.text, 'html.parser')

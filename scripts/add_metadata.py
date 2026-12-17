@@ -21,10 +21,13 @@ NO_TABLE_FILES = []
 
 def load_files():
     global HAS_TABLE_FILES, NO_TABLE_FILES
-    with open("/tmp/vanban_has_table.txt") as f:
-        HAS_TABLE_FILES = set(line.strip() for line in f if line.strip())
-    with open("/tmp/vanban_all.txt") as f:
-        all_files = [line.strip() for line in f if line.strip()]
+    all_files = []
+    has_table = set()
+    for p in Path(VANBAN_DIR).rglob("*.md"):
+        all_files.append(str(p))
+        if "## THÔNG TIN VĂN BẢN" in p.read_text(encoding="utf-8", errors="ignore"):
+            has_table.add(str(p))
+    HAS_TABLE_FILES = has_table
     NO_TABLE_FILES = [f for f in all_files if f not in HAS_TABLE_FILES]
     
 def extract_title(filepath):

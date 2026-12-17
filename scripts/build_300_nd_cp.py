@@ -4,7 +4,7 @@
 Build van-ban file for Nghi dinh 300/2026/ND-CP (sua doi Nghi dinh 170/2025/ND-CP
 ve tuyen dung, su dung va quan ly cong chuc).
 
-Source HTML: /tmp/300_nd_cp.html (fetched from luatvietnam.vn - can-bo category, slug 442468)
+Source HTML: tmp/300_nd_cp.html (fetched from luatvietnam.vn - can-bo category, slug 442468)
 Run OCR_QUALITY_GATE checks before commit.
 
 Usage:
@@ -14,10 +14,11 @@ Output:
 """
 import re
 import html
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SRC = Path("/tmp/300_nd_cp.html")
+SRC = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "tmp" / "300_nd_cp.html"
 OUT = ROOT / "van-ban" / "can-bo" / "300-2026-nd-cp.md"
 
 

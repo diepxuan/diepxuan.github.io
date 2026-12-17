@@ -10,8 +10,8 @@ import sys
 import re
 import time
 
-REMAINING_FILE = "/tmp/vanban_remaining2.txt"
-FAILED_FILE = "/tmp/vanban_failed.txt"
+REMAINING_FILE = str(Path(__file__).resolve().parent.parent / "tmp" / "vanban_remaining2.txt")
+FAILED_FILE = str(Path(__file__).resolve().parent.parent / "tmp" / "vanban_failed.txt")
 VAN_BAN_ROOT = str(Path(__file__).resolve().parent.parent)
 
 # Common legal search mappings
@@ -132,7 +132,7 @@ def main():
         print(f"  Body length: {len(body)} chars")
         
         # Save info to temp file for next step
-        with open("/tmp/vanban_batch_info.txt", "a") as f:
+        with open(Path(__file__).resolve().parent.parent / "tmp" / "vanban_batch_info.txt", "a") as f:
             f.write(f"{filepath}\t{title}\t{search_query}\t{permalink}\n")
 
 if __name__ == "__main__":
