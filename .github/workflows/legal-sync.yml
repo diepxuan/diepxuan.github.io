@@ -1,0 +1,121 @@
+name: Legal Sync — crawl văn bản pháp luật
+
+# Pipeline crawl tự động:
+#   1. discovery: tìm văn bản mới trên vanban.chinhphu.vn → queue
+#   2. fulltext:  lấy toàn văn từ luatvietnam.vn → van-ban/
+#   3. gate:      kiểm chất lượng (OCR gate + premerge)
+#   4. build:     node scripts/build.mjs (src/ → docs/)
+#   5. check:     node scripts/check.mjs (gate site)
+#   6. PR + merge tự động nếu gate PASS (Sếp đã cấp quyền cho task này)
+
+on:
+  schedule:
+    # Mỗi 3 giờ. Cùng nhịp everon/dreamland để job không chồng nhau.
+    - cron: '0 */3 * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Chế độ chạy'
+        required: false
+        default: 'auto'
+        type: choice
+        options:
+          - auto          # discovery + crawl + PR (mặc định)
+          - discover      # chỉ discovery, không crawl
+          - dry-run       # chạy thử, không tạo PR
+      limit:
+        description: 'Số văn bản crawl mỗi lần'
+        required: false
+        default: '5'
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+# Không chạy chồng nhau. cancel-in-progress: false để không hủy giữa chừng.
+concurrency:
+  group: legal-sync
+  cancel-in-progress: false
+
+jobs:
+  legal-sync:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Discovery — tìm văn bản mới
+        run: python3 scripts/crawl_discover.py
+
+      - name: Fulltext — lấy toàn văn
+        if: ${{ github.event.inputs.mode != 'discover' }}
+        run: python3 scripts/crawl_fulltext.py --limit ${{ github.event.inputs.limit || '5' }}
+
+      - name: Gate — OCR quality
+        if: ${{ github.event.inputs.mode != 'discover' }}
+        run: |
+          # Chỉ quét file mới/sửa trong lần này (baseline cũ còn nợ, xem premerge_check).
+          # git diff --name-only không thấy file untracked -> bổ sung git ls-files -o.
+          { git diff --name-only HEAD -- 'van-ban'; git ls-files -o --exclude-standard -- 'van-ban'; } \
+            | grep -E '\.md$' | sort -u > /tmp/changed.txt || true
+          fail=0
+          while IFS= read -r f; do
+            [ -f "$f" ] || continue
+            echo "--- $f"
+            python3 scripts/ocr_quality_gate_scan.py "$f" || fail=1
+          done < /tmp/changed.txt
+          if [ "$fail" -ne 0 ]; then
+            echo "OCR GATE FAIL — không tạo PR."
+            exit 1
+          fi
+
+      - name: Build site tĩnh
+        run: node scripts/build.mjs
+
+      - name: Check site
+        run: node scripts/check.mjs
+
+      - name: Commit + PR
+        if: ${{ github.event.inputs.mode != 'dry-run' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Không có thay đổi — bỏ qua PR."
+            exit 0
+          fi
+          BRANCH="crawl/legal-$(date +%Y%m%d-%H%M)"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -q -m "chore(crawl): văn bản pháp luật $(date +%Y-%m-%d)"
+          git push -q origin "$BRANCH"
+          gh pr create --base main --head "$BRANCH" \
+            --title "chore(crawl): văn bản pháp luật $(date +%Y-%m-%d)" \
+            --body "Crawl tự động từ luatvietnam.vn. Gate: OCR + site check đều PASS."
+          echo "PR created: $BRANCH"
+
+      - name: Merge PR (gate đã PASS)
+        if: ${{ github.event.inputs.mode != 'dry-run' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH=$(git branch --show-current)
+          case "$BRANCH" in crawl/*) ;; *) echo "Không phải nhánh crawl — bỏ qua"; exit 0;; esac
+          sleep 10
+          gh pr merge --merge --delete-branch "$BRANCH" || echo "Chưa merge được — để Sếp xem."

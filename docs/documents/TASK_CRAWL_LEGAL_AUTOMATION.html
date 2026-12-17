@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/TASK_CRAWL_LEGAL_AUTOMATION | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/TASK_CRAWL_LEGAL_AUTOMATION.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>TASK_CRAWL_LEGAL_AUTOMATION.md</h1>
+<p><strong>Trạng thái</strong>: ĐÃ DUYỆT — thực thi
+<strong>Loại</strong>: Task thiết kế hệ thống crawl văn bản pháp luật tự động
+<strong>Ngày tạo</strong>: 2026-12-17
+<strong>Nguồn phân tích</strong>: 5 đệ (hướng 1-5), báo cáo đo thực nghiệm 2026-12-17
+<strong>Liên quan</strong>: <code>documents/OCR_QUALITY_GATE.md</code>, <code>documents/LEGISLATION_TRACKING.md</code>, <code>HEARTBEAT.md</code> mục 2</p>
+<hr>
+<h2>1. Mục tiêu</h2>
+<p>Xây hệ thống crawl văn bản pháp luật chạy hoàn toàn trên <strong>GitHub Actions</strong>, tự động
+phát hiện văn bản mới → lấy toàn văn → qua gate chất lượng → tự tạo và merge PR.</p>
+<p>Bối cảnh: automation đang chết hoàn toàn (2 workflow disabled, trỏ script đã xoá).
+Kho hiện 745 file, 2026 có 1544 văn bản QPPL mà ~64% chưa có trong tracking.</p>
+<h2>2. Kết luận từ 5 hướng phân tích</h2>
+<table>
+<thead>
+<tr>
+<th>Hướng</th>
+<th>Nguồn</th>
+<th>Kết luận</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>vanban.chinhphu.vn HTML</td>
+<td><strong>Nguồn CHÍNH cho discovery/metadata.</strong> HTML tĩnh, 50 hàng/trang, phân trang POST back, KHÔNG có toàn văn</td>
+</tr>
+<tr>
+<td>2</td>
+<td>PDF chữ ký + OCR</td>
+<td>93% PDF scan-only. OCR 150 DPI CER 1,05% nhưng sai số hiệu/Chương. Gate hiện bắt chỉ 22% lỗi</td>
+</tr>
+<tr>
+<td>3</td>
+<td>luatvietnam.vn</td>
+<td>Nguồn phụ, đối chiếu. Báo cáo đang hoàn tất</td>
+</tr>
+<tr>
+<td>4</td>
+<td>vbpl / API / dữ liệu mở</td>
+<td><strong>vbpl có toàn văn HTML</strong> nhưng gateway bị geo-block IP ngoài VN. <code>vbpl.vn</code> HTML toàn cầu 200</td>
+</tr>
+<tr>
+<td>5</td>
+<td>everon/dreamland</td>
+<td>Queue + chunk + state + gate-before-PR. Page-budget cho file 839 trang</td>
+</tr>
+</tbody></table>
+<h3>Điểm quyết định</h3>
+<p><strong>Nguồn toàn văn</strong>: <code>vbpl.vn</code> HTML (toàn cầu 200) thay vì OCR PDF.</p>
+<ul>
+<li>Có <code>documentContent.content</code> ngay trong HTML trang chi tiết</li>
+<li>1 văn bản = 1 id, không cần map docid</li>
+<li>Đã kiểm chứng lấp được thiếu hụt: 312→21 Điều (kho có 17), 315→22 (17), 317→34 (9), 316→4 (1)</li>
+</ul>
+<p><strong>Geo-block</strong>: gateway <code>vbpl-bientap-gateway.moj.gov.vn</code> chỉ IP VN. <code>vbpl.vn</code> HTML
+toàn cầu 200 ⇒ <strong>GHA dùng HTML</strong>, không dùng gateway.</p>
+<p><strong>UA</strong>: <code>vbpl.vn</code> WAF chặn theo fingerprint UA rất chặt — <code>Mozilla/5.0</code> → 200,
+<code>Chrome/122.0.0.0 Safari/537.36</code> → 403. Phải dùng đúng UA, có backoff.</p>
+<p><strong>Toàn văn OCR</strong>: vẫn cần cho văn bản chưa có trên vbpl hoặc khi cần đối chiếu PDF gốc.
+Dùng sau cùng, qua gate nghiêm.</p>
+<h2>3. Kiến trúc</h2>
+<h3>3.1. Nguồn</h3>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Nguồn</th>
+<th>Lấy gì</th>
+<th>Tần suất</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Discovery</td>
+<td>vanban.chinhphu.vn</td>
+<td>docid, số hiệu, ngày, trích yếu, link PDF</td>
+<td>1 lần/2h</td>
+</tr>
+<tr>
+<td>Metadata</td>
+<td>vanban.chinhphu.vn detail</td>
+<td>ngày hiệu lực, người ký, cơ quan</td>
+<td>khi có văn bản mới</td>
+</tr>
+<tr>
+<td>Toàn văn</td>
+<td>vbpl.vn HTML</td>
+<td>nội dung HTML</td>
+<td>khi có văn bản mới</td>
+</tr>
+<tr>
+<td>Đối chiếu</td>
+<td>datafiles.chinhphu.vn PDF</td>
+<td>kiểm số hiệu, Điều, Chương</td>
+<td>khi toàn văn bất thường</td>
+</tr>
+</tbody></table>
+<h3>3.2. Queue + state</h3>
+<p><code>automation/crawl/queue.json</code> — <strong>ngoài</strong> <code>van-ban/</code> và <code>documents/</code>:</p>
+<pre><code class="language-json">{
+  &quot;schema_version&quot;: 1,
+  &quot;window&quot;: { &quot;from_date&quot;: &quot;...&quot;, &quot;to_date&quot;: &quot;...&quot; },
+  &quot;entries&quot;: [
+    { &quot;docid&quot;: &quot;219465&quot;, &quot;so_hieu&quot;: &quot;356/2026/NĐ-CP&quot;, &quot;title&quot;: &quot;...&quot;,
+      &quot;pdf_url&quot;: &quot;...&quot;, &quot;stage&quot;: &quot;discover|metadata|fulltext|gate|done&quot;,
+      &quot;status&quot;: &quot;queued|done|gone|stub|blocked&quot;, &quot;attempts&quot;: 0,
+      &quot;last_crawl&quot;: null, &quot;issue_date&quot;: &quot;...&quot; }
+  ]
+}
+</code></pre>
+<p><code>automation/crawl/state.json</code>:</p>
+<pre><code class="language-json">{ &quot;last_poll_at&quot;: &quot;...&quot;, &quot;seen_docids&quot;: [], &quot;totals&quot;: {}, &quot;last_success&quot;: &quot;...&quot; }
+</code></pre>
+<h3>3.3. Chunking</h3>
+<ul>
+<li>Discovery: 1 trang listing (50 hàng) + tối đa 10 detail — rất rẻ</li>
+<li>Fulltext: <strong>≤10 văn bản VÀ ≤600 trang/tick</strong></li>
+<li>File &gt;500 trang: page-cursor, trải nhiều tick</li>
+<li>Everon dùng 60 SP/tick vì 95s/SP; pháp luật phải hiệu chuẩn theo <strong>trang</strong></li>
+</ul>
+<h3>3.4. Workflow</h3>
+<pre><code>.github/workflows/legal-sync.yml
+on: schedule cron &#39;0 */3 * * *&#39; + workflow_dispatch (mode: discover/queue/last_chunk/full_scan)
+concurrency: group: legal-sync, cancel-in-progress: false
+timeout: 240 phút
+steps:
+  1. checkout main
+  2. python scripts/crawl_discover.py      # discovery
+  3. python scripts/crawl_fulltext.py      # lấy toàn văn từ vbpl
+  4. python scripts/ocr_quality_gate_scan.py  # gate
+  5. node scripts/build.mjs                # build HTML tĩnh
+  6. node scripts/check.mjs                # gate site
+  7. gh pr create + auto merge
+</code></pre>
+<h3>3.5. Tự động tạo PR + merge</h3>
+<p>Sếp đã cấp quyền tạo PR, merge tự động cho task này. Cây quyết định:</p>
+<pre><code>gate PASS?  →  không: KHÔNG tạo PR, ghi tracking, dừng
+                 có:  tạo branch crawl/legal-&lt;run_id&gt;
+                      commit
+                      gh pr create
+                      chờ CI check (tối đa 15 phút)
+                      gh pr merge --merge --delete-branch
+</code></pre>
+<p>Nếu CI fail → không merge, để PR mở cho Sếp xem.</p>
+<h2>4. Gate chất lượng (5 lớp)</h2>
+<ol>
+<li><strong>Schema</strong> — front matter đủ field (đã có <code>premerge_check.py</code>)</li>
+<li><strong>OCR</strong> — <code>ocr_quality_gate_scan.py</code> + bổ sung: kiểm số hiệu, Chương liên tục,
+Điều không thiếu/trùng, page-coverage</li>
+<li><strong>Corpus diff</strong> — không được mất &gt;2% văn bản; không file nào giảm &gt;30%</li>
+<li><strong>Provenance</strong> — có docid, source, pdf_url, phương pháp (<code>text-layer</code>|<code>ocr</code>)</li>
+<li><strong>Site</strong> — <code>node scripts/check.mjs</code> (build tất định, link, Liquid sót)</li>
+</ol>
+<h2>5. Thứ tự thực hiện</h2>
+<ol>
+<li><code>scripts/crawl_discover.py</code> — discovery từ vanban.chinhphu.vn, ghi queue</li>
+<li><code>.github/workflows/legal-sync.yml</code> — workflow mới</li>
+<li><code>scripts/crawl_fulltext.py</code> — lấy toàn văn từ vbpl HTML</li>
+<li>Gate mở rộng</li>
+<li>Tắt 2 workflow cũ (đã disabled)</li>
+<li>Test bằng workflow_dispatch với 1 văn bản</li>
+<li>Bật cron</li>
+</ol>
+<h2>6. Rủi ro</h2>
+<table>
+<thead>
+<tr>
+<th>Rủi ro</th>
+<th>Mức</th>
+<th>Xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>vbpl.vn đổi WAF/UA</td>
+<td>Trung bình</td>
+<td>có fallback vanban + OCR</td>
+</tr>
+<tr>
+<td>Next-Action id xoay vòng</td>
+<td>Cao</td>
+<td>dùng HTML thay vì action</td>
+</tr>
+<tr>
+<td>Geo-block gateway</td>
+<td>Cao</td>
+<td>dùng HTML, không dùng gateway</td>
+</tr>
+<tr>
+<td>OCR sai nghĩa</td>
+<td>Nghiêm trọng</td>
+<td>dùng vbpl text trước, OCR chỉ cho trường hợp chưa có</td>
+</tr>
+<tr>
+<td>SOUL §5 cấm push main</td>
+<td>—</td>
+<td>Sếp đã cấp quyền tự merge trong goal này</td>
+</tr>
+<tr>
+<td>Runner timeout</td>
+<td>Trung bình</td>
+<td>page-budget, timeout 240 phút</td>
+</tr>
+<tr>
+<td>Repo phình</td>
+<td>Trung bình</td>
+<td>docs/ 57MB, chấp nhận như everon/dreamland</td>
+</tr>
+</tbody></table>
+<h2>7. Chưa xác minh</h2>
+<ul>
+<li>Rate limit vbpl khi chạy nhiều giờ</li>
+<li>Ngày filter trong POST form vanban (chưa tìm ra field)</li>
+<li>Con số &quot;3000 trang/văn bản&quot; — lớn nhất đo được là 839 trang</li>
+<li>&quot;50 văn bản/tuần&quot; — đo thực tế ~25–35</li>
+</ul>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

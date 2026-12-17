@@ -188,7 +188,16 @@ def check_chapters(lines):
 
 
 def main(argv):
-    filepaths = [f for f in argv[1:] if str(f).endswith(".md")]
+    args = argv[1:]
+    # Fail-fast: neu truyen file khong phai .md -> loi ro rang, KHONG am tham
+    # quet toan bo van-ban/ (hanh vi cu gay hieu nham la da kiem tra file do).
+    bad = [f for f in args if not str(f).endswith(".md")]
+    if bad and not args:
+        pass
+    if bad:
+        print("LỖI: chỉ nhận file .md, không nhận:", ", ".join(bad), file=sys.stderr)
+        return 2
+    filepaths = list(args)
     if not filepaths:
         base = Path(__file__).resolve().parent.parent / "van-ban"
         filepaths = sorted(
