@@ -9,19 +9,20 @@
    "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": "2026-12-18T00:47:16",
-   "output": "van-ban/chua-phan-loai/49-2026-nq-cp.md"
+   "last_crawl": "2026-12-18T01:11:38",
+   "output": "van-ban/dau-tu/49-2026-nq-cp.md"
   },
   {
    "docid": "220683",
    "so_hieu": "442/2026/NĐ-CP",
    "so_hieu_norm": "442/2026/NDCP",
    "issue_date": "15/12/2026",
-   "stage": "discover",
-   "status": "blocked",
+   "stage": "gate",
+   "status": "queued",
    "attempts": 0,
-   "last_crawl": null,
-   "note": "khong thay URL trong sitemap luatvietnam"
+   "last_crawl": "2026-12-18T01:11:39",
+   "note": "khong thay URL trong sitemap luatvietnam",
+   "output": "van-ban/thue/441-2026-nd-cp.md"
   },
   {
    "docid": "220716",
@@ -31,8 +32,8 @@
    "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": "2026-12-18T00:47:32",
-   "output": "van-ban/chua-phan-loai/109-2026-qd-ubnd.md"
+   "last_crawl": "2026-12-18T01:11:40",
+   "output": "van-ban/dau-tu/109-2026-qd-ubnd.md"
   },
   {
    "docid": "220704",
@@ -42,8 +43,8 @@
    "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": "2026-12-18T00:47:33",
-   "output": "van-ban/cong-thuong/81-2026-tt-bct.md"
+   "last_crawl": "2026-12-18T01:11:42",
+   "output": "van-ban/giao-duc/81-2026-tt-bct.md"
   },
   {
    "docid": "220681",
@@ -53,7 +54,7 @@
    "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": "2026-12-18T00:47:35",
+   "last_crawl": "2026-12-18T01:11:43",
    "output": "van-ban/chinh-phu/56-2026-qd-ttg.md"
   },
   {
@@ -76,7 +77,7 @@
    "status": "queued",
    "attempts": 0,
    "last_crawl": "2026-12-18T00:49:10",
-   "output": "van-ban/chua-phan-loai/441-2026-nd-cp.md"
+   "output": "van-ban/thue/441-2026-nd-cp.md"
   },
   {
    "docid": "220689",
@@ -85,7 +86,7 @@
    "issue_date": "14/12/2026",
    "stage": "discover",
    "status": "blocked",
-   "attempts": 0,
+   "attempts": 1,
    "last_crawl": null,
    "note": "khong thay URL trong sitemap luatvietnam"
   },
@@ -138,40 +139,44 @@
    "so_hieu": "55/2026/QĐ-TTg",
    "so_hieu_norm": "55/2026/QDTTG",
    "issue_date": "11/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T01:11:45",
+   "output": "van-ban/lao-dong/55-2026-qd-ttg.md"
   },
   {
    "docid": "220616",
    "so_hieu": "177/2026/TT-BTC",
    "so_hieu_norm": "177/2026/TTBTC",
    "issue_date": "10/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T01:11:46",
+   "output": "van-ban/thue/177-2026-tt-btc.md"
   },
   {
    "docid": "220636",
    "so_hieu": "176/2026/TT-BTC",
    "so_hieu_norm": "176/2026/TTBTC",
    "issue_date": "10/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T01:11:48",
+   "output": "van-ban/xuat-nhap-khau/176-2026-tt-btc.md"
   },
   {
    "docid": "220615",
    "so_hieu": "175/2026/TT-BTC",
    "so_hieu_norm": "175/2026/TTBTC",
    "issue_date": "09/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T01:11:50",
+   "output": "van-ban/giao-duc/175-2026-tt-btc.md"
   },
   {
    "docid": "220567",

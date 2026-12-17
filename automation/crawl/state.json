@@ -56,8 +56,8 @@
   "listing_rows": 50,
   "queued": 50,
   "seen": 50,
-  "fulltext_ok": 4,
-  "fulltext_fail": 0
+  "fulltext_ok": 9,
+  "fulltext_fail": 1
  },
- "last_success": "2026-12-17T18:06:15"
+ "last_success": "2026-12-18T01:11:50"
 }

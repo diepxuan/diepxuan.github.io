@@ -232,6 +232,7 @@ def html_to_md(block: str) -> str:
             out.append(f"\n\n{txt}\n\n")
         pos = end if end else len(s)
     body = "".join(out)
+    body = body.replace("\r\n", "\n").replace("\r", "\n")
 
     # Con lai: the thuong
     body = re.sub(r"<br\s*/?>", "\n", body)
@@ -356,7 +357,22 @@ def main() -> int:
     queue = load_json(QUEUE_FILE, {"entries": []})
     state = load_json(STATE_FILE, {})
     entries = queue.get("entries", [])
-    pending = [e for e in entries if e.get("status") == "queued" and e.get("stage") == "discover"]
+    def need_work(e: dict) -> bool:
+        """Entry can xu ly: discover / gate chua xong, hoac blocked con luot thu."""
+        st, stage = e.get("status"), e.get("stage")
+        if st == "done" or st == "gone":
+            return False
+        # stage=gate nhung file output bi thieu (vd bi xoa tay) -> phai lam lai
+        out = e.get("output")
+        if stage == "gate":
+            if out and (ROOT / out).exists():
+                return False        # da co file, chi cho gate
+            return True             # mat file -> crawl lai
+        if st == "blocked":
+            return int(e.get("attempts", 0)) < 3   # thu lai toi da 3 lan
+        return st == "queued" and stage == "discover"
+
+    pending = [e for e in entries if need_work(e)]
     if args.docid:
         pending = [e for e in entries if e.get("docid") == args.docid]
     pending = pending[:args.limit]
@@ -378,6 +394,7 @@ def main() -> int:
         if not url:
             log(f"  [skip] {e['docid']} {so}: khong thay URL trong sitemap")
             e["status"] = "blocked"
+            e["attempts"] = int(e.get("attempts", 0)) + 1
             e["note"] = "khong thay URL trong sitemap luatvietnam"
             fail += 1
             continue
