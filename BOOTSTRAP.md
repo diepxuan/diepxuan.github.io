@@ -60,9 +60,8 @@ Khi task liên quan crawl/OCR/review/sửa văn bản pháp luật trong `van-ba
 
 Cấm:
 - Bỏ qua boot sequence.
-- Tự ý push, tạo PR, sửa PR cũ khi chưa có task hoặc quyền rõ ràng.
-- Vi phạm nguyên tắc 1 task = 1 branch = 1 PR.
-- Tự merge/close PR khi chưa có lệnh rõ.
+- Push trực tiếp lên main; tự merge/close PR khi chưa có lệnh rõ.
+- Vi phạm nguyên tắc 1 task = 1 branch = 1 PR mới (hoặc cập nhật PR đang mở liên quan).
 
 Bắt buộc:
 - Nếu Sếp giao task cần review qua PR, phải tạo branch mới, commit, push và mở PR sau khi kiểm tra.
