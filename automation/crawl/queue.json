@@ -94,40 +94,44 @@
    "so_hieu": "440/2026/NĐ-CP",
    "so_hieu_norm": "440/2026/NDCP",
    "issue_date": "13/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:06:10",
+   "output": "van-ban/chua-phan-loai/440-2026-nd-cp.md"
   },
   {
    "docid": "220690",
    "so_hieu": "179/2026/TT-BTC",
    "so_hieu_norm": "179/2026/TTBTC",
    "issue_date": "12/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:06:12",
+   "output": "van-ban/tai-chinh/179-2026-tt-btc.md"
   },
   {
    "docid": "220580",
    "so_hieu": "439/2026/NĐ-CP",
    "so_hieu_norm": "439/2026/NDCP",
    "issue_date": "11/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:06:13",
+   "output": "van-ban/xuat-nhap-khau/439-2026-nd-cp.md"
   },
   {
    "docid": "220631",
    "so_hieu": "81/2026/TT-BNNMT",
    "so_hieu_norm": "81/2026/TTBNNMT",
    "issue_date": "11/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:06:15",
+   "output": "van-ban/nong-nghiep/81-2026-tt-bnnmt.md"
   },
   {
    "docid": "220603",
