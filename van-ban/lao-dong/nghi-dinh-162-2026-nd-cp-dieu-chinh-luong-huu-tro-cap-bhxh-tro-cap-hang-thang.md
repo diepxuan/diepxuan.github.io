@@ -250,7 +250,7 @@ Các Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Chủ tịch Ủy ban 
 
 ### Cùng ngày 15/5/2026 (bộ ba Nghị định "tiền lương mới")
 
-- **[Nghị định 161/2026/NĐ-CP]({{ '/van-ban/lao-dong/nghi-dinh-161-2026/' | relative_url }})** quy định mức lương cơ sở 2.530.000 đồng/tháng và chế độ tiền thưởng (có hiệu lực 01/7/2026, cùng ngày ban hành 15/5/2026). Hai Nghị định này tạo thành cặp chính sách đồng bộ tăng lương - tăng lương hưu từ 01/7/2026.
+- **[Nghị định 161/2026/NĐ-CP](/van-ban/lao-dong/nghi-dinh-161-2026/)** quy định mức lương cơ sở 2.530.000 đồng/tháng và chế độ tiền thưởng (có hiệu lực 01/7/2026, cùng ngày ban hành 15/5/2026). Hai Nghị định này tạo thành cặp chính sách đồng bộ tăng lương - tăng lương hưu từ 01/7/2026.
 
 ### Hệ thống pháp luật gốc
 

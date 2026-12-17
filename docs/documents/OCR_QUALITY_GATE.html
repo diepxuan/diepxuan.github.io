@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/OCR_QUALITY_GATE | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/OCR_QUALITY_GATE.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>OCR_QUALITY_GATE.md - Quy tắc kiểm soát chất lượng OCR văn bản pháp luật</h1>
+<p>Tài liệu này là quy tắc bắt buộc cho mọi agent/session khi crawl, OCR, review hoặc sửa văn bản pháp luật trong <code>van-ban/</code>.</p>
+<p>Mục tiêu: lỗi OCR phải được phát hiện và sửa ngay trong lúc xử lý tài liệu, không chờ tới review PR cuối.</p>
+<hr>
+<h2>1. Nguyên tắc bắt buộc</h2>
+<ol>
+<li>OCR raw luôn là dữ liệu chưa sạch.</li>
+<li>Không commit file OCR nếu chưa chạy quality gate.</li>
+<li>Không đưa ghi chú nội bộ crawler vào nội dung public.</li>
+<li>Không tự bịa nội dung pháp lý khi OCR thiếu hoặc lỗi.</li>
+<li>Nếu OCR không đủ chất lượng thì phải re-OCR, lấy nguồn text khác, hoặc tạo stub metadata sạch và đánh dấu cần bổ sung trong tracking.</li>
+<li>Văn bản pháp luật có lỗi OCR được coi là lỗi nghiêm trọng vì có thể làm sai nghĩa pháp lý.</li>
+</ol>
+<hr>
+<h2>2. Những nội dung cấm xuất hiện trong file public</h2>
+<p>Không được để các chuỗi sau trong file <code>van-ban/...</code>:</p>
+<ul>
+<li><code>OCR không thực hiện được</code></li>
+<li><code>timeout</code></li>
+<li><code>LLM idle timeout</code></li>
+<li><code>NoSuchKey</code></li>
+<li><code>pipelineSigned</code></li>
+<li><code>above</code></li>
+<li><code>crawl failed</code></li>
+<li><code>nội dung lấy tạm</code></li>
+<li><code>cần bổ sung khi có PDF</code></li>
+<li><code>file này được lưu ở</code></li>
+<li>ghi chú debug, ghi chú agent, log pipeline</li>
+</ul>
+<p>Nếu cần ghi chú kỹ thuật thì ghi trong báo cáo heartbeat, memory log hoặc PR body, không ghi vào văn bản pháp luật public.</p>
+<hr>
+<h2>3. Checklist metadata</h2>
+<p>Front matter tối thiểu:</p>
+<pre><code class="language-yaml">---
+layout: vanban
+title: &quot;...&quot;
+date: YYYY-MM-DD
+modified: YYYY-MM-DD
+group: ...
+tags:
+  - ...
+docid: ...
+source: vanban.chinhphu.vn; datafiles.chinhphu.vn
+---
+</code></pre>
+<p>Bắt buộc kiểm tra:</p>
+<ul>
+<li><code>title</code> có dấu tiếng Việt đầy đủ.</li>
+<li><code>date</code> đúng ngày ban hành.</li>
+<li><code>modified</code> là ngày cập nhật hiện tại.</li>
+<li><code>group</code> đúng lĩnh vực.</li>
+<li><code>tags</code> không lẫn tag sai lĩnh vực.</li>
+<li><code>docid</code> đúng nếu có.</li>
+<li><code>source</code> rõ ràng.</li>
+<li>Không có metadata không dấu kiểu <code>Thong tu</code>, <code>Quy dinh</code>, <code>Nghi dinh</code>.</li>
+</ul>
+<hr>
+<h2>4. Checklist cấu trúc văn bản</h2>
+<p>Heading khuyến nghị:</p>
+<pre><code class="language-md"># Tên văn bản
+
+## THÔNG TIN VĂN BẢN
+
+## VĂN BẢN
+
+## Chương I
+
+### Điều 1. ...
+</code></pre>
+<p>Không chấp nhận heading lỗi:</p>
+<pre><code class="language-md">- ## Chương III -
+„ ## Chương VI
+Chương VỊ
+Chương VIH
+Điều:72
+Điền 80
+„ Điều 86
+</code></pre>
+<p>Phải sửa thành:</p>
+<pre><code class="language-md">## Chương III
+## Chương VI
+## Chương VIII
+### Điều 72.
+### Điều 80.
+### Điều 86.
+</code></pre>
+<hr>
+<h2>5. Kiểm tra số Điều</h2>
+<p>Agent phải scan heading <code>### Điều X.</code>.</p>
+<p>Bắt buộc báo cáo:</p>
+<ul>
+<li>Tổng số Điều.</li>
+<li>Range Điều đầu/cuối.</li>
+<li>Thiếu Điều nào.</li>
+<li>Trùng Điều nào.</li>
+<li>Heading Điều có bị OCR sai không.</li>
+</ul>
+<p>Nếu văn bản có Điều nhưng script không detect được, phải kiểm tra format khác như:</p>
+<pre><code class="language-md">**Điều 1.**
+Điều 1.
+</code></pre>
+<p>Sau đó chuẩn hóa về:</p>
+<pre><code class="language-md">### Điều 1.
+</code></pre>
+<p>File chỉ được đánh giá OK khi:</p>
+<pre><code class="language-text">Missing: []
+Duplicate: []
+</code></pre>
+<hr>
+<h2>6. Kiểm tra Chương/Mục</h2>
+<p>Agent phải scan:</p>
+<pre><code class="language-regex">^## Chương ([IVXLCDM]+)
+^## Mục \d+
+</code></pre>
+<p>Bắt buộc kiểm tra:</p>
+<ul>
+<li>Số La Mã có hợp lý không.</li>
+<li>Có nhầm <code>VIH</code>, <code>VỊ</code>, <code>1H</code>, <code>IH</code>, <code>IIl</code> không.</li>
+<li>Thứ tự Chương có bị sai kiểu <code>I, II, II, V, IV</code> không.</li>
+<li>Heading có mất <code>##</code> không.</li>
+</ul>
+<p>Lỗi thường gặp:</p>
+<table>
+<thead>
+<tr>
+<th>OCR lỗi</th>
+<th>Sửa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>Chương VỊ</code></td>
+<td><code>Chương VI</code></td>
+</tr>
+<tr>
+<td><code>Chương VIH</code></td>
+<td><code>Chương VIII</code></td>
+</tr>
+<tr>
+<td><code>Chương 1H</code></td>
+<td><code>Chương III</code></td>
+</tr>
+<tr>
+<td><code>Chương IIl</code></td>
+<td><code>Chương III</code></td>
+</tr>
+<tr>
+<td><code>Chương IIH</code></td>
+<td><code>Chương III</code></td>
+</tr>
+<tr>
+<td><code>Chương VIIH</code></td>
+<td><code>Chương VIII</code></td>
+</tr>
+<tr>
+<td><code>Chương VIHI</code></td>
+<td><code>Chương VIII</code></td>
+</tr>
+</tbody></table>
+<hr>
+<h2>7. Bảng lỗi OCR phổ biến</h2>
+<h3>7.1. Lỗi ký tự điểm/bullet</h3>
+<table>
+<thead>
+<tr>
+<th>OCR lỗi</th>
+<th>Thường là</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>©)</code></td>
+<td><code>c)</code></td>
+<td>So chuỗi a), b), c), d)</td>
+</tr>
+<tr>
+<td><code>.©)</code></td>
+<td><code>c)</code></td>
+<td>Dấu chấm thừa</td>
+</tr>
+<tr>
+<td><code>c©)</code></td>
+<td><code>c)</code></td>
+<td>OCR lặp ký tự</td>
+</tr>
+<tr>
+<td><code>ø)</code></td>
+<td><code>g)</code></td>
+<td>So chuỗi e), g), h)</td>
+</tr>
+<tr>
+<td><code>gø)</code></td>
+<td><code>g)</code></td>
+<td>OCR lặp ký tự</td>
+</tr>
+<tr>
+<td><code>®)</code></td>
+<td><code>d)</code> hoặc bỏ</td>
+<td>Phải xem ngữ cảnh</td>
+</tr>
+<tr>
+<td><code>€©)</code></td>
+<td><code>c)</code></td>
+<td>OCR lẫn ký hiệu euro</td>
+</tr>
+<tr>
+<td><code>__©</code></td>
+<td><code>c)</code></td>
+<td>Lỗi Markdown/OCR</td>
+</tr>
+</tbody></table>
+<p>Không sửa mù nếu không có ngữ cảnh. Phải xem điểm trước/sau.</p>
+<h3>7.2. Lỗi số</h3>
+<table>
+<thead>
+<tr>
+<th>OCR lỗi</th>
+<th>Sửa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>ngày l7</code></td>
+<td><code>ngày 17</code></td>
+</tr>
+<tr>
+<td><code>ngày L5</code></td>
+<td><code>ngày 15</code></td>
+</tr>
+<tr>
+<td><code>khoản I</code></td>
+<td><code>khoản 1</code></td>
+</tr>
+<tr>
+<td><code>Điều 2§</code></td>
+<td><code>Điều 25</code></td>
+</tr>
+<tr>
+<td><code>Điều §</code></td>
+<td>thường là <code>Điều 5</code>, phải xem ngữ cảnh</td>
+</tr>
+<tr>
+<td><code>§.</code></td>
+<td>thường là <code>5.</code></td>
+</tr>
+<tr>
+<td><code>§0</code></td>
+<td><code>50</code></td>
+</tr>
+<tr>
+<td><code>§2</code></td>
+<td><code>52</code></td>
+</tr>
+<tr>
+<td><code>§5</code></td>
+<td><code>55</code></td>
+</tr>
+<tr>
+<td><code>§9</code></td>
+<td><code>59</code></td>
+</tr>
+<tr>
+<td><code>®Z</code></td>
+<td><code>2</code></td>
+</tr>
+</tbody></table>
+<p>Nguyên tắc: sửa số phải dựa vào ngữ cảnh hoặc nguồn gốc. Không đoán điều khoản pháp lý.</p>
+<h3>7.3. Lỗi từ tiếng Việt phổ biến</h3>
+<table>
+<thead>
+<tr>
+<th>OCR lỗi</th>
+<th>Sửa</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tthủ tục</code></td>
+<td><code>thủ tục</code></td>
+</tr>
+<tr>
+<td><code>thâm quyền</code></td>
+<td><code>thẩm quyền</code></td>
+</tr>
+<tr>
+<td><code>thấm quyền</code></td>
+<td><code>thẩm quyền</code></td>
+</tr>
+<tr>
+<td><code>hỗ sơ</code></td>
+<td><code>hồ sơ</code></td>
+</tr>
+<tr>
+<td><code>Hồ SƠ</code></td>
+<td><code>hồ sơ</code></td>
+</tr>
+<tr>
+<td><code>giây tờ</code></td>
+<td><code>giấy tờ</code></td>
+</tr>
+<tr>
+<td><code>pháp ly</code></td>
+<td><code>pháp lý</code></td>
+</tr>
+<tr>
+<td><code>vến đầu tư</code></td>
+<td><code>vốn đầu tư</code></td>
+</tr>
+<tr>
+<td><code>tiễn độ</code></td>
+<td><code>tiến độ</code></td>
+</tr>
+<tr>
+<td><code>bạ tầng</code></td>
+<td><code>hạ tầng</code></td>
+</tr>
+<tr>
+<td><code>khủ công nghệ</code></td>
+<td><code>khu công nghệ</code></td>
+</tr>
+<tr>
+<td><code>công bế</code></td>
+<td><code>công bố</code></td>
+</tr>
+<tr>
+<td><code>kế từ ngày</code></td>
+<td><code>kể từ ngày</code></td>
+</tr>
+<tr>
+<td><code>kê từ ngày</code></td>
+<td><code>kể từ ngày</code></td>
+</tr>
+<tr>
+<td><code>bao gôm</code></td>
+<td><code>bao gồm</code></td>
+</tr>
+<tr>
+<td><code>xúc tiễn</code></td>
+<td><code>xúc tiến</code></td>
+</tr>
+<tr>
+<td><code>xúc tiên</code></td>
+<td><code>xúc tiến</code></td>
+</tr>
+<tr>
+<td><code>quôc gia</code></td>
+<td><code>quốc gia</code></td>
+</tr>
+<tr>
+<td><code>hăng năm</code></td>
+<td><code>hằng năm</code></td>
+</tr>
+<tr>
+<td><code>SỬA ĐỎI</code></td>
+<td><code>SỬA ĐỔI</code></td>
+</tr>
+<tr>
+<td><code>BỎ SUNG</code></td>
+<td><code>BỔ SUNG</code></td>
+</tr>
+<tr>
+<td><code>Một SÓ</code></td>
+<td><code>Một SỐ</code></td>
+</tr>
+<tr>
+<td><code>MỘT SÓ</code></td>
+<td><code>MỘT SỐ</code></td>
+</tr>
+<tr>
+<td><code>ĐIÊU KHOÁN</code></td>
+<td><code>ĐIỀU KHOẢN</code></td>
+</tr>
+<tr>
+<td><code>THỊ HÀNH</code></td>
+<td><code>THI HÀNH</code></td>
+</tr>
+</tbody></table>
+<h3>7.4. Ký tự rác bắt buộc scan</h3>
+<pre><code class="language-text">ø © § † ® µ ¬ ¶ �
+</code></pre>
+<p>Nếu xuất hiện trong văn bản pháp luật thì gần như chắc chắn là lỗi OCR, trừ trường hợp đặc biệt có căn cứ rõ.</p>
+<hr>
+<h2>8. Script scan OCR bắt buộc</h2>
+<pre><code class="language-python">from pathlib import Path
+import re
+
+path = Path(&quot;duong-dan-file.md&quot;)
+text = path.read_text(encoding=&quot;utf-8&quot;)
+lines = text.splitlines()
+
+patterns = [
+    &quot;ø&quot;, &quot;©&quot;, &quot;§&quot;, &quot;†&quot;, &quot;®&quot;, &quot;µ&quot;, &quot;¬&quot;, &quot;¶&quot;, &quot;�&quot;,
+    &quot;.©)&quot;, &quot;c©)&quot;, &quot;gø)&quot;, &quot;€©)&quot;, &quot;__©&quot;,
+    &quot;Điền&quot;, &quot;Điều:&quot;, &quot;„ Điều&quot;,
+    &quot;Chương VỊ&quot;, &quot;Chương VIH&quot;, &quot;Chương 1H&quot;,
+    &quot;Chương IH&quot;, &quot;Chương IIl&quot;, &quot;Chương IIH&quot;, &quot;Chương VIIH&quot;, &quot;Chương VIHI&quot;,
+    &quot;ngày l&quot;, &quot;ngày L&quot;, &quot;ngày l7&quot;, &quot;ngày L5&quot;,
+    &quot;khoản I&quot;, &quot;Điều 2§&quot;, &quot;Điều §&quot;,
+    &quot;§.&quot;, &quot;§0&quot;, &quot;§2&quot;, &quot;§5&quot;, &quot;§9&quot;, &quot;®Z&quot;,
+    &quot;tthủ tục&quot;,
+    &quot;thâm quyền&quot;, &quot;thấm quyền&quot;,
+    &quot;giây tờ&quot;, &quot;pháp ly&quot;,
+    &quot;vến đầu tư&quot;, &quot;tiễn độ&quot;,
+    &quot;hỗ sơ&quot;, &quot;Hồ SƠ&quot;,
+    &quot;hợp, lệ&quot;, &quot;hợp. lệ&quot;,
+    &quot;bạ tầng&quot;, &quot;ph��p&quot;,
+    &quot;khủ công nghệ&quot;, &quot;công bế&quot;,
+    &quot;kế từ ngày&quot;, &quot;kê từ ngày&quot;,
+    &quot;bao gôm&quot;, &quot;xúc tiễn&quot;, &quot;xúc tiên&quot;,
+    &quot;quôc gia&quot;, &quot;hăng năm&quot;,
+    &quot;SỬA ĐỎI&quot;, &quot;BỎ SUNG&quot;,
+    &quot;Một SÓ&quot;, &quot;MỘT SÓ&quot;,
+    &quot;ĐIÊU KHOÁN&quot;, &quot;THỊ HÀNH&quot;,
+    &quot;NoSuchKey&quot;, &quot;timeout&quot;, &quot;LLM idle timeout&quot;,
+    &quot;pipelineSigned&quot;, &quot;above&quot;, &quot;crawl failed&quot;,
+    &quot;nội dung lấy tạm&quot;, &quot;cần bổ sung khi có PDF&quot;, &quot;file này được lưu ở&quot;,
+]
+
+issues = []
+for i, line in enumerate(lines, 1):
+    for pattern in patterns:
+        if pattern in line:
+            issues.append((i, pattern, line[:160]))
+
+print(f&quot;File: {path}&quot;)
+print(f&quot;Lines: {len(lines)}&quot;)
+print(f&quot;OCR issues: {len(issues)}&quot;)
+for line_no, pattern, context in issues[:100]:
+    print(f&quot;L{line_no}: {pattern} -&gt; {context}&quot;)
+</code></pre>
+<p>Yêu cầu pass:</p>
+<pre><code class="language-text">OCR issues: 0
+</code></pre>
+<p>Nếu <code>OCR issues &gt; 0</code>, không được báo file OK.</p>
+<hr>
+<h2>9. Script kiểm tra Điều</h2>
+<pre><code class="language-python">from pathlib import Path
+import re
+
+path = Path(&quot;duong-dan-file.md&quot;)
+lines = path.read_text(encoding=&quot;utf-8&quot;).splitlines()
+
+articles = []
+for i, line in enumerate(lines, 1):
+    m = re.match(r&quot;^### Điều\s+(\d+)\.&quot;, line)
+    if m:
+        articles.append((int(m.group(1)), i, line))
+
+nums = [x[0] for x in articles]
+
+if nums:
+    missing = [n for n in range(min(nums), max(nums) + 1) if n not in nums]
+    duplicate = sorted({n for n in nums if nums.count(n) &gt; 1})
+    print(f&quot;Articles: {len(nums)}&quot;)
+    print(f&quot;Range: {min(nums)}-{max(nums)}&quot;)
+    print(f&quot;Missing: {missing}&quot;)
+    print(f&quot;Duplicate: {duplicate}&quot;)
+else:
+    print(&quot;No article heading found&quot;)
+
+suspicious = []
+for i, line in enumerate(lines, 1):
+    if re.match(r&quot;^(\*\*)?Điều\s+\d+&quot;, line) or any(x in line for x in [&quot;Điều:&quot;, &quot;Điền&quot;, &quot;„ Điều&quot;]):
+        if not re.match(r&quot;^### Điều\s+\d+\.&quot;, line):
+            suspicious.append((i, line[:160]))
+
+if suspicious:
+    print(&quot;Suspicious article headings:&quot;)
+    for line_no, context in suspicious[:50]:
+        print(f&quot;L{line_no}: {context}&quot;)
+</code></pre>
+<hr>
+<h2>10. Script kiểm tra Chương</h2>
+<pre><code class="language-python">from pathlib import Path
+import re
+
+path = Path(&quot;duong-dan-file.md&quot;)
+lines = path.read_text(encoding=&quot;utf-8&quot;).splitlines()
+
+def roman_to_int(value):
+    table = {&quot;I&quot;: 1, &quot;V&quot;: 5, &quot;X&quot;: 10, &quot;L&quot;: 50, &quot;C&quot;: 100, &quot;D&quot;: 500, &quot;M&quot;: 1000}
+    total = 0
+    prev = 0
+    for ch in reversed(value):
+        cur = table[ch]
+        if cur &lt; prev:
+            total -= cur
+        else:
+            total += cur
+            prev = cur
+    return total
+
+chapters = []
+for i, line in enumerate(lines, 1):
+    m = re.match(r&quot;^## Chương\s+([IVXLCDM]+)&quot;, line)
+    if m:
+        chapters.append((m.group(1), roman_to_int(m.group(1)), i, line))
+
+print(f&quot;Chapters: {len(chapters)}&quot;)
+for roman, number, line_no, title in chapters:
+    print(f&quot;L{line_no}: {roman} ({number}) - {title}&quot;)
+
+nums = [x[1] for x in chapters]
+if nums:
+    duplicate = sorted({n for n in nums if nums.count(n) &gt; 1})
+    out_of_order = [(chapters[i-1][1], chapters[i][1], chapters[i][2]) for i in range(1, len(chapters)) if chapters[i][1] &lt;= chapters[i-1][1]]
+    print(f&quot;Duplicate chapters: {duplicate}&quot;)
+    print(f&quot;Out-of-order chapters: {out_of_order}&quot;)
+
+bad_patterns = [
+    &quot;Chương VỊ&quot;,
+    &quot;Chương VIH&quot;,
+    &quot;Chương 1H&quot;,
+    &quot;Chương IH&quot;,
+    &quot;Chương IIl&quot;,
+    &quot;Chương IIH&quot;,
+    &quot;Chương VIIH&quot;,
+    &quot;Chương VIHI&quot;,
+    &quot;- ## Chương&quot;,
+    &quot;„ ## Chương&quot;,
+]
+
+for i, line in enumerate(lines, 1):
+    for pattern in bad_patterns:
+        if pattern in line:
+            print(f&quot;BAD L{i}: {pattern} -&gt; {line}&quot;)
+</code></pre>
+<hr>
+<h2>11. Quy trình bắt buộc cho crawler</h2>
+<p>Mỗi agent crawl văn bản phải làm theo thứ tự:</p>
+<ol>
+<li>Xác minh nguồn: docid, trang vanban.chinhphu.vn, link PDF/datafiles nếu có.</li>
+<li>Tải nguồn: ưu tiên text chính thức nếu có; nếu chỉ có PDF thì OCR.</li>
+<li>Convert sang Markdown: front matter, thông tin văn bản, nội dung văn bản, heading chuẩn.</li>
+<li>Chạy scan OCR.</li>
+<li>Chạy scan cấu trúc Điều/Chương/Mục.</li>
+<li>Sửa lỗi chắc chắn; lỗi không chắc thì kiểm tra nguồn.</li>
+<li>Chạy scan lại.</li>
+<li>Chỉ commit khi lỗi nghiêm trọng = 0, hoặc báo rõ file là stub/chưa hoàn thiện.</li>
+<li>Báo cáo số dòng, số Điều, lỗi đã sửa, lỗi còn lại, đánh giá OK/Cần sửa/Không merge.</li>
+</ol>
+<hr>
+<h2>12. Tiêu chuẩn đánh giá</h2>
+<h3>OK để merge</h3>
+<ul>
+<li>Metadata sạch.</li>
+<li>OCR issues = 0.</li>
+<li>Missing Điều = [].</li>
+<li>Duplicate Điều = [].</li>
+<li>Không có suspicious article headings.</li>
+<li>Heading Chương không sai số La Mã, không trùng và không sai thứ tự.</li>
+<li>Không có ghi chú crawler/debug trong file public.</li>
+<li>Không có đoạn không dấu bất thường hoặc câu vô nghĩa.</li>
+<li><code>git diff --check</code> pass.</li>
+</ul>
+<h3>Cần sửa trước merge</h3>
+<ul>
+<li>Còn ký tự OCR rác.</li>
+<li>Có <code>Điều:</code>, <code>Điền</code>, <code>„ Điều</code>.</li>
+<li>Có <code>Chương VỊ</code>, <code>Chương VIH</code>, sai số La Mã.</li>
+<li>Có lỗi phổ biến như <code>thâm quyền</code>, <code>hỗ sơ</code>, <code>tthủ tục</code>.</li>
+<li>Có ghi chú crawler/debug.</li>
+<li>Có đoạn mất dấu một phần.</li>
+</ul>
+<h3>Không nên merge</h3>
+<ul>
+<li>OCR rác nhiều.</li>
+<li>Nội dung không dấu toàn bộ.</li>
+<li>Câu vô nghĩa, sai ngữ cảnh pháp lý.</li>
+<li>Không xác định được số Điều.</li>
+<li>Văn bản chỉ là summary nhưng lại ghi như toàn văn.</li>
+<li>Agent tự viết nội dung thay vì lấy từ nguồn.</li>
+<li>Có khả năng sai số văn bản, sai ngày, sai cơ quan ban hành.</li>
+</ul>
+<hr>
+<h2>13. Mẫu báo cáo review</h2>
+<pre><code class="language-text">Review PR #...
+
+Tổng quan:
+- Số file:
+- Add/delete:
+- File văn bản:
+- File tracking:
+
+Kết quả từng file:
+
+1. path/to/file.md
+- Loại: Nghị định/Thông tư/Nghị quyết
+- Dòng:
+- Điều: x, range y-z
+- Chương:
+- OCR issues trước sửa:
+- OCR issues sau sửa:
+- Lỗi đã sửa:
+  - ...
+- Đánh giá: OK / Cần sửa / Không merge
+
+Kết luận:
+- Có thể merge: Có/Không
+- Điều kiện còn lại:
+- Commit fix:
+</code></pre>
+<hr>
+<h2>14. Bài học từ PR #202 và PR #204</h2>
+<p>Các lỗi thực tế đã gặp:</p>
+<ul>
+<li><code>ngày l7</code> -&gt; <code>ngày 17</code></li>
+<li><code>ø)</code> -&gt; <code>g)</code></li>
+<li><code>©)</code> -&gt; <code>c)</code></li>
+<li><code>§.</code> -&gt; <code>5.</code></li>
+<li><code>Điều:72</code> -&gt; <code>### Điều 72</code></li>
+<li><code>Điền 80</code> -&gt; <code>### Điều 80</code></li>
+<li><code>„ Điều 86</code> -&gt; <code>### Điều 86</code></li>
+<li><code>thâm quyền</code> -&gt; <code>thẩm quyền</code></li>
+<li><code>hỗ sơ</code> -&gt; <code>hồ sơ</code></li>
+<li><code>tthủ tục</code> -&gt; <code>thủ tục</code></li>
+<li><code>Chương VỊ</code> -&gt; <code>Chương VI</code></li>
+<li><code>Chương VIH</code> -&gt; <code>Chương VIII</code></li>
+</ul>
+<p>Kết luận vận hành:</p>
+<ul>
+<li>OCR quality gate phải chạy ngay trong crawler session.</li>
+<li>Reviewer cuối PR chỉ là lớp phòng thủ thứ hai.</li>
+<li>Nếu để lỗi OCR tới PR review mới sửa thì tốn thời gian và dễ merge nhầm văn bản sai nghĩa pháp lý.</li>
+</ul>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
