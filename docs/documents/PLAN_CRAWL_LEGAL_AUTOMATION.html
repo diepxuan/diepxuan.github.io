@@ -27,7 +27,7 @@
 <div class="container">
   <div class="content">
 <article class="doc"><h1>PLAN_CRAWL_LEGAL_AUTOMATION.md</h1>
-<p><strong>Trạng thái</strong>: ĐANG THỰC THI — Phase 1, 2, 3 xong; Phase 4 đang chạy
+<p><strong>Trạng thái</strong>: Phase 1-4 XONG và đã chạy thật; Phase 5, 6 còn mở
 <strong>Ngày</strong>: 2026-12-18
 <strong>Liên quan</strong>: <code>TASK_CRAWL_LEGAL_AUTOMATION.md</code>, <code>OCR_QUALITY_GATE.md</code></p>
 <hr>
@@ -69,7 +69,15 @@
 </tr>
 <tr>
 <td>2 workflow cũ</td>
-<td>CÒN FILE, đã disabled, trỏ script đã xoá → cần xoá</td>
+<td>XONG — đã xoá (PR #277)</td>
+</tr>
+<tr>
+<td>Jekyll files</td>
+<td>XONG — đã xoá <code>_layouts/</code>, <code>_includes/</code>, <code>_config.yml</code>, <code>pages/</code>, <code>index.md</code></td>
+</tr>
+<tr>
+<td>Chạy thật trọn vòng</td>
+<td>XONG — PR #278: crawl 4 văn bản, gate PASS, build, tự merge</td>
 </tr>
 </tbody></table>
 <h2>2. Kiến trúc đã chốt</h2>
@@ -129,12 +137,19 @@ parse content-body, chuyển markdown (## Chương, ### Điều), ghi <code>van-
 </li>
 </ul>
 <h2>4. Việc tiếp theo</h2>
-<h3>Phase 4 — Dọn dẹp (đang làm)</h3>
+<h3>Phase 4 — Dọn dẹp (XONG, PR #277)</h3>
 <ul>
-<li>Xoá 2 workflow cũ: <code>crawl-legal-documents.yml</code>, <code>generate-vanban.yml</code>
-(đã disabled, trỏ script không tồn tại, push thẳng main + tạo PR cùng
-branch — trái quy tắc).</li>
-<li>Cập nhật README phần cấu trúc (Jekyll → HTML tĩnh).</li>
+<li>Xoá 2 workflow cũ: <code>crawl-legal-documents.yml</code>, <code>generate-vanban.yml</code>.</li>
+<li>Xoá Jekyll: <code>_layouts/</code>, <code>_includes/</code>, <code>_config.yml</code>, <code>pages/</code>, <code>index.md</code>.</li>
+<li>Cập nhật README sang kiến trúc HTML tĩnh.</li>
+<li>Sửa <code>scripts/check.mjs</code> bỏ tham chiếu <code>pages/</code>.</li>
+</ul>
+<h3>Kết quả chạy thật (run 50121703534, mode=auto, limit=4)</h3>
+<ul>
+<li>Crawl 4 văn bản: 440/NĐ-CP, 179/TT-BTC, 439/NĐ-CP, 81/TT-BNNMT — tất cả gate PASS.</li>
+<li>Build 762 trang → check PASS → tạo PR #278 → tự merge.</li>
+<li>Nội dung mới sống trên site: 200 <code>/van-ban/tai-chinh/179-2026-tt-btc.html</code>,
+<code>/van-ban/xuat-nhap-khau/439-2026-nd-cp.html</code>, <code>/van-ban/nong-nghiep/81-2026-tt-bnnmt.html</code>.</li>
 </ul>
 <h3>Phase 5 — Hoàn thiện gate</h3>
 <ul>

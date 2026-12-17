@@ -1,6 +1,6 @@
 # PLAN_CRAWL_LEGAL_AUTOMATION.md
 
-**Trạng thái**: ĐANG THỰC THI — Phase 1, 2, 3 xong; Phase 4 đang chạy
+**Trạng thái**: Phase 1-4 XONG và đã chạy thật; Phase 5, 6 còn mở
 **Ngày**: 2026-12-18
 **Liên quan**: `TASK_CRAWL_LEGAL_AUTOMATION.md`, `OCR_QUALITY_GATE.md`
 
@@ -17,7 +17,9 @@
 | Workflow legal-sync | XONG — chạy thật 2 lần, không lỗi |
 | Gate site (node check.mjs) | XONG — 11 kiểm tra |
 | Gate OCR fail-fast | XONG — truyền file không phải .md → exit 2 |
-| 2 workflow cũ | CÒN FILE, đã disabled, trỏ script đã xoá → cần xoá |
+| 2 workflow cũ | XONG — đã xoá (PR #277) |
+| Jekyll files | XONG — đã xoá `_layouts/`, `_includes/`, `_config.yml`, `pages/`, `index.md` |
+| Chạy thật trọn vòng | XONG — PR #278: crawl 4 văn bản, gate PASS, build, tự merge |
 
 ## 2. Kiến trúc đã chốt
 
@@ -62,11 +64,17 @@ timeout 240 phút.
 
 ## 4. Việc tiếp theo
 
-### Phase 4 — Dọn dẹp (đang làm)
-- Xoá 2 workflow cũ: `crawl-legal-documents.yml`, `generate-vanban.yml`
-  (đã disabled, trỏ script không tồn tại, push thẳng main + tạo PR cùng
-  branch — trái quy tắc).
-- Cập nhật README phần cấu trúc (Jekyll → HTML tĩnh).
+### Phase 4 — Dọn dẹp (XONG, PR #277)
+- Xoá 2 workflow cũ: `crawl-legal-documents.yml`, `generate-vanban.yml`.
+- Xoá Jekyll: `_layouts/`, `_includes/`, `_config.yml`, `pages/`, `index.md`.
+- Cập nhật README sang kiến trúc HTML tĩnh.
+- Sửa `scripts/check.mjs` bỏ tham chiếu `pages/`.
+
+### Kết quả chạy thật (run 50121703534, mode=auto, limit=4)
+- Crawl 4 văn bản: 440/NĐ-CP, 179/TT-BTC, 439/NĐ-CP, 81/TT-BNNMT — tất cả gate PASS.
+- Build 762 trang → check PASS → tạo PR #278 → tự merge.
+- Nội dung mới sống trên site: 200 `/van-ban/tai-chinh/179-2026-tt-btc.html`,
+  `/van-ban/xuat-nhap-khau/439-2026-nd-cp.html`, `/van-ban/nong-nghiep/81-2026-tt-bnnmt.html`.
 
 ### Phase 5 — Hoàn thiện gate
 - Bổ sung gate: kiểm số hiệu trong body vs front matter, page-coverage,
