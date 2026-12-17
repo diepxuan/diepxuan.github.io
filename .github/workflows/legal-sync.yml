@@ -59,7 +59,7 @@ jobs:
           node-version: '22'
 
       - name: Discovery — tìm văn bản mới
-        run: python3 scripts/crawl_discover.py
+        run: python3 scripts/crawl_discover.py --backfill
 
       - name: Fulltext — lấy toàn văn
         if: ${{ github.event.inputs.mode != 'discover' }}

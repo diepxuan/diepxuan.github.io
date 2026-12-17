@@ -60,9 +60,26 @@ def fetch(url: str, timeout: int = 45) -> str:
         return r.read().decode("utf-8", errors="replace")
 
 
+# Ky tu Cyrillic trong so hieu (vanban.chinhphu.vn co ban tra ve) —
+# vd "436/2026/NĐ-CР" voi Р=U+0420 thay vi P. Phai map truoc khi so khop.
+CYRILLIC = str.maketrans({
+    "\u0410": "a", "\u0412": "b", "\u0415": "e", "\u041a": "k", "\u041c": "m",
+    "\u041d": "h", "\u041e": "o", "\u0420": "p", "\u0421": "c", "\u0422": "t",
+    "\u0425": "x", "\u0423": "y",
+    "\u0430": "a", "\u0432": "b", "\u0435": "e", "\u043a": "k", "\u043c": "m",
+    "\u043d": "h", "\u043e": "o", "\u0440": "p", "\u0441": "c", "\u0442": "t",
+    "\u0445": "x", "\u0443": "y",
+})
+
+
+def normalize_code(s: str) -> str:
+    """Chuan hoa ky tu Cyrillic/Đ trong so hieu de hien thi."""
+    return s.translate(CYRILLIC).replace("Đ", "D")
+
+
 def norm_slug(s: str) -> str:
     """179/2026/TT-BTC -> 179-2026-tt-btc (khop slug trong URL luatvietnam)."""
-    t = s.lower().strip()
+    t = s.lower().strip().translate(CYRILLIC)
     t = t.replace("đ", "d").replace("Đ", "d")
     t = t.replace("/", "-").replace(" ", "-")
     t = re.sub(r"[^0-9a-z\-]", "", t)
@@ -390,7 +407,8 @@ def main() -> int:
     ok = fail = 0
     for e in pending:
         so = e.get("so_hieu", "")
-        url = find_url(urls, so)
+        # Backfill: entry da co nguon_url chinh xac tu sitemap -> dung luon.
+        url = e.get("nguon_url") or find_url(urls, so)
         if not url:
             log(f"  [skip] {e['docid']} {so}: khong thay URL trong sitemap")
             e["status"] = "blocked"
@@ -456,8 +474,8 @@ def main() -> int:
             f"date: {ngay}" if ngay else f"date: {today()}",
             f"modified: {today()}",
             f"group: {group}",
-            "so_hieu: " + q(so),
-            "docid: " + q(e["docid"]),
+            "so_hieu: " + q(normalize_code(so)),
+            "docid: " + q(e["docid"] or so),
             "source: luatvietnam.vn",
             "nguon_url: " + q(url),
             "phuong_phap_so_hoa: text-layer (luatvietnam.vn HTML, data-role=content-body)",
