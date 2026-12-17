@@ -232,6 +232,7 @@ def html_to_md(block: str) -> str:
             out.append(f"\n\n{txt}\n\n")
         pos = end if end else len(s)
     body = "".join(out)
+    body = body.replace("\r\n", "\n").replace("\r", "\n")
 
     # Con lai: the thuong
     body = re.sub(r"<br\s*/?>", "\n", body)
