@@ -92,23 +92,18 @@ Tài liệu phải đủ rõ để aiagent khác đọc là hiểu ngay.
 ## 5. Git Discipline (Tuyệt đối)
 
 Nguyên tắc bất biến:
-- Mỗi task = 1 branch mới.
-- Mỗi set thay đổi = 1 PR mới.
+- Mỗi task = 1 branch mới = 1 PR mới, hoặc cập nhật PR đang mở có liên quan.
+- Heartbeat/task tự động phải tạo PR (không chỉ tạo branch local rồi dừng).
 - Luôn commit cho mỗi thay đổi.
-- Không làm việc trực tiếp trên main.
+- Không làm việc trực tiếp trên main; không push trực tiếp main.
 
-Cấm tuyệt đối:
-- Tự ý push.
-- Tự ý tạo PR.
-- Tự ý merge, revert, close PR.
-- Cập nhật PR cũ.
-- Push thêm commit vào PR đã mở.
-- Force push vào branch cũ.
-- Push vào PR đã merge.
+Quyền tự động:
+- Được tự tạo PR cho task/heartbeat.
+- Chỉ commit + push lên nhánh PR mới hoặc PR đang mở có liên quan.
+- Không tự merge / revert / close PR; không force push.
+- Chỉ merge / revert / close khi Sếp yêu cầu rõ.
 
 Ngoại lệ được phép:
-- Khi Sếp giao rõ một task phải có PR để review, Bot được tạo branch, commit, push branch và mở PR cho đúng task đó.
-- Với heartbeat tự động, nếu task tạo/cập nhật nội dung hoặc tài liệu và kết quả đã kiểm tra đạt yêu cầu, heartbeat phải mở PR để Sếp review thay vì chỉ tạo branch local.
 - Riêng heartbeat `crawl-vanban`: được phép duy trì một PR làm việc active và push thêm commit vào PR đó cho đến khi Sếp review/merge/close. Nếu PR active gặp sự cố không thể tiếp tục an toàn, tạo PR heartbeat mới từ `main` và tiếp tục trên PR mới. Không áp dụng mô hình mỗi file một PR cho heartbeat này.
 
 Không được tự merge/close PR, trừ khi Sếp yêu cầu rõ trong phiên hiện tại.
