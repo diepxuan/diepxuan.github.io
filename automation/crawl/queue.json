@@ -305,30 +305,33 @@
    "so_hieu": "433/2026/NĐ-CP",
    "so_hieu_norm": "433/2026/NDCP",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:26:02",
+   "output": "van-ban/xay-dung/433-2026-nd-cp.md"
   },
   {
    "docid": "220566",
    "so_hieu": "87/2026/TT-BXD",
    "so_hieu_norm": "87/2026/TTBXD",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:26:04",
+   "output": "van-ban/xuat-nhap-khau/87-2026-tt-bxd.md"
   },
   {
    "docid": "220565",
    "so_hieu": "86/2026/TT-BXD",
    "so_hieu_norm": "86/2026/TTBXD",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-17T18:26:06",
+   "output": "van-ban/giao-thong/86-2026-tt-bxd.md"
   },
   {
    "docid": "220606",

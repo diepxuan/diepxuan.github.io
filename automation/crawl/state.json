@@ -51,14 +51,14 @@
   "220714",
   "220716"
  ],
- "last_poll_at": "2026-12-17T18:21:53+00:00",
+ "last_poll_at": "2026-12-17T18:25:58+00:00",
  "totals": {
   "listing_rows": 50,
   "queued": 87,
   "seen": 50,
-  "backfill": 37,
+  "backfill": 0,
   "fulltext_ok": 3,
   "fulltext_fail": 0
  },
- "last_success": "2026-12-18T01:22:50"
+ "last_success": "2026-12-17T18:26:06"
 }
