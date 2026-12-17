@@ -27,7 +27,7 @@
 <div class="container">
   <div class="content">
 <article class="doc"><h1>PLAN_CRAWL_LEGAL_AUTOMATION.md</h1>
-<p><strong>Trạng thái</strong>: Phase 1-4 XONG và đã chạy thật; Phase 5, 6 còn mở
+<p><strong>Trạng thái</strong>: Phase 1-4 XONG và đã chạy thật; backfill XONG; Phase 5 còn mở
 <strong>Ngày</strong>: 2026-12-18
 <strong>Liên quan</strong>: <code>TASK_CRAWL_LEGAL_AUTOMATION.md</code>, <code>OCR_QUALITY_GATE.md</code></p>
 <hr>
@@ -77,7 +77,11 @@
 </tr>
 <tr>
 <td>Chạy thật trọn vòng</td>
-<td>XONG — PR #278: crawl 4 văn bản, gate PASS, build, tự merge</td>
+<td>XONG — PR #278, #282: crawl, gate PASS, build, tự merge</td>
+</tr>
+<tr>
+<td>Backfill từ sitemap</td>
+<td>XONG — PR #281: <code>--backfill</code>, nhặt 37 văn bản thiếu</td>
 </tr>
 </tbody></table>
 <h2>2. Kiến trúc đã chốt</h2>
@@ -158,13 +162,56 @@ corpus-diff (không mất &gt;2% văn bản).</li>
 <li>Baseline nợ hiện tại: 410 file thiếu field, 36 nhóm trùng số hiệu
 (xem <code>scripts/premerge_check.py</code>) — task riêng.</li>
 </ul>
-<h3>Phase 6 — Backfill</h3>
+<h3>Phase 6 — Backfill (XONG một phần, PR #281)</h3>
 <ul>
-<li>Kho 2026 còn ~1000 văn bản chưa có (44% thiếu). Queue hiện chỉ lấy trang
-đầu listing (50 văn bản/lần). Cần backfill theo năm với POST pager.</li>
-<li>Sitemap luatvietnam chỉ có NĐ/TT; cần dùng <code>sitemap_document1..385</code> cho
-loại khác (đã thêm vào crawler).</li>
+<li><code>crawl_discover.py --backfill</code>: đọc <code>sitemap_document1..5</code>, trích số hiệu từ
+URL, bỏ trùng stem file và queue. Lần đầu nhặt 37 văn bản.</li>
+<li><code>crawl_fulltext.py</code>: dùng <code>nguon_url</code> của entry backfill.</li>
+<li>Sửa lỗi ký tự Cyrillic <code>Р</code> (U+0420) trong số hiệu từ vanban.chinhphu.vn —
+chuẩn hoá ở <code>norm_slug</code>, discovery, <code>so_hieu</code> front matter.</li>
 </ul>
+<p><strong>Còn</strong>: sitemap <code>documentN</code> có 385 file (mỗi file 1000 URL). Hiện mới tải 5
+file (517 URL <code>-d1</code>). Cần tăng phạm vi để phủ hết backlog.</p>
+<h3>Kết quả cuối (2026-12-18)</h3>
+<table>
+<thead>
+<tr>
+<th>Chỉ số</th>
+<th>Trước</th>
+<th>Sau</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Văn bản <code>van-ban/</code></td>
+<td>745</td>
+<td>774</td>
+</tr>
+<tr>
+<td>Trang HTML</td>
+<td>758</td>
+<td>792</td>
+</tr>
+<tr>
+<td>Workflow crawl hoạt động</td>
+<td>0</td>
+<td>1 (<code>legal-sync</code>, cron 3h)</td>
+</tr>
+<tr>
+<td>Workflow chết còn file</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Jekyll artifacts</td>
+<td>6 mục</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Queue</td>
+<td>—</td>
+<td>87 entry (29 đã crawl, 57 chờ)</td>
+</tr>
+</tbody></table>
 <h2>5. Rủi ro còn mở</h2>
 <table>
 <thead>

@@ -1,6 +1,6 @@
 # PLAN_CRAWL_LEGAL_AUTOMATION.md
 
-**Trạng thái**: Phase 1-4 XONG và đã chạy thật; Phase 5, 6 còn mở
+**Trạng thái**: Phase 1-4 XONG và đã chạy thật; backfill XONG; Phase 5 còn mở
 **Ngày**: 2026-12-18
 **Liên quan**: `TASK_CRAWL_LEGAL_AUTOMATION.md`, `OCR_QUALITY_GATE.md`
 
@@ -19,7 +19,8 @@
 | Gate OCR fail-fast | XONG — truyền file không phải .md → exit 2 |
 | 2 workflow cũ | XONG — đã xoá (PR #277) |
 | Jekyll files | XONG — đã xoá `_layouts/`, `_includes/`, `_config.yml`, `pages/`, `index.md` |
-| Chạy thật trọn vòng | XONG — PR #278: crawl 4 văn bản, gate PASS, build, tự merge |
+| Chạy thật trọn vòng | XONG — PR #278, #282: crawl, gate PASS, build, tự merge |
+| Backfill từ sitemap | XONG — PR #281: `--backfill`, nhặt 37 văn bản thiếu |
 
 ## 2. Kiến trúc đã chốt
 
@@ -82,11 +83,26 @@ timeout 240 phút.
 - Baseline nợ hiện tại: 410 file thiếu field, 36 nhóm trùng số hiệu
   (xem `scripts/premerge_check.py`) — task riêng.
 
-### Phase 6 — Backfill
-- Kho 2026 còn ~1000 văn bản chưa có (44% thiếu). Queue hiện chỉ lấy trang
-  đầu listing (50 văn bản/lần). Cần backfill theo năm với POST pager.
-- Sitemap luatvietnam chỉ có NĐ/TT; cần dùng `sitemap_document1..385` cho
-  loại khác (đã thêm vào crawler).
+### Phase 6 — Backfill (XONG một phần, PR #281)
+- `crawl_discover.py --backfill`: đọc `sitemap_document1..5`, trích số hiệu từ
+  URL, bỏ trùng stem file và queue. Lần đầu nhặt 37 văn bản.
+- `crawl_fulltext.py`: dùng `nguon_url` của entry backfill.
+- Sửa lỗi ký tự Cyrillic `Р` (U+0420) trong số hiệu từ vanban.chinhphu.vn —
+  chuẩn hoá ở `norm_slug`, discovery, `so_hieu` front matter.
+
+**Còn**: sitemap `documentN` có 385 file (mỗi file 1000 URL). Hiện mới tải 5
+file (517 URL `-d1`). Cần tăng phạm vi để phủ hết backlog.
+
+### Kết quả cuối (2026-12-18)
+
+| Chỉ số | Trước | Sau |
+|---|---|---|
+| Văn bản `van-ban/` | 745 | 774 |
+| Trang HTML | 758 | 792 |
+| Workflow crawl hoạt động | 0 | 1 (`legal-sync`, cron 3h) |
+| Workflow chết còn file | 2 | 0 |
+| Jekyll artifacts | 6 mục | 0 |
+| Queue | — | 87 entry (29 đã crawl, 57 chờ) |
 
 ## 5. Rủi ro còn mở
 
