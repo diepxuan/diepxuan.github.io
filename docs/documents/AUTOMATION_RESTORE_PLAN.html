@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/AUTOMATION_RESTORE_PLAN | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/AUTOMATION_RESTORE_PLAN.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>AUTOMATION_RESTORE_PLAN.md</h1>
+<p>Phương án khôi phục automation cho workspace github-io.
+Trạng thái: <strong>ĐANG CHỜ SẾP DUYỆT</strong> — không có thay đổi hệ thống nào được thực hiện.</p>
+<p>Ngày lập: 2026-11-12. Cập nhật: 2026-12-17 — bỏ phương án gateway cũ theo yêu cầu Sếp.
+Người lập: Bot.</p>
+<hr>
+<h2>1. Hiện trạng (đo tại thời điểm lập)</h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cron job <code>crawl-vanban</code></td>
+<td>Không còn chạy. Lần chạy OK cuối: 2026-09-15 13:18</td>
+</tr>
+<tr>
+<td>Hermes cron</td>
+<td><code>hermes cron list</code> → &quot;No scheduled jobs&quot;</td>
+</tr>
+<tr>
+<td>systemd timer</td>
+<td>Không có timer nào cho github-io</td>
+</tr>
+<tr>
+<td>crontab root</td>
+<td>Trống (chỉ ghi chú mặc định)</td>
+</tr>
+<tr>
+<td>Node runtime</td>
+<td><code>/usr/bin/node</code> <strong>không còn</strong>; DSH chạy bằng <code>~/.nvm/versions/node/v26.13.0/bin/node</code></td>
+</tr>
+<tr>
+<td>DSH web service</td>
+<td><code>dsh-web.service</code> active, enabled, chạy OK</td>
+</tr>
+</tbody></table>
+<p><strong>Kết luận</strong>: không tồn tại bất kỳ scheduler nào đang gọi workspace này. Toàn bộ nội dung dừng từ 2026-09-15 là do thiếu automation, không phải do lỗi nội dung.</p>
+<hr>
+<h2>2. Bối cảnh</h2>
+<p>Automation trước đây chạy qua một gateway đã bị gỡ khỏi máy ngày 2026-11-05.</p>
+<p>Nguyên nhân dừng: model cấu hình trên provider <code>9router</code> không tồn tại — API trả 114 model,
+không có model nào khớp tên đã cấu hình. Mọi run đều <code>FailoverError: The selected model was not found by the provider</code>, cron ghi <code>consecutive_errors = 1174</code>.</p>
+<p>Đây là lỗi cấu hình, không phải lỗi nội dung. phương án cũ đã được loại bỏ; chỉ còn hai
+lựa chọn dưới đây.</p>
+<hr>
+<h2>3. Hai phương án</h2>
+<h3>Phương án 1 — Hermes cron (khuyến nghị)</h3>
+<p>Hermes gateway đang chạy sẵn (PID 444, <code>gateway_state: running</code>, Telegram connected).
+Chỉ cần tạo job định kỳ.</p>
+<pre><code class="language-bash">hermes cron create &quot;every 2h&quot; \
+  --name crawl-vanban \
+  --workdir /data/github-io \
+  --deliver local \
+  &quot;Đọc HEARTBEAT.md trong workspace và thực hiện đúng quy trình task crawl-vanban. Tuân thủ SOUL.md và OCR_QUALITY_GATE.md.&quot;
+</code></pre>
+<p>Cú pháp đã kiểm chứng tại 2026-11-12 bằng <code>hermes cron create --help</code>:</p>
+<pre><code class="language-text">usage: hermes cron create [-h] [--name NAME] [--deliver DELIVER]
+                          [--repeat REPEAT] [--skill SKILLS] [--script SCRIPT]
+                          [--no-agent] [--workdir WORKDIR]
+                          schedule [prompt]
+</code></pre>
+<ul>
+<li><code>schedule</code>: <code>30m</code>, <code>every 2h</code>, hoặc cron expression <code>0 9 * * *</code>.</li>
+<li><code>--workdir</code>: inject <code>AGENTS.md</code> của repo và dùng làm cwd — đúng nhu cầu.</li>
+<li><code>--deliver local</code>: kết quả lưu local, không đẩy ra kênh chat.</li>
+<li><code>--no-agent</code>: chế độ watchdog, chạy script không qua LLM (dùng khi chỉ cần kiểm tra trạng thái).</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Ưu điểm</th>
+<th>Nhược điểm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Không cài thêm package; dùng runtime đang chạy</td>
+<td>Phải map lại logic HEARTBEAT.md sang prompt của Hermes</td>
+</tr>
+<tr>
+<td>Không đụng tới node/systemd</td>
+<td>Khác engine so với lịch sử commit trước đây</td>
+</tr>
+<tr>
+<td>Không phụ thuộc gateway cũ</td>
+<td>Cần kiểm chứng skills/tools tương đương (spawn sub-agent, git, ocr)</td>
+</tr>
+<tr>
+<td>Có sẵn cơ chế kanban dispatch (<code>dispatch_in_gateway: true</code>)</td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Rủi ro: <strong>trung bình</strong>, nhưng có thể kiểm chứng từng bước.</p>
+<h3>Phương án 2 — Cron hệ thống gọi DSH headless (đơn giản nhất)</h3>
+<p>Dùng <code>crontab</code> gọi <code>dsh headless</code> mỗi 30 phút.</p>
+<pre><code class="language-bash"># crontab -e
+*/30 * * * * cd /data/github-io &amp;&amp; PATH=/root/.nvm/versions/node/v26.13.0/bin:$PATH /root/.npm-global/bin/dsh headless &quot;Đọc HEARTBEAT.md và thực hiện task crawl-vanban theo đúng quy trình&quot; &gt;&gt; /var/log/github-io-heartbeat.log 2&gt;&amp;1
+</code></pre>
+<table>
+<thead>
+<tr>
+<th>Ưu điểm</th>
+<th>Nhược điểm</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Đơn giản nhất, không phụ thuộc gateway nào</td>
+<td>Không có state/session continuity giữa các lần chạy</td>
+</tr>
+<tr>
+<td>Dễ debug (log thẳng ra file)</td>
+<td>Không có cơ chế chống chạy chồng (overlap)</td>
+</tr>
+<tr>
+<td>Không đụng cấu hình hiện có</td>
+<td>Mỗi lần chạy là session mới, tốn context đọc lại quy trình</td>
+</tr>
+</tbody></table>
+<p>Rủi ro: <strong>thấp</strong> về hệ thống, nhưng chất lượng vận hành thấp hơn.</p>
+<hr>
+<h2>4. So sánh</h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>1 — Hermes cron</th>
+<th>2 — DSH + crontab</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Công sức triển khai</td>
+<td>Trung bình</td>
+<td>Thấp</td>
+</tr>
+<tr>
+<td>Rủi ro hệ thống</td>
+<td>Trung bình</td>
+<td>Thấp</td>
+</tr>
+<tr>
+<td>Continuity giữa các lần chạy</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Chống chạy chồng</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Khôi phục đúng hành vi cũ</td>
+<td>Gần đúng</td>
+<td>Khác</td>
+</tr>
+<tr>
+<td>Phụ thuộc mới</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+</tbody></table>
+<p><strong>Khuyến nghị: Phương án 1</strong>, có phương án 2 làm bước đệm.</p>
+<hr>
+<h2>5. Kế hoạch triển khai đề xuất (Phương án 1)</h2>
+<h3>Bước 0 — Kiểm chứng trước khi đổi (không thay đổi hệ thống)</h3>
+<ol>
+<li><code>hermes cron create --help</code> để lấy cú pháp chính xác.</li>
+<li>Chạy thử một lượt <strong>thủ công</strong> <code>dsh headless</code> với prompt heartbeat, xem bot có thực hiện đúng quy trình không.</li>
+<li>Xác nhận bot có quyền: tạo branch, commit, push, tạo PR (kiểm tra <code>gh auth status</code>).</li>
+<li>Đo thời gian một lượt chạy để chọn interval phù hợp (30m có thể quá dày).</li>
+</ol>
+<h3>Bước 1 — Pilot 1 task, interval dài</h3>
+<ul>
+<li>Tạo job <code>crawl-vanban</code> với interval <strong>2h</strong> thay vì 30m.</li>
+<li>Theo dõi 3 lượt chạy liên tiếp.</li>
+<li>Điều kiện dừng khẩn: nếu 2 lượt liên tiếp fail → tự disable job, báo Sếp.</li>
+</ul>
+<h3>Bước 2 — Nâng dần</h3>
+<ul>
+<li>Nếu 3 lượt OK và PR active được cập nhật đúng: nâng lên 1h, rồi 30m.</li>
+<li>Không nâng nếu tỉ lệ lỗi &gt; 20%.</li>
+</ul>
+<h3>Bước 3 — Bổ sung guard</h3>
+<ul>
+<li>Chống chạy chồng: kiểm tra lock file trước khi chạy.</li>
+<li>Giới hạn: mỗi lượt tối đa 1 văn bản crawl (tránh PR phình to).</li>
+<li>Tự động tạo PR mới nếu PR active đã merged/closed.</li>
+</ul>
+<hr>
+<h2>6. Việc cần Sếp quyết</h2>
+<ol>
+<li>Chọn phương án nào trong 1 / 2.</li>
+<li>Nếu chọn 1: có đồng ý chạy thử thủ công 1 lượt trước khi tạo cron không.</li>
+<li>Interval khởi điểm: 2h (đề xuất) hay giữ 30m như cũ.</li>
+<li>Mức tự chủ: bot được tự push + tạo PR như trước, hay chỉ commit local để Sếp review.</li>
+</ol>
+<hr>
+<h2>7. Ghi chú kỹ thuật</h2>
+<ul>
+<li><code>9router</code> test tại 2026-11-12: endpoint <code>http://10.0.0.101:3000/v1/models</code> trả 114 model; các model cấu hình cũ không tồn tại.</li>
+<li><code>/usr/bin/node</code> đã mất; mọi script dùng <code>#!/usr/bin/env node</code> chỉ chạy khi PATH có nvm. <code>dsh-web.service</code> đã xử lý đúng bằng cách <code>source /root/.nvm/nvm.sh</code>.</li>
+</ul>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

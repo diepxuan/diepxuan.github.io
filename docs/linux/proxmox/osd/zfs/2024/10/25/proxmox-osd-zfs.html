@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create Ceph OSD over ZFS | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/linux/proxmox/osd/zfs/2024/10/25/proxmox-osd-zfs.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h2>How to Create Ceph OSD over ZFS</h2>
+<h3><strong>Tạo một khối ZFS mới (ví dụ: tank/osd0) để sử dụng làm OSD:</strong></h3>
+<pre><code class="language-bash">zfs create -V 2T rpool/osd0
+</code></pre>
+<p>Option <code>-V 2T</code> cài đặt size cho khối ZFS nhằm fix lỗi <code>lsblk: /dev/zvol/rpool/osd0: not a block device</code></p>
+<p>Xác minh Khối ZFS đã Tạo
+Để đảm bảo rằng khối ZFS đã được tạo thành công, bạn có thể kiểm tra bằng lệnh sau:</p>
+<pre><code class="language-bash">zfs list
+</code></pre>
+<h3><strong>Đăng ký OSD với Ceph</strong></h3>
+<pre><code class="language-bash">ceph-volume lvm create --data /dev/zvol/rpool/osd0
+</code></pre>
+<p>Tuỳ  phiên bản Proxmox thì sẽ có vị trí keyring khác nhau, đôi khi sẽ gặp lỗi <code>auth: unable to find a keyring on /etc/pve/priv/ceph.client.bootstrap-osd.keyring: (2) No such file or  directory</code>
+Để khắc phục lỗi này, bạn cần tạo keyring cho OSD bootstrap client.
+Kiểm tra và tạo thư mục</p>
+<pre><code class="language-bash">mkdir -p /etc/pve/priv
+mkdir -p /var/lib/ceph/bootstrap-osd/
+</code></pre>
+<p>Lấy thông tin keyring từ danh sánh</p>
+<pre><code>$ ceph auth ls
+...
+client.bootstrap-osd
+        key: AQA...DRA==
+        caps: [mon] allow profile bootstrap-osd
+...
+</code></pre>
+<p>Cấu hình và cài đặt keyring</p>
+<pre><code class="language-bash">ceph-authtool /etc/pve/priv/ceph.client.bootstrap-osd.keyring --create-keyring --gen-key -n client.bootstrap-osd
+ceph-authtool /etc/pve/priv/ceph.client.bootstrap-osd.keyring -n client.bootstrap-osd --add-key AQA...DRA==
+ceph-authtool /etc/pve/priv/ceph.client.bootstrap-osd.keyring -n client.bootstrap-osd --cap mon &quot;allow profile bootstrap-osd&quot;
+ceph-authtool /var/lib/ceph/bootstrap-osd/ceph.keyring --create-keyring --gen-key -n client.bootstrap-osd
+ceph-authtool /var/lib/ceph/bootstrap-osd/ceph.keyring -n client.bootstrap-osd --add-key AQA...DRA==
+ceph-authtool /var/lib/ceph/bootstrap-osd/ceph.keyring -n client.bootstrap-osd --cap mon &quot;allow profile bootstrap-osd&quot;
+</code></pre>
+<p>Lỗi &quot;Cannot use /dev/zd256: device is rejected by filter config&quot; xuất hiện khi Ceph không cho phép sử dụng một thiết bị do cấu hình filter. Đây là một vấn đề phổ biến khi bạn cố gắng tạo OSD từ một ZFS volume.
+Để giải quyết vấn đề này, bạn cần đảm bảo rằng cấu hình filter cho phép sử dụng các thiết bị ZFS (zvol). Dưới đây là các bước chi tiết để khắc phục lỗi này: </p>
+<h3><strong>Kiểm tra Cấu hình LVM</strong></h3>
+<ol>
+<li><p><strong>Mở file cấu hình LVM</strong>:
+Thông thường, file cấu hình Ceph sẽ nằm trong <code>/etc/etc/lvm/lvm.conf</code>.</p>
+<pre><code class="language-bash">nano /etc/lvm/lvm.conf
+</code></pre>
+</li>
+<li><p><strong>Kiểm tra các cấu hình filter</strong>:
+Tìm dòng có chứa <code>global_filter=[&quot;r|/dev/zd.*|&quot;,&quot;r|/dev/rbd.*|&quot;]</code> hoặc tương tự:</p>
+<pre><code class="language-ini">devices {
+    # added by pve-manager to avoid scanning ZFS zvols and Ceph rbds
+    # global_filter=[&quot;r|/dev/zd.*|&quot;,&quot;r|/dev/rbd.*|&quot;]
+    global_filter=[&quot;r|/dev/rbd.*|&quot;]
+}
+</code></pre>
+</li>
+<li><p><strong>Lưu và đóng file</strong>:
+Nếu bạn đang sử dụng <code>nano</code>, nhấn <code>CTRL + O</code>, sau đó <code>Enter</code> để lưu và <code>CTRL + X</code> để thoát.</p>
+</li>
+</ol>
+<h3><strong>Tạo OSD từ ZFS Volume</strong></h3>
+<ol>
+<li><strong>Tạo OSD</strong>:
+Sau khi đã thay đổi cấu hình, hãy thử tạo OSD một lần nữa:<pre><code class="language-bash">ceph-volume lvm create --data /dev/zvol/rpool/osd0
+</code></pre>
+</li>
+</ol>
+<h3><strong>Kiểm tra OSD</strong></h3>
+<p>Sau khi thực hiện lệnh trên, kiểm tra lại trạng thái OSD:</p>
+<pre><code class="language-bash">ceph osd tree
+</code></pre>
+<h3><strong>Khởi động lại Dịch vụ Ceph (Nếu cần)</strong></h3>
+<p>Nếu bạn vẫn gặp lỗi sau khi thay đổi cấu hình, có thể bạn cần khởi động lại dịch vụ Ceph:</p>
+<pre><code class="language-bash">systemctl restart ceph.target
+</code></pre>
+<h3><strong>NOTE</strong></h3>
+<pre><code class="language-bash"> ceph-volume lvm create --data /dev/zvol/rpool/osd0
+Running command: /usr/bin/ceph-authtool --gen-print-key
+Running command: /usr/bin/ceph --cluster ceph --name client.bootstrap-osd --keyring /var/lib/ceph/bootstrap-osd/ceph.keyring -i - osd new 74208717-4437-4f61-8f95-8acefdf9d3ce
+Running command: vgcreate --force --yes ceph-cddba46d-e077-4c48-ab7d-00dde3466f05 /dev/zd0
+ stdout: Physical volume &quot;/dev/zd0&quot; successfully created.
+ stdout: Volume group &quot;ceph-cddba46d-e077-4c48-ab7d-00dde3466f05&quot; successfully created
+Running command: lvcreate --yes -l 127999 -n osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce ceph-cddba46d-e077-4c48-ab7d-00dde3466f05
+ stdout: Logical volume &quot;osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce&quot; created.
+Running command: /usr/bin/ceph-authtool --gen-print-key
+Running command: /usr/bin/mount -t tmpfs tmpfs /var/lib/ceph/osd/ceph-1
+--&gt; Executable selinuxenabled not in PATH: /usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Running command: /usr/bin/chown -h ceph:ceph /dev/ceph-cddba46d-e077-4c48-ab7d-00dde3466f05/osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce
+Running command: /usr/bin/chown -R ceph:ceph /dev/dm-1
+Running command: /usr/bin/ln -s /dev/ceph-cddba46d-e077-4c48-ab7d-00dde3466f05/osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce /var/lib/ceph/osd/ceph-1/block
+Running command: /usr/bin/ceph --cluster ceph --name client.bootstrap-osd --keyring /var/lib/ceph/bootstrap-osd/ceph.keyring mon getmap -o /var/lib/ceph/osd/ceph-1/activate.monmap
+ stderr: got monmap epoch 2
+--&gt; Creating keyring file for osd.1
+Running command: /usr/bin/chown -R ceph:ceph /var/lib/ceph/osd/ceph-1/keyring
+Running command: /usr/bin/chown -R ceph:ceph /var/lib/ceph/osd/ceph-1/
+Running command: /usr/bin/ceph-osd --cluster ceph --osd-objectstore bluestore --mkfs -i 1 --monmap /var/lib/ceph/osd/ceph-1/activate.monmap --keyfile - --osd-data /var/lib/ceph/osd/ceph-1/ --osd-uuid 74208717-4437-4f61-8f95-8acefdf9d3ce --setuser ceph --setgroup ceph
+ stderr: 2024-10-31T09:18:22.295+0700 7e5ab9950840 -1 bluestore(/var/lib/ceph/osd/ceph-1//block) _read_bdev_label unable to decode label at offset 102: void bluestore_bdev_label_t::decode(ceph::buffer::v15_2_0::list::const_iterator&amp;) decode past end of struct encoding: Malformed input [buffer:3]
+ stderr: 2024-10-31T09:18:22.295+0700 7e5ab9950840 -1 bluestore(/var/lib/ceph/osd/ceph-1//block) _read_bdev_label unable to decode label at offset 102: void bluestore_bdev_label_t::decode(ceph::buffer::v15_2_0::list::const_iterator&amp;) decode past end of struct encoding: Malformed input [buffer:3]
+ stderr: 2024-10-31T09:18:22.295+0700 7e5ab9950840 -1 bluestore(/var/lib/ceph/osd/ceph-1//block) _read_bdev_label unable to decode label at offset 102: void bluestore_bdev_label_t::decode(ceph::buffer::v15_2_0::list::const_iterator&amp;) decode past end of struct encoding: Malformed input [buffer:3]
+ stderr: 2024-10-31T09:18:22.296+0700 7e5ab9950840 -1 bluestore(/var/lib/ceph/osd/ceph-1/) _read_fsid unparsable uuid
+--&gt; ceph-volume lvm prepare successful for: /dev/zd0
+Running command: /usr/bin/chown -R ceph:ceph /var/lib/ceph/osd/ceph-1
+Running command: /usr/bin/ceph-bluestore-tool --cluster=ceph prime-osd-dir --dev /dev/ceph-cddba46d-e077-4c48-ab7d-00dde3466f05/osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce --path /var/lib/ceph/osd/ceph-1 --no-mon-config
+Running command: /usr/bin/ln -snf /dev/ceph-cddba46d-e077-4c48-ab7d-00dde3466f05/osd-block-74208717-4437-4f61-8f95-8acefdf9d3ce /var/lib/ceph/osd/ceph-1/block
+Running command: /usr/bin/chown -h ceph:ceph /var/lib/ceph/osd/ceph-1/block
+Running command: /usr/bin/chown -R ceph:ceph /dev/dm-1
+Running command: /usr/bin/chown -R ceph:ceph /var/lib/ceph/osd/ceph-1
+Running command: /usr/bin/systemctl enable ceph-volume@lvm-1-74208717-4437-4f61-8f95-8acefdf9d3ce
+ stderr: Created symlink /etc/systemd/system/multi-user.target.wants/ceph-volume@lvm-1-74208717-4437-4f61-8f95-8acefdf9d3ce.service → /lib/systemd/system/ceph-volume@.service.
+Running command: /usr/bin/systemctl enable --runtime ceph-osd@1
+Running command: /usr/bin/systemctl start ceph-osd@1
+--&gt; ceph-volume lvm activate successful for osd ID: 1
+--&gt; ceph-volume lvm create successful for: /dev/zd0
+</code></pre>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

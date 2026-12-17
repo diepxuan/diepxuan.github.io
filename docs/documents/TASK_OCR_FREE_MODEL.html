@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/TASK_OCR_FREE_MODEL | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/TASK_OCR_FREE_MODEL.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>TASK_OCR_FREE_MODEL.md</h1>
+<p><strong>Trạng thái</strong>: CHỜ SẾP DUYỆT
+<strong>Loại</strong>: Task nghiên cứu / nâng cấp pipeline OCR
+<strong>Ngày tạo</strong>: 2026-11-12
+<strong>Liên quan</strong>: <code>documents/OCR_QUALITY_GATE.md</code>, <code>scripts/ocr_pdf.py</code>, <code>HEARTBEAT.md</code> mục 3</p>
+<hr>
+<h2>1. Vấn đề</h2>
+<p>Pipeline OCR hiện tại dùng <code>tesseract -l vie</code> trên ảnh <code>pdftoppm</code>. Chất lượng <strong>không đủ</strong>
+cho văn bản pháp luật: sai dấu, sai từ, sai số hiệu → <strong>sai nghĩa pháp lý</strong>.</p>
+<p>Bằng chứng từ đợt sửa 2026-11-12 (sau khi PR #266 merge):</p>
+<table>
+<thead>
+<tr>
+<th>Lỗi</th>
+<th>Số chỗ</th>
+<th>File dính</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>chỉ thường xuyên</code> (đúng: <code>chi thường xuyên</code>)</td>
+<td>48</td>
+<td>10</td>
+</tr>
+<tr>
+<td><code>thâm quyền</code> / <code>thấm quyền</code> (đúng: <code>thẩm quyền</code>)</td>
+<td>49</td>
+<td>14</td>
+</tr>
+<tr>
+<td><code>chuyên đổi số</code> (đúng: <code>chuyển đổi số</code>)</td>
+<td>9</td>
+<td>9</td>
+</tr>
+<tr>
+<td><code>hăng năm</code> (đúng: <code>hằng năm</code>)</td>
+<td>6</td>
+<td>5</td>
+</tr>
+<tr>
+<td>Ký tự rác <code>¬ © § † ø ®</code></td>
+<td>91 dòng</td>
+<td>21</td>
+</tr>
+</tbody></table>
+<p>Đây chỉ là phần <strong>phát hiện được bằng pattern</strong>. Lỗi sai nghĩa nhưng không khớp pattern
+thì <strong>không ai biết</strong>. Đó là rủi ro pháp lý thật.</p>
+<h2>2. Thực nghiệm đã chạy (2026-11-12)</h2>
+<h3>Thiết lập</h3>
+<ul>
+<li>PDF mẫu: <code>136-btc.signed.pdf</code> (392 KB, 2 trang) — Thông tư 136/2026/TT-BTC.</li>
+<li>Ảnh: <code>pdftoppm -r 200 -png</code>, trang 1 (466 KB).</li>
+<li>Model truy cập qua 9router <code>http://10.0.0.101:3000/v1</code>, ảnh gửi dạng base64 data URL.</li>
+</ul>
+<h3>Kết quả</h3>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Kết quả</th>
+<th>Thời gian</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>tesseract 5.3</code> (baseline)</td>
+<td>7 lỗi/trang</td>
+<td>~1 s</td>
+</tr>
+<tr>
+<td><code>llmfree-tier</code></td>
+<td><strong>Chính xác</strong></td>
+<td>15 s</td>
+</tr>
+<tr>
+<td><code>llmfree</code></td>
+<td>Trả về rỗng</td>
+<td>23 s</td>
+</tr>
+<tr>
+<td><code>ocz/glm-5.3-flash-free</code></td>
+<td>429 FreeUsageLimitError</td>
+<td>1 s</td>
+</tr>
+<tr>
+<td><code>openrouter/google/gemma-4-31b-it:free</code></td>
+<td>429 provider error</td>
+<td>1 s</td>
+</tr>
+</tbody></table>
+<h3>So sánh trực tiếp trên cùng trang, cùng ảnh</h3>
+<p><strong>Tesseract 5.3 (<code>-l vie</code>, 200 DPI):</strong></p>
+<pre><code>Số: 136/2026/TT-BTC Hà Nội, ngày 14 tháng 9 năm 2026
+
+THÔNG TƯ
+
+Sữa đổi, bồ sung khoăn 2 Điều 3 của Thông tư số 158/2025/TT-BTC ngày 31
+tháng 12 năm 2025 của Bộ trưởng Bộ Tài chính quy định chỉ tiết một số
+...
+Căn cứ Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 được sửa đối, bỏ
+sung bởi Luật sô 09/2026/QH16;
+...
+Căn cứ Nghị định số ) 29/2025/NĐ-CP của Chính phủ quy định chức năng,
+nhiệm vụ, quyên hạn và cơ cầu tỖ chức của Bộ Tài chính ...
+</code></pre>
+<p><strong><code>llmfree-tier</code> (cùng ảnh):</strong></p>
+<pre><code>Số: 136/2026/TT-BTC
+Hà Nội, ngày 14 tháng 9 năm 2026
+
+THÔNG TƯ
+
+Sửa đổi, bổ sung khoản 2 Điều 3 của Thông tư số 158/2025/TT-BTC ngày 31 tháng 12 năm 2025 của Bộ trưởng Bộ Tài chính quy định chi tiết một số điều của Nghị định số 360/2025/NĐ-CP ...
+...
+Căn cứ Luật Thuế tiêu thụ đặc biệt số 66/2025/QH15 được sửa đổi, bổ sung bởi Luật số 09/2026/QH16;
+...
+Căn cứ Nghị định số 360/2025/NĐ-CP của Chính phủ quy định chi tiết thi hành một số điều ...
+</code></pre>
+<p><strong>Đối chiếu từng lỗi:</strong></p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Tesseract</th>
+<th>Đúng (model đọc ra)</th>
+<th>Loại lỗi</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>Sữa đổi</code></td>
+<td><code>Sửa đổi</code></td>
+<td>sai dấu thanh</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>bồ sung</code></td>
+<td><code>bổ sung</code></td>
+<td>sai dấu thanh</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>khoăn</code></td>
+<td><code>khoản</code></td>
+<td>sai dấu</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>chỉ tiết</code></td>
+<td><code>chi tiết</code></td>
+<td>sai dấu thanh</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>sửa đối</code></td>
+<td><code>sửa đổi</code></td>
+<td>sai dấu thanh</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>bỏ sung</code></td>
+<td><code>bổ sung</code></td>
+<td>sai dấu thanh</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>Luật sô 09</code></td>
+<td><code>Luật số 09</code></td>
+<td>sai dấu</td>
+</tr>
+<tr>
+<td>8</td>
+<td><code>Nghị định số ) 29</code></td>
+<td><code>Nghị định số 360</code></td>
+<td><strong>mất chữ số</strong></td>
+</tr>
+<tr>
+<td>9</td>
+<td><code>cơ cầu tỖ chức</code></td>
+<td><code>cơ cấu tổ chức</code></td>
+<td>sai dấu</td>
+</tr>
+<tr>
+<td>10</td>
+<td><code>Thôi gian ký: ... 16:80: 0</code></td>
+<td><code>Thời gian ký: 14/09/2026 16:50:00 +07:00</code></td>
+<td>sai giờ</td>
+</tr>
+<tr>
+<td>11</td>
+<td><code>quy định chỉ tiết thị hành</code></td>
+<td><code>quy định chi tiết thi hành</code></td>
+<td>sai dấu</td>
+</tr>
+</tbody></table>
+<p><strong>Kết luận</strong>: 11 lỗi trên 1 trang, model sửa đúng cả 11. Đặc biệt lỗi #8 (<code>số ) 29</code> →
+<code>số 360</code>) là loại <strong>làm sai số hiệu văn bản</strong> — nguy hiểm nhất về pháp lý, tesseract
+không tự phát hiện được bằng pattern.</p>
+<p>Ghi chú trung thực: đây là mẫu nhỏ (1 trang, 1 PDF). Chưa đủ để kết luận thống kê —
+đó chính là lý do cần Bước 1 và 2 ở mục 6.</p>
+<h2>3. Rủi ro phải kiểm soát</h2>
+<table>
+<thead>
+<tr>
+<th>Rủi ro</th>
+<th>Mức</th>
+<th>Cách xử lý</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Model bịa nội dung</strong> (hallucination)</td>
+<td>NGHIÊM TRỌNG</td>
+<td>Không dùng làm nguồn duy nhất. Chỉ dùng đối chiếu/soát lỗi</td>
+</tr>
+<tr>
+<td>Rate limit free tier</td>
+<td>Cao</td>
+<td>Đã gặp 429 ở 2/5 model. Cần fallback + backoff</td>
+</tr>
+<tr>
+<td>Không tất định (cùng ảnh, khác kết quả)</td>
+<td>Cao</td>
+<td>Chạy 2 lần, chỉ chấp nhận chỗ trùng khớp</td>
+</tr>
+<tr>
+<td>Giới hạn context</td>
+<td>Trung bình</td>
+<td>128K token ≈ 15-25 trang/lần. Văn bản dài phải chia</td>
+</tr>
+<tr>
+<td>Chi phí ẩn khi hết free</td>
+<td>Trung bình</td>
+<td>Theo dõi, có ngưỡng dừng</td>
+</tr>
+<tr>
+<td>Chậm hơn tesseract 15-30x</td>
+<td>Thấp</td>
+<td>Chấp nhận được nếu chạy nền</td>
+</tr>
+</tbody></table>
+<p><strong>Nguyên tắc bất di bất dịch</strong>: với văn bản pháp luật, <strong>không bao giờ</strong> để model tự do
+sinh nội dung. Mọi ký tự đầu ra phải truy được về ảnh gốc.</p>
+<h2>4. Phương án</h2>
+<h3>Phương án A — Thay thế hoàn toàn tesseract (KHÔNG KHUYẾN NGHỊ)</h3>
+<p>Dùng model vision đọc thẳng ảnh, bỏ tesseract.</p>
+<ul>
+<li>Ưu: chất lượng cao nhất, một bước.</li>
+<li>Nhược: <strong>vi phạm nguyên tắc không bịa</strong>; không tất định; rate limit chặn giữa chừng;
+không kiểm chứng được khi model sai.</li>
+<li>Rủi ro: <strong>RẤT CAO</strong> cho văn bản pháp luật.</li>
+</ul>
+<h3>Phương án B — Tesseract + LLM hậu kiểm (KHUYẾN NGHỊ)</h3>
+<p>Giữ tesseract làm nguồn chính, dùng model free để <strong>soát lỗi</strong>:</p>
+<pre><code>PDF → pdftoppm 200dpi → tesseract → text thô
+                                      ↓
+                         model free đọc cùng ảnh → text đối chứng
+                                      ↓
+                         so khớp 2 nguồn: chỗ nào khác → đánh dấu REVIEW
+                                      ↓
+                    người/agent quyết định, ghi lại quyết định
+</code></pre>
+<ul>
+<li>Ưu: hai nguồn độc lập; chỗ khác nhau chính là chỗ <strong>cần người xem</strong>; vẫn giữ được
+khả năng truy vết về ảnh gốc; không phụ thuộc một model.</li>
+<li>Nhược: chậm gấp đôi; cần công cụ so khớp; vẫn phải review thủ công phần khác biệt.</li>
+<li>Rủi ro: <strong>THẤP</strong> — model chỉ đề xuất, không tự quyết.</li>
+</ul>
+<h3>Phương án C — LLM làm nguồn chính, tesseract kiểm tra (TRUNG BÌNH)</h3>
+<p>Đảo vai trò: model đọc trước, tesseract xác nhận chỗ mơ hồ.</p>
+<ul>
+<li>Ưu: tận dụng chất lượng model; tesseract chỉ để chặn hallucination.</li>
+<li>Nhược: nếu model bịa cả một câu trôi chảy, tesseract khó phát hiện vì câu vẫn &quot;hợp lệ&quot;.</li>
+<li>Rủi ro: <strong>TRUNG BÌNH</strong> — nguy hiểm hơn B vì model được quyền chủ động.</li>
+</ul>
+<h3>Phương án D — OCR theo cấp độ, chỉ dùng LLM khi cần</h3>
+<p>Tesseract chạy trước, đo &quot;độ nghi ngờ&quot; (confidence, mật độ ký tự lạ, số từ ngoài từ điển).
+Chỉ những trang/đoạn vượt ngưỡng mới đưa qua model free.</p>
+<ul>
+<li>Ưu: tiết kiệm nhất; chỉ dùng model ở chỗ thật sự cần; nhanh nhất.</li>
+<li>Nhược: phải xây bộ đo độ nghi ngờ; tesseract có thể sai mà vẫn tự tin.</li>
+<li>Rủi ro: <strong>TRUNG BÌNH</strong> — phụ thuộc chất lượng bộ đo.</li>
+</ul>
+<h2>5. So sánh</h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>A — thay thế</th>
+<th>B — hậu kiểm</th>
+<th>C — đảo vai trò</th>
+<th>D — theo cấp độ</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Chất lượng</td>
+<td>Cao nhất</td>
+<td>Cao</td>
+<td>Cao</td>
+<td>Trung bình-cao</td>
+</tr>
+<tr>
+<td>An toàn pháp lý</td>
+<td>Rất thấp</td>
+<td><strong>Cao</strong></td>
+<td>Trung bình</td>
+<td>Trung bình</td>
+</tr>
+<tr>
+<td>Truy vết về ảnh gốc</td>
+<td>Khó</td>
+<td><strong>Có</strong></td>
+<td>Có</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>Chi phí/thời gian</td>
+<td>Cao</td>
+<td>Trung bình</td>
+<td>Trung bình</td>
+<td><strong>Thấp</strong></td>
+</tr>
+<tr>
+<td>Phụ thuộc model</td>
+<td>Toàn bộ</td>
+<td>Một phần</td>
+<td>Lớn</td>
+<td>Nhỏ</td>
+</tr>
+<tr>
+<td>Công sức xây</td>
+<td>Thấp</td>
+<td>Trung bình</td>
+<td>Trung bình</td>
+<td><strong>Cao</strong></td>
+</tr>
+</tbody></table>
+<p><strong>Khuyến nghị: Phương án B</strong>, có thể tiến hoá lên D sau khi có số liệu tin cậy.</p>
+<h2>6. Kế hoạch triển khai đề xuất (Phương án B)</h2>
+<h3>Bước 1 — Đo baseline (chưa đổi gì)</h3>
+<ul>
+<li>Chọn 10 văn bản đã có kết quả kiểm định thủ công (đã biết đúng).</li>
+<li>Chạy tesseract, đếm lỗi so với bản đúng → biết tỉ lệ lỗi hiện tại.</li>
+<li>Mục tiêu: có con số cụ thể, không phán đoán.</li>
+</ul>
+<h3>Bước 2 — Thử nghiệm hậu kiểm trên 10 văn bản đó</h3>
+<ul>
+<li>Chạy model free, so khớp với tesseract.</li>
+<li>Đo: bao nhiêu % chỗ khác biệt là <strong>sửa đúng</strong>, bao nhiêu % là <strong>model bịa</strong>.</li>
+<li>Đây là con số quyết định: nếu model bịa &gt; 10% thì không dùng.</li>
+</ul>
+<h3>Bước 3 — Nếu đạt ngưỡng, viết <code>scripts/ocr_crosscheck.py</code></h3>
+<pre><code>Input:  PDF
+Output: - text chính (tesseract)
+        - danh sách chỗ khác biệt, kèm ảnh crop để review
+        - báo cáo: số chỗ khác, mức độ nghi ngờ
+</code></pre>
+<h3>Bước 4 — Tích hợp vào quy trình</h3>
+<ul>
+<li>Cập nhật <code>HEARTBEAT.md</code> mục 3 và <code>OCR_QUALITY_GATE.md</code>.</li>
+<li>Quy tắc: file có chỗ khác biệt chưa review <strong>không được</strong> đánh dấu Hoàn thiện.</li>
+<li>Ngoại lệ vẫn cho stub khi không xác minh được.</li>
+</ul>
+<h3>Bước 5 — Đo lại</h3>
+<ul>
+<li>So tỉ lệ lỗi sau cải tiến với baseline bước 1.</li>
+<li>Nếu không cải thiện rõ, dừng và báo cáo trung thực.</li>
+</ul>
+<h2>7. Việc cần Sếp quyết</h2>
+<ol>
+<li>Chọn phương án <strong>A / B / C / D</strong> (đề xuất B).</li>
+<li>Có đồng ý chạy bước 1-2 (đo baseline, không đổi code) trước không.</li>
+<li>Ngưỡng chấp nhận: model được phép bịa tối đa bao nhiêu % để còn dùng.</li>
+<li>Có cho phép dùng model free ngoài <code>llmfree-tier</code> không (ví dụ trả phí khi cần).</li>
+</ol>
+<h2>8. Ghi chú kỹ thuật</h2>
+<ul>
+<li>Endpoint 9router đã kiểm: 114 model, nhiều model có <code>vision: true</code>, một số có <code>pdf: true</code>
+(<code>llmfree</code>, <code>glm</code>, <code>llmcoder</code>, <code>deepseek-flash</code>, <code>gpt-5.5</code>).</li>
+<li><code>llmfree-tier</code>: context 1.000.000, vision, không PDF → phải convert ảnh trước.</li>
+<li><code>ocz/glm-5.3-flash-free</code>: có cả vision + pdf, nhưng đã gặp rate limit khi test.</li>
+<li>Ảnh 200 DPI PNG ~466 KB/trang → base64 ~620 KB. Với context 128K, chỉ gửi được
+vài trang/lần. Nên dùng 150 DPI hoặc JPEG để giảm.</li>
+<li>Không tự thay đổi pipeline hiện tại cho tới khi Sếp duyệt.</li>
+</ul>
+<h2>9. Câu hỏi mở</h2>
+<ul>
+<li>Có nguồn PDF nào <strong>có sẵn text layer</strong> (không phải scan) để so sánh không?
+Nếu có, đó là ground truth tốt nhất, tốt hơn cả hai phương án.</li>
+<li>Các văn bản đã sửa thủ công trong đợt 2026-11-12 có thể dùng làm bộ test chuẩn không?</li>
+<li>Có cần giữ khả năng OCR hoàn toàn offline (không gọi mạng) không?</li>
+</ul>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

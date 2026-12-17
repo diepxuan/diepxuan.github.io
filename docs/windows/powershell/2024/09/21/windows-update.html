@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Install and Manage Windows Updates with PowerShell | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/windows/powershell/2024/09/21/windows-update.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h2>Install and Manage Windows Updates with PowerShell (PSWindowsUpdate)</h2>
+<p>You can use the PSWindowsUpdate PowerShell module to manage Windows Updates from the command line. PSWindowsUpdate module is available for download from the PowerShell Gallery and allows administrators to scan, download, install, remove, or hide Windows updates on local or remote workstations and servers.</p>
+<h3>Installing the PSWindowsUpdate Module</h3>
+<p>You can install the PSWindowsUpdate module on Windows 10/11 and Windows Server 2022/2019/2016 from the online repository (PSGallery) using the command:</p>
+<pre><code>Install-Module -Name PSWindowsUpdate -Force
+</code></pre>
+<p>Confirm adding repositories by pressing Y. Check that the update management module is installed on Windows:</p>
+<pre><code>Get-Package -Name PSWindowsUpdate
+</code></pre>
+<p>Install-Module PSWindowsUpdate from PSGallery
+In an isolated environment, the PSWindowsUpdate module can be installed offline;
+To use the module on older versions of Windows, you must update the version of PowerShell.</p>
+<h3>Allow PowerShell script execution policy</h3>
+<p>The default PowerShell script execution policy in Windows blocks the third-party cmdlets (including PSWindowsUpdate commands) from running,</p>
+<pre><code>Set-ExecutionPolicy –ExecutionPolicy RemoteSigned -force
+</code></pre>
+<p>Or, you can allow module commands to run only in the current PowerShell session:</p>
+<pre><code>Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+</code></pre>
+<h3>Import the module into your PowerShell session:</h3>
+<pre><code>Import-Module PSWindowsUpdate
+</code></pre>
+<p>List available cmdlets in the PSWindowsUpdate module</p>
+<pre><code>Get-Command -module PSWindowsUpdate
+</code></pre>
+<p>list PSWindowsUpdate module commands
+Check the current Windows Update client settings:</p>
+<pre><code>Get-WUSettings
+
+ComputerName                                 : WKS5S2N39S2
+WUServer                                     : http://MN-WSUS:8530
+WUStatusServer                               : http://MN-WSUS:8530
+AcceptTrustedPublisherCerts                  : 1
+ElevateNonAdmins                             : 1
+DoNotConnectToWindowsUpdateInternetLocations : 1
+TargetGroupEnabled                           : 1
+TargetGroup                                  : ServersProd
+NoAutoUpdate                                 : 0
+AUOptions                                    : 3 - Notify before installation
+ScheduledInstallDay                          : 0 - Every Day
+ScheduledInstallTime                         : 3
+UseWUServer                                  : 1
+AutoInstallMinorUpdates                      : 0
+AlwaysAutoRebootAtScheduledTime              : 0
+DetectionFrequencyEnabled                    : 1
+DetectionFrequency                         : 4
+</code></pre>
+<p>Get-WUSettings - list current Windows Update Setting on computer</p>
+<h3>Scan and Download Windows Updates with PowerShell</h3>
+<p>To scan your computer against an update server and get the updates it needs, run the command:</p>
+<pre><code>Get-WindowsUpdate
+</code></pre>
+<p>Or:</p>
+<pre><code>Get-WUList
+</code></pre>
+<p>The command lists the updates that need to be installed on your computer.
+To check the source of Windows Update on your computer (is it the Windows Update servers on the Internet or is it the local WSUS), run the following command:</p>
+<pre><code>Get-WUServiceManager
+</code></pre>
+<p>To scan your computer against Microsoft Update servers on the Internet (these servers contain updates for Office and other products in addition to Windows updates), run this command:</p>
+<pre><code>Get-WUlist -MicrosoftUpdate
+</code></pre>
+<p>You will get this warning:</p>
+<pre><code>Get-WUlist : Service Windows Update was not found on computer. Use Get-WUServiceManager to get registered service.
+</code></pre>
+<p>You can download all available updates to your computer (update files are downloaded to the local update cache in the C:\Windows\SoftwareDistribution\Download).</p>
+<pre><code>Get-WindowsUpdate -Download -AcceptAll
+</code></pre>
+<p>Windows will download any available updates (MSU and CAB files) from the update server to the local update directory, but it will not install them automatically.</p>
+<h3>Installing Windows Updates with PowerShell</h3>
+<p>To automatically download and install all available updates for your Windows device from Windows Update servers (instead of local WSUS), run the command:</p>
+<pre><code>Install-WindowsUpdate -MicrosoftUpdate -AcceptAll -AutoReboot
+</code></pre>
+<p>The <em>AcceptAll</em> option accepts the installation of all update packages, and <em>AutoReboot</em> allows Windows to automatically restart after the updates are installed.</p>
+<p>You can also use the following options:</p>
+<ul>
+<li><strong>IgnoreReboot</strong> – disable automatic computer reboot;</li>
+<li><strong>ScheduleReboot</strong> – Schedule the exact time of the computer’s reboot.
+You can write the update installation history to a log file (you can use it instead of the WindowsUpdate.log file).</li>
+</ul>
+<pre><code>Install-WindowsUpdate -AcceptAll -Install -AutoReboot | Out-File &quot;c:\logs\$(get-date -f yyyy-MM-dd)-WindowsUpdate.log&quot; -force
+</code></pre>
+<p>You can only install the specific updates by their KB numbers:</p>
+<pre><code>Get-WindowsUpdate -KBArticleID KB2267602, KB4533002 -Install
+</code></pre>
+<p>If you want to skip some updates during installation, run this command:</p>
+<pre><code>Install-WindowsUpdate -NotCategory &quot;Drivers&quot; -NotTitle OneDrive -NotKBArticleID KB4011670 -AcceptAll -IgnoreReboot
+</code></pre>
+<p>Check whether you need to restart your computer after installing the update (pending reboot):</p>
+<pre><code>Get-WURebootStatus | select RebootRequired, RebootScheduled
+</code></pre>
+<h3>Check Windows Update History Using PowerShell</h3>
+<p>The <strong>Get-WUHistory</strong> cmdlet is used to get the list of updates that have previously been automatically or manually installed on your computer.</p>
+<p>Check the date when the specific update was installed on the computer:</p>
+<pre><code>Get-WUHistory| Where-Object {$_.Title -match &quot;KB4517389&quot;} | Select-Object *|ft
+</code></pre>
+<p>Find out when your computer was last scanned and when the update was installed:</p>
+<pre><code>Get-WULastResults |select LastSearchSuccessDate, LastInstallationSuccessDate
+</code></pre>
+<h3>Uninstalling Windows Updates with PowerShell</h3>
+<p>Use the Remove-WindowsUpdate cmdlet to uninstall Windows updates on a computer. Simply specify the KB number as the argument of the KBArticleID parameter:</p>
+<pre><code>Remove-WindowsUpdate -KBArticleID KB4489873 -NoRestart
+</code></pre>
+<h3>How to Hide or Show Windows Updates Using PowerShell</h3>
+<p>You can hide certain updates to prevent the Windows Update service from installing them (most often you need to hide the driver updates). For example, to hide the KB4489873 and KB4489243 updates, run these commands:</p>
+<pre><code>$HideList = &quot;KB4489873&quot;, &quot;KB4489243&quot;
+Get-WindowsUpdate -KBArticleID $HideList –Hide
+</code></pre>
+<p>Or use an alias:</p>
+<pre><code>Hide-WindowsUpdate -KBArticleID $HideList -Verbose
+</code></pre>
+<p>Hidden updates will not appear in the list of available updates the next time you use the Get-WindowsUpdate command to check for updates.</p>
+<p>List hidden updates:</p>
+<pre><code>Get-WindowsUpdate –IsHidden
+</code></pre>
+<p><em>Notice that the <strong>H</strong> (Hidden) attribute has appeared in the Status column for hidden updates.</em></p>
+<p>To unhide updates on the computer:</p>
+<pre><code>Get-WindowsUpdate -KBArticleID $HideList -WithHidden -Hide:$false
+</code></pre>
+<p>or:</p>
+<pre><code>Show-WindowsUpdate -KBArticleID $HideList
+</code></pre>
+<h3>Install Windows Updates on Remote Computers with PowerShell</h3>
+<p>Almost all PSWindowsUpdate cmdlets allow you to manage updates on remote computers. Use the –Computername parameter for that. WinRM must be enabled and configured (manually or via GPO) on remote computers. The PSWindowsUpdate module can be used to remotely manage Windows Updates both on computers in an AD domain and a workgroup (requires PowerShell Remoting configuration for workgroup environment).</p>
+<p>To manage updates on remote computers, you must add hostnames to your WinRM trusted hosts list or configure PowerShell Remoting (WinRM) via HTTPS.</p>
+<pre><code>winrm set winrm/config/client &#39;@{TrustedHosts=&quot;server1,server2,…&quot;}&#39;
+</code></pre>
+<p>Or with PowerShell:</p>
+<pre><code>Set-Item wsman:\localhost\client\TrustedHosts -Value server1 -Force
+</code></pre>
+<p>You can use the <strong>Invoke-Command</strong> command to enable the PSWindowsUpdate module on the remote computers and open the required ports in the Windows Defender firewall (Enable-WURemoting command):</p>
+<pre><code>$Targets = &quot;lon-fs02&quot;, &quot;lon-db01&quot;
+Invoke-Command -ComputerName $Target -ScriptBlock {Set-ExecutionPolicy RemoteSigned -force }
+Invoke-Command -ComputerName $Target -ScriptBlock {Import-Module PSWindowsUpdate; Enable-WURemoting}
+</code></pre>
+<p>Check the list of available updates on the remote computer:</p>
+<pre><code>Get-WUList –ComputerName server2
+</code></pre>
+<p>Download and install all available updates on several remote Windows hosts:</p>
+<pre><code>$ServerNames = &quot;server1, server2, server3&quot;
+Invoke-WUJob -ComputerName $ServerNames -Script {ipmo PSWindowsUpdate; Install-WindowsUpdate -AcceptAll | Out-File C:\Windows\PSWindowsUpdate.log } -RunNow -Confirm:$false -Verbose -ErrorAction Ignore
+</code></pre>
+<p>The Invoke-WUJob cmdlet creates a Scheduler task on the remote computer that runs under a local SYSTEM account.
+You can set the exact time you want Windows updates to be installed:</p>
+<pre><code>Invoke-WUJob -ComputerName $ServerNames -Script {ipmo PSWindowsUpdate; Install-WindowsUpdate –AcceptAll -AutoReboot | Out-File C:\Windows\PSWindowsUpdate.log } -Confirm:$false -TriggerDate (Get-Date -Hour 22 -Minute 0 -Second 0)
+</code></pre>
+<p>Check the status of the update installation task:</p>
+<pre><code>Get-WUJob -ComputerName $ServerNames
+</code></pre>
+<p>If the command returns an empty list, the update installation task is complete on all computers.
+Check multiple remote hosts for the specific update:</p>
+<pre><code>&quot;server1&quot;,&quot;server2&quot; | Get-WUHistory| Where-Object {$_.Title -match &quot;KB4011634&quot;} | Select-Object *|ft
+</code></pre>
+<p>To get the latest update installation date on all domain computers, use the Get-ADComputer cmdlet (from the Active Directory for PowerShell module):</p>
+<pre><code>$Computers=Get-ADComputer -Filter {enabled -eq &quot;true&quot; -and OperatingSystem -Like &#39;*Windows*&#39; }
+Foreach ($Computer in $Computers)
+{
+  Get-WULastResults -ComputerName $Computer.Name|select ComputerName, LastSearchSuccessDate, LastInstallationSuccessDate
+}
+</code></pre>
+<p>The <strong>PSWindowsUpdate PowerShell</strong> module provides a convenient way to download and install Windows updates from the command prompt. This is a useful option for installing updates on hosts without a GUI: Windows Server Core or Hyper-V Server.  This module is also essential if you need to install and track update installation on multiple Windows servers/workstations at the same time.</p>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>

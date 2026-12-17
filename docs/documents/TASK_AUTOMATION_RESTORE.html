@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/TASK_AUTOMATION_RESTORE | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/TASK_AUTOMATION_RESTORE.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>TASK_AUTOMATION_RESTORE.md</h1>
+<p><strong>Trạng thái</strong>: CHỜ SẾP DUYỆT
+<strong>Loại</strong>: Task thiết kế / quyết định kiến trúc
+<strong>Ngày tạo</strong>: 2026-11-12
+<strong>Cập nhật</strong>: 2026-12-17 — bỏ phương án gateway cũ theo yêu cầu Sếp
+<strong>Phương án chi tiết</strong>: <code>documents/AUTOMATION_RESTORE_PLAN.md</code></p>
+<hr>
+<h2>1. Mục tiêu</h2>
+<p>Khôi phục cơ chế chạy định kỳ (heartbeat) cho workspace github-io, đang chết hoàn toàn
+từ 2026-09-15.</p>
+<h2>2. Hiện trạng</h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Giá trị</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cron <code>crawl-vanban</code></td>
+<td>Không chạy. Lần OK cuối: 2026-09-15 13:18</td>
+</tr>
+<tr>
+<td>Hermes cron</td>
+<td><code>hermes cron list</code> → &quot;No scheduled jobs&quot;</td>
+</tr>
+<tr>
+<td>systemd timer</td>
+<td>Không có timer nào cho github-io</td>
+</tr>
+<tr>
+<td>crontab root</td>
+<td>Trống</td>
+</tr>
+<tr>
+<td>Node runtime</td>
+<td><code>/usr/bin/node</code> mất; DSH dùng <code>~/.nvm/versions/node/v26.13.0/bin/node</code></td>
+</tr>
+</tbody></table>
+<p><strong>Hệ quả</strong>: nội dung website dừng từ 2026-09-15. Không phải lỗi nội dung.</p>
+<h2>3. Bối cảnh</h2>
+<p>Automation trước đây chạy qua một gateway đã bị gỡ khỏi máy 2026-11-05. Nguyên nhân dừng:
+model cấu hình trên provider <code>9router</code> không tồn tại — API trả 114 model, không có model nào
+khớp tên đã cấu hình. Cron <code>crawl-vanban</code> ghi <code>consecutive_errors = 1174</code>.</p>
+<p>Đây là lỗi cấu hình một trường, không phải lỗi nội dung.</p>
+<h2>4. Hai phương án</h2>
+<h3>Phương án 1 — Hermes cron (KHUYẾN NGHỊ)</h3>
+<p>Hermes gateway đang chạy sẵn (PID 444, <code>gateway_state: running</code>, Telegram connected).</p>
+<pre><code class="language-bash">hermes cron create &quot;every 2h&quot; \
+  --name crawl-vanban \
+  --workdir /data/github-io \
+  --deliver local \
+  &quot;Đọc HEARTBEAT.md trong workspace và thực hiện đúng quy trình task crawl-vanban. Tuân thủ SOUL.md và OCR_QUALITY_GATE.md.&quot;
+</code></pre>
+<p>Cú pháp đã kiểm chứng 2026-11-12 bằng <code>hermes cron create --help</code>:</p>
+<pre><code class="language-text">usage: hermes cron create [-h] [--name NAME] [--deliver DELIVER]
+                          [--repeat REPEAT] [--skill SKILLS] [--script SCRIPT]
+                          [--no-agent] [--workdir WORKDIR]
+                          schedule [prompt]
+</code></pre>
+<ul>
+<li><p><code>schedule</code>: <code>30m</code>, <code>every 2h</code>, hoặc cron expression <code>0 9 * * *</code></p>
+</li>
+<li><p><code>--workdir</code>: inject <code>AGENTS.md</code> và dùng làm cwd — đúng nhu cầu</p>
+</li>
+<li><p><code>--deliver local</code>: lưu local, không đẩy ra chat</p>
+</li>
+<li><p><code>--no-agent</code>: watchdog thuần script, không qua LLM</p>
+</li>
+<li><p>Ưu: không cài package mới; dùng runtime đang chạy; có sẵn kanban dispatch
+(<code>dispatch_in_gateway: true</code>).</p>
+</li>
+<li><p>Nhược: phải map lại HEARTBEAT.md sang prompt Hermes; cần kiểm chứng skills/tools
+tương đương (spawn sub-agent, git, ocr).</p>
+</li>
+<li><p><strong>Rủi ro: TRUNG BÌNH</strong>, kiểm chứng được từng bước.</p>
+</li>
+</ul>
+<h3>Phương án 2 — crontab + dsh headless</h3>
+<pre><code class="language-bash">*/30 * * * * cd /data/github-io &amp;&amp; PATH=/root/.nvm/versions/node/v26.13.0/bin:$PATH /root/.npm-global/bin/dsh headless &quot;Đọc HEARTBEAT.md và thực hiện task crawl-vanban&quot; &gt;&gt; /var/log/github-io-heartbeat.log 2&gt;&amp;1
+</code></pre>
+<ul>
+<li>Ưu: đơn giản nhất, không phụ thuộc gateway, dễ debug.</li>
+<li>Nhược: không có continuity giữa các lần chạy; không chống chạy chồng.</li>
+<li><strong>Rủi ro: THẤP</strong> về hệ thống, chất lượng vận hành thấp hơn.</li>
+</ul>
+<h2>5. So sánh</h2>
+<table>
+<thead>
+<tr>
+<th>Tiêu chí</th>
+<th>1 — Hermes</th>
+<th>2 — dsh</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Công sức</td>
+<td>Trung bình</td>
+<td>Thấp</td>
+</tr>
+<tr>
+<td>Rủi ro hệ thống</td>
+<td>Trung bình</td>
+<td>Thấp</td>
+</tr>
+<tr>
+<td>Continuity</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Chống chạy chồng</td>
+<td>Có</td>
+<td>Không</td>
+</tr>
+<tr>
+<td>Đúng hành vi cũ</td>
+<td>Gần đúng</td>
+<td>Khác</td>
+</tr>
+<tr>
+<td>Phụ thuộc mới</td>
+<td>Không</td>
+<td>Không</td>
+</tr>
+</tbody></table>
+<h2>6. Kế hoạch triển khai đề xuất (nếu chọn 1)</h2>
+<h3>Bước 0 — Kiểm chứng, chưa đổi hệ thống</h3>
+<ol>
+<li><code>hermes cron create --help</code> lấy cú pháp chính xác (đã làm).</li>
+<li>Chạy thử <strong>thủ công</strong> <code>dsh headless</code> với prompt heartbeat, xem bot có làm đúng quy trình.</li>
+<li>Xác nhận quyền: tạo branch, commit, push, tạo PR (<code>gh auth status</code>).</li>
+<li>Đo thời gian một lượt chạy để chọn interval.</li>
+</ol>
+<h3>Bước 1 — Pilot interval dài</h3>
+<ul>
+<li>Tạo job với interval <strong>2h</strong> thay vì 30m.</li>
+<li>Theo dõi 3 lượt liên tiếp.</li>
+<li>Điều kiện dừng: 2 lượt liên tiếp fail → tự disable, báo Sếp.</li>
+</ul>
+<h3>Bước 2 — Nâng dần</h3>
+<ul>
+<li>3 lượt OK → nâng 1h, rồi 30m.</li>
+<li>Không nâng nếu tỉ lệ lỗi &gt; 20%.</li>
+</ul>
+<h3>Bước 3 — Bổ sung guard</h3>
+<ul>
+<li>Lock file chống chạy chồng.</li>
+<li>Mỗi lượt tối đa 1 văn bản (tránh PR phình to).</li>
+<li>Tự tạo PR mới nếu PR active đã merged/closed.</li>
+</ul>
+<h2>7. Việc cần Sếp quyết</h2>
+<ol>
+<li>Chọn phương án <strong>1 / 2</strong>.</li>
+<li>Nếu chọn 1: có đồng ý chạy thử thủ công 1 lượt trước khi tạo cron không.</li>
+<li>Interval khởi điểm: <strong>2h (đề xuất)</strong> hay giữ 30m.</li>
+<li>Mức tự chủ: bot được tự push + tạo PR như trước, hay chỉ commit local để Sếp review.</li>
+</ol>
+<h2>8. Ghi chú kỹ thuật</h2>
+<ul>
+<li><code>/usr/bin/node</code> đã mất; mọi script <code>#!/usr/bin/env node</code> chỉ chạy khi PATH có nvm.
+<code>dsh-web.service</code> đã xử lý đúng bằng <code>source /root/.nvm/nvm.sh</code>.</li>
+<li>Không tự thực hiện thay đổi hệ thống nào cho tới khi Sếp duyệt.</li>
+</ul>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
