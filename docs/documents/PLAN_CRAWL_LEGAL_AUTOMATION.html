@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/PLAN_CRAWL_LEGAL_AUTOMATION | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/PLAN_CRAWL_LEGAL_AUTOMATION.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/assets/css/main.css">
+
+</head>
+<body>
+<nav class="site-nav">
+  <div class="nav-container">
+    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
+    <div class="nav-menu">
+        <a href="/" class="nav-item">Trang chủ</a>
+        <a href="/news/" class="nav-item">Tin tức</a>
+        <a href="/documents/" class="nav-item active">Văn bản Nội bộ</a>
+        <a href="/van-ban/" class="nav-item">Văn bản Pháp luật</a>
+    </div>
+  </div>
+</nav>
+<div class="container">
+  <div class="content">
+<article class="doc"><h1>PLAN_CRAWL_LEGAL_AUTOMATION.md</h1>
+<p><strong>Trạng thái</strong>: ĐANG THỰC THI — Phase 1, 2, 3 xong; Phase 4 đang chạy
+<strong>Ngày</strong>: 2026-12-18
+<strong>Liên quan</strong>: <code>TASK_CRAWL_LEGAL_AUTOMATION.md</code>, <code>OCR_QUALITY_GATE.md</code></p>
+<hr>
+<h2>1. Hiện trạng</h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Site HTML tĩnh (src → docs)</td>
+<td>XONG — PR #273, Pages chuyển sang <code>/docs</code></td>
+</tr>
+<tr>
+<td>Scripts portable (bỏ /tmp)</td>
+<td>XONG — PR #272</td>
+</tr>
+<tr>
+<td>Discovery vanban.chinhphu.vn</td>
+<td>XONG — <code>scripts/crawl_discover.py</code></td>
+</tr>
+<tr>
+<td>Toàn văn luatvietnam.vn</td>
+<td>XONG — <code>scripts/crawl_fulltext.py</code></td>
+</tr>
+<tr>
+<td>Workflow legal-sync</td>
+<td>XONG — chạy thật 2 lần, không lỗi</td>
+</tr>
+<tr>
+<td>Gate site (node check.mjs)</td>
+<td>XONG — 11 kiểm tra</td>
+</tr>
+<tr>
+<td>Gate OCR fail-fast</td>
+<td>XONG — truyền file không phải .md → exit 2</td>
+</tr>
+<tr>
+<td>2 workflow cũ</td>
+<td>CÒN FILE, đã disabled, trỏ script đã xoá → cần xoá</td>
+</tr>
+</tbody></table>
+<h2>2. Kiến trúc đã chốt</h2>
+<h3>Nguồn</h3>
+<table>
+<thead>
+<tr>
+<th>Tầng</th>
+<th>Nguồn</th>
+<th>Lấy gì</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Discovery</td>
+<td>vanban.chinhphu.vn</td>
+<td>docid, số hiệu, ngày ban hành</td>
+</tr>
+<tr>
+<td>Toàn văn</td>
+<td>luatvietnam.vn</td>
+<td>HTML <code>data-role=&quot;content-body&quot;</code></td>
+</tr>
+<tr>
+<td>Xác thực</td>
+<td>datafiles.chinhphu.vn</td>
+<td>PDF chữ ký số (đối chiếu)</td>
+</tr>
+</tbody></table>
+<p>Lý do không dùng OCR làm nguồn chính: 93% PDF là scan, OCR CER 1,05% nhưng sai
+đúng số hiệu/chương, gate hiện chỉ bắt 22% lỗi. Luatvietnam có text sạch.</p>
+<h3>Pipeline</h3>
+<pre><code>discovery → fulltext → gate OCR → build site → gate site → PR → merge
+</code></pre>
+<p>Cron <code>0 */3 * * *</code>, concurrency <code>legal-sync</code> (cancel-in-progress: false),
+timeout 240 phút.</p>
+<h2>3. Đã làm (Phase 1–3)</h2>
+<h3>Phase 1 — Discovery</h3>
+<ul>
+<li><code>scripts/crawl_discover.py</code>: đọc listing, khớp số hiệu với <code>van-ban/</code>, ghi
+<code>automation/crawl/{queue,state}.json</code>.</li>
+<li>Kết quả thực: 50 văn bản mới nhặt từ trang đầu, 42 chưa xử lý.</li>
+</ul>
+<h3>Phase 2 — Toàn văn</h3>
+<ul>
+<li><code>scripts/crawl_fulltext.py</code>: tìm URL theo số hiệu trong sitemap luatvietnam,
+parse content-body, chuyển markdown (## Chương, ### Điều), ghi <code>van-ban/</code>.</li>
+<li>Kết quả thực: 6 văn bản, 0 issue gate.</li>
+</ul>
+<h3>Phase 3 — Workflow</h3>
+<ul>
+<li><code>.github/workflows/legal-sync.yml</code>: chạy thật 2 lần đều success.</li>
+<li>Sửa 2 lỗi thật:<ol>
+<li>Workflow tạo PR rỗng (chỉ có <code>state.json</code>) → chỉ tạo PR khi có thay đổi
+<code>van-ban/</code> hoặc <code>documents/</code> (PR #276).</li>
+<li>Gate OCR nhận file không phải <code>.md</code> thì âm thầm quét toàn kho → fail-fast exit 2.</li>
+</ol>
+</li>
+</ul>
+<h2>4. Việc tiếp theo</h2>
+<h3>Phase 4 — Dọn dẹp (đang làm)</h3>
+<ul>
+<li>Xoá 2 workflow cũ: <code>crawl-legal-documents.yml</code>, <code>generate-vanban.yml</code>
+(đã disabled, trỏ script không tồn tại, push thẳng main + tạo PR cùng
+branch — trái quy tắc).</li>
+<li>Cập nhật README phần cấu trúc (Jekyll → HTML tĩnh).</li>
+</ul>
+<h3>Phase 5 — Hoàn thiện gate</h3>
+<ul>
+<li>Bổ sung gate: kiểm số hiệu trong body vs front matter, page-coverage,
+corpus-diff (không mất &gt;2% văn bản).</li>
+<li>Baseline nợ hiện tại: 410 file thiếu field, 36 nhóm trùng số hiệu
+(xem <code>scripts/premerge_check.py</code>) — task riêng.</li>
+</ul>
+<h3>Phase 6 — Backfill</h3>
+<ul>
+<li>Kho 2026 còn ~1000 văn bản chưa có (44% thiếu). Queue hiện chỉ lấy trang
+đầu listing (50 văn bản/lần). Cần backfill theo năm với POST pager.</li>
+<li>Sitemap luatvietnam chỉ có NĐ/TT; cần dùng <code>sitemap_document1..385</code> cho
+loại khác (đã thêm vào crawler).</li>
+</ul>
+<h2>5. Rủi ro còn mở</h2>
+<table>
+<thead>
+<tr>
+<th>Rủi ro</th>
+<th>Mức</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>luatvietnam đổi DOM</td>
+<td>Trung bình</td>
+<td>Selector <code>data-role=&quot;content-body&quot;</code>; cần health check</td>
+</tr>
+<tr>
+<td>Cloudflare chặn UA</td>
+<td>Trung bình</td>
+<td>Cần Chrome UA đầy đủ; <code>Mozilla/5.0</code> bị 403</td>
+</tr>
+<tr>
+<td>Sitemap không phủ VB mới</td>
+<td>Thấp</td>
+<td>Lần chạy sau tự nhặt; 2 entry blocked hiện tại</td>
+</tr>
+<tr>
+<td>2 workflow cũ còn file</td>
+<td>Thấp</td>
+<td>Đã disabled; xoá ở Phase 4</td>
+</tr>
+<tr>
+<td>Rate limit</td>
+<td>Chưa thấy</td>
+<td>Đã đo 100 request liên tiếp OK; vẫn delay 1s</td>
+</tr>
+</tbody></table>
+<h2>6. Cách chạy tay</h2>
+<pre><code class="language-bash">python3 scripts/crawl_discover.py              # discovery
+python3 scripts/crawl_fulltext.py --limit 5    # lấy 5 văn bản
+python3 scripts/ocr_quality_gate_scan.py &lt;file&gt;   # gate 1 file
+node scripts/build.mjs                          # build site
+node scripts/check.mjs                          # gate site
+</code></pre>
+<p>GitHub Actions: <code>gh workflow run legal-sync.yml -f mode=auto -f limit=5</code>.
+Mode <code>dry-run</code> không tạo PR; mode <code>discover</code> chỉ chạy discovery.</p>
+</article>
+  </div>
+</div>
+<footer>
+  <div class="footer-content">
+    <div>
+      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
+      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
+    </div>
+    <div class="footer-links">
+      <a href="/">Trang chu</a>
+      <a href="/news/">Tin tuc</a>
+      <a href="/documents/">Tai lieu</a>
+      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
