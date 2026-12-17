@@ -1,0 +1,104 @@
+# PLAN_CRAWL_LEGAL_AUTOMATION.md
+
+**Trạng thái**: ĐANG THỰC THI — Phase 1, 2, 3 xong; Phase 4 đang chạy
+**Ngày**: 2026-12-18
+**Liên quan**: `TASK_CRAWL_LEGAL_AUTOMATION.md`, `OCR_QUALITY_GATE.md`
+
+---
+
+## 1. Hiện trạng
+
+| Hạng mục | Trạng thái |
+|---|---|
+| Site HTML tĩnh (src → docs) | XONG — PR #273, Pages chuyển sang `/docs` |
+| Scripts portable (bỏ /tmp) | XONG — PR #272 |
+| Discovery vanban.chinhphu.vn | XONG — `scripts/crawl_discover.py` |
+| Toàn văn luatvietnam.vn | XONG — `scripts/crawl_fulltext.py` |
+| Workflow legal-sync | XONG — chạy thật 2 lần, không lỗi |
+| Gate site (node check.mjs) | XONG — 11 kiểm tra |
+| Gate OCR fail-fast | XONG — truyền file không phải .md → exit 2 |
+| 2 workflow cũ | CÒN FILE, đã disabled, trỏ script đã xoá → cần xoá |
+
+## 2. Kiến trúc đã chốt
+
+### Nguồn
+
+| Tầng | Nguồn | Lấy gì |
+|---|---|---|
+| Discovery | vanban.chinhphu.vn | docid, số hiệu, ngày ban hành |
+| Toàn văn | luatvietnam.vn | HTML `data-role="content-body"` |
+| Xác thực | datafiles.chinhphu.vn | PDF chữ ký số (đối chiếu) |
+
+Lý do không dùng OCR làm nguồn chính: 93% PDF là scan, OCR CER 1,05% nhưng sai
+đúng số hiệu/chương, gate hiện chỉ bắt 22% lỗi. Luatvietnam có text sạch.
+
+### Pipeline
+
+```
+discovery → fulltext → gate OCR → build site → gate site → PR → merge
+```
+
+Cron `0 */3 * * *`, concurrency `legal-sync` (cancel-in-progress: false),
+timeout 240 phút.
+
+## 3. Đã làm (Phase 1–3)
+
+### Phase 1 — Discovery
+- `scripts/crawl_discover.py`: đọc listing, khớp số hiệu với `van-ban/`, ghi
+  `automation/crawl/{queue,state}.json`.
+- Kết quả thực: 50 văn bản mới nhặt từ trang đầu, 42 chưa xử lý.
+
+### Phase 2 — Toàn văn
+- `scripts/crawl_fulltext.py`: tìm URL theo số hiệu trong sitemap luatvietnam,
+  parse content-body, chuyển markdown (## Chương, ### Điều), ghi `van-ban/`.
+- Kết quả thực: 6 văn bản, 0 issue gate.
+
+### Phase 3 — Workflow
+- `.github/workflows/legal-sync.yml`: chạy thật 2 lần đều success.
+- Sửa 2 lỗi thật:
+  1. Workflow tạo PR rỗng (chỉ có `state.json`) → chỉ tạo PR khi có thay đổi
+     `van-ban/` hoặc `documents/` (PR #276).
+  2. Gate OCR nhận file không phải `.md` thì âm thầm quét toàn kho → fail-fast exit 2.
+
+## 4. Việc tiếp theo
+
+### Phase 4 — Dọn dẹp (đang làm)
+- Xoá 2 workflow cũ: `crawl-legal-documents.yml`, `generate-vanban.yml`
+  (đã disabled, trỏ script không tồn tại, push thẳng main + tạo PR cùng
+  branch — trái quy tắc).
+- Cập nhật README phần cấu trúc (Jekyll → HTML tĩnh).
+
+### Phase 5 — Hoàn thiện gate
+- Bổ sung gate: kiểm số hiệu trong body vs front matter, page-coverage,
+  corpus-diff (không mất >2% văn bản).
+- Baseline nợ hiện tại: 410 file thiếu field, 36 nhóm trùng số hiệu
+  (xem `scripts/premerge_check.py`) — task riêng.
+
+### Phase 6 — Backfill
+- Kho 2026 còn ~1000 văn bản chưa có (44% thiếu). Queue hiện chỉ lấy trang
+  đầu listing (50 văn bản/lần). Cần backfill theo năm với POST pager.
+- Sitemap luatvietnam chỉ có NĐ/TT; cần dùng `sitemap_document1..385` cho
+  loại khác (đã thêm vào crawler).
+
+## 5. Rủi ro còn mở
+
+| Rủi ro | Mức | Ghi chú |
+|---|---|---|
+| luatvietnam đổi DOM | Trung bình | Selector `data-role="content-body"`; cần health check |
+| Cloudflare chặn UA | Trung bình | Cần Chrome UA đầy đủ; `Mozilla/5.0` bị 403 |
+| Sitemap không phủ VB mới | Thấp | Lần chạy sau tự nhặt; 2 entry blocked hiện tại |
+| 2 workflow cũ còn file | Thấp | Đã disabled; xoá ở Phase 4 |
+| Rate limit | Chưa thấy | Đã đo 100 request liên tiếp OK; vẫn delay 1s |
+
+## 6. Cách chạy tay
+
+```bash
+python3 scripts/crawl_discover.py              # discovery
+python3 scripts/crawl_fulltext.py --limit 5    # lấy 5 văn bản
+python3 scripts/ocr_quality_gate_scan.py <file>   # gate 1 file
+node scripts/build.mjs                          # build site
+node scripts/check.mjs                          # gate site
+```
+
+GitHub Actions: `gh workflow run legal-sync.yml -f mode=auto -f limit=5`.
+Mode `dry-run` không tạo PR; mode `discover` chỉ chạy discovery.
