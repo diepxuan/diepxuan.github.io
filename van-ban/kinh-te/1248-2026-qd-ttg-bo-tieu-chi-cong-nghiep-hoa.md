@@ -25,6 +25,10 @@ ngay_hieu_luc: 2026-07-09
 linh_vuc:
   - Kinh tế
   - Công nghiệp hóa
+pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1248-ttg.signed.pdf"
+pdf_release: 1248-2026-qd-ttg-bo-tieu-chi-cong-nghiep-hoa.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 1645115
 ---
 
 # QUYẾT ĐỊNH
