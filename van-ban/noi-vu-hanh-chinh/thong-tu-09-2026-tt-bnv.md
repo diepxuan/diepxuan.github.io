@@ -15,6 +15,9 @@ pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/09-bnv.pdf"
 co_quan_de_xuat: "Cục Quản lý lao động ngoài nước"
 van_ban_duoc_sua_doi: "Thông tư 21/2021/TT-BLĐTBXH (đã sửa đổi bởi 02/2024/TT-BLĐTBXH, 08/2023/TT-BLĐTBXH, 09/2025/TT-BNV)"
 van_ban_bai_bo: "Thông tư 02/2024/TT-BLĐTBXH ngày 23/02/2024"
+pdf_release: thong-tu-09-2026-tt-bnv.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 18137260
 ---
 
 ## Thông tin chung

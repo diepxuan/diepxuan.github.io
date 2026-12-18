@@ -34,6 +34,9 @@ tags:
 status: "complete"
 status_note: "Đã lấy đầy đủ 5/5 Chương, 19/19 Điều, 19/19 Phụ lục từ Công báo PDF chính thức (Số 329/Ngày 14-06-2026, ký ngày 12/06/2026). OCR 45 trang PDF bằng tesseract-vie (150 DPI). Người ký: Nguyễn Tri Thức - Thứ trưởng Bộ Y tế (ký thay Bộ trưởng). Trước: partial 8/19 Điều + 19/19 Phụ lục liệt kê tên; sau: full 19/19 Điều + 19/19 Phụ lục có nội dung chi tiết."
 pdf_url: "https://congbaocdn.chinhphu.vn/180507251028987904/2026/6/12/469674-1781254593_v1_1781258925_signed.pdf"
+pdf_release: thong-tu-18-2026-tt-byt-thuoc-va-nguyen-lieu-phai-kiem-soat-dac-biet.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 1527103
 ---
 
 # Thông tư 18/2026/TT-BYT quy định chi tiết một số điều của Luật Dược và Nghị định 163/2025/NĐ-CP về thuốc và nguyên liệu làm thuốc phải kiểm soát đặc biệt

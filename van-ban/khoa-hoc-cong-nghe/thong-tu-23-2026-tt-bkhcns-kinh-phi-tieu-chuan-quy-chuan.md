@@ -9,6 +9,9 @@ nguoi_ky: "Vũ Hải Quân - Bộ trưởng Bộ Khoa học và Công nghệ"
 trich_yeu: "Quy định lập dự toán, quản lý, sử dụng và quyết toán kinh phí ngân sách nhà nước lĩnh vực khoa học, công nghệ, đổi mới sáng tạo và chuyển đổi số cho hoạt động tiêu chuẩn, hoạt động quy chuẩn kỹ thuật"
 source_url: "https://vanban.chinhphu.vn/?docid=218278&pageid=27160"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/23-bkhcn.pdf"
+pdf_release: thong-tu-23-2026-tt-bkhcns-kinh-phi-tieu-chuan-quy-chuan.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 3237349
 ---
 
 # Thông tư số 23/2026/TT-BKHCN

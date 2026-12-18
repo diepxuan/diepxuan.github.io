@@ -110,7 +110,7 @@ Thay thế Danh mục các sản phẩm xuất khẩu là tài nguyên, khoáng 
 
 ## Văn bản liên quan
 
-- [Thuế, phí, lệ phí - Trang tổng hợp](/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/)
+- [Thuế, phí, lệ phí - Trang tổng hợp](/phap-dien/thue-phi-le-phi-cac-khoan-thu-khac/)
 - Nghị định số 181/2025/NĐ-CP (được sửa đổi, bổ sung)
 - Nghị định số 359/2025/NĐ-CP (sửa đổi một số điều)
 - Luật Thuế giá trị gia tăng số 48/2024/QH15

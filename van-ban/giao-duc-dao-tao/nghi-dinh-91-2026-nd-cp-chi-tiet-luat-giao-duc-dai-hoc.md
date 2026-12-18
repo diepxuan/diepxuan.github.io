@@ -12,6 +12,9 @@ co_quan_ban_hanh: "Chính phủ"
 ngon_ngu: "vi"
 source: "https://vanban.chinhphu.vn"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/4/91-ndcp.signed.pdf"
+pdf_release: nghi-dinh-91-2026-nd-cp-chi-tiet-luat-giao-duc-dai-hoc.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 990876
 ---
 
 # Nghị định 91/2026/NĐ-CP

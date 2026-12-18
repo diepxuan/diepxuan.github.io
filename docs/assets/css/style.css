@@ -558,3 +558,47 @@ summary:focus-visible,
     scroll-behavior: auto !important;
   }
 }
+
+/* ==========================================================================
+   Bảng thông tin văn bản (build-time từ front matter — trước đây không render)
+   ========================================================================== */
+
+.dx-meta-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-block: 0 28px;
+  font-size: 15px;
+  background: var(--dx-bg-alt);
+  border: 1px solid var(--dx-border);
+  border-radius: var(--dx-radius);
+  overflow: hidden;
+}
+
+.dx-meta-table th,
+.dx-meta-table td {
+  border: 1px solid var(--dx-border);
+  padding: 9px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.dx-meta-table th {
+  width: 168px;
+  background: var(--dx-bg-alt);
+  font-weight: 600;
+  color: var(--dx-text-muted);
+  white-space: nowrap;
+}
+
+.dx-meta-table td {
+  background: var(--dx-bg);
+}
+
+/* Link tải PDF gốc (GitHub Releases) */
+.dx-pdf-link {
+  margin-block: 0 24px;
+}
+
+.dx-pdf-link .dx-btn {
+  display: inline-block;
+}
