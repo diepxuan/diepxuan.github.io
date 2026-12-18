@@ -18,7 +18,6 @@
   <url><loc>https://docs.diepxuan.com/mikrotik-script/2024/09/22/mikrotik-ddns-cloudflare.html</loc></url>
   <url><loc>https://docs.diepxuan.com/mikrotik-script/2024/09/22/mikrotik-wireguard-ddns.html</loc></url>
   <url><loc>https://docs.diepxuan.com/tools/2026/05/28/universal-ac-remote.html</loc></url>
-  <url><loc>https://docs.diepxuan.com/van-ban/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/10-2026-tt-btp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/159-2026-nq-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/17-2026-tt-bnv.html</loc></url>
@@ -66,10 +65,14 @@
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-quoc-gia/thong-tu-117-2026-tt-bca-an-ninh-mang-bao-ve-du-lieu-dan-cau.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-quoc-gia/thong-tu-71-2026-tt-bca-tam-hoan-xuat-canh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-quoc-gia/xuat-canh-nhap-canh-cua-cong-dan-viet-nam/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-trat-tu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-trat-tu/thong-tu-29-2026-tt-bca-quy-phong-chong-toi-pham-trung-uong.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-trat-tu/thong-tu-56-2026-tt-bca-quan-ly-theo-doi-nguoi-bi-cam-di-khoi-noi-cu-tru.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-xuat-nhap-canh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-ninh-xuat-nhap-canh/thong-tu-70-2026-tt-bca-sua-doi-giay-to-nguoi-nuoc-ngoai.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/an-sinh-xa-hoi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/an-sinh-xa-hoi/335-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/bao-chi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bao-chi/237-2026-nd-cp-huong-dan-thi-hanh-luat-bao-chi.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bao-chi/242-2026-nd-cp-huong-dan-luat-bao-chi-ve-quan-ly-phat-thanh-truyen-hinh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bao-chi/262-2026-nd-cp.html</loc></url>
@@ -77,7 +80,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/bao-hiem/bao-hiem-y-te/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bao-hiem/kinh-doanh-bao-hiem/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bao-hiem/nghi-dinh-220-2026-nd-cp-sua-doi-bao-hiem-xay-dung.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/bien-gioi-quoc-gia/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bien-gioi-quoc-gia/340-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/bo-noi-vu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bo-noi-vu/thong-tu-18-2026-tt-bnv.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bo-tro-tu-phap/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/bo-tro-tu-phap/dau-gia-tai-san/</loc></url>
@@ -95,7 +100,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/can-bo-cong-chuc-vien-chuc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/can-bo-cong-chuc-vien-chuc/tham-phan-va-hoi-tham-toa-an-nhan-dan/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/can-bo-cong-chuc-vien-chuc/vien-chuc/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/can-bo/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/can-bo/300-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/16-NQ-TW-xay-dung-phat-trien-thanh-pho-Dong-Nai-2035.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/278-2026-ND-CP.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/41-2026-qd-ttg.html</loc></url>
@@ -108,6 +115,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/nghi-quyet-39-2026-nq-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/nghi-quyet-66.22-2026-nq-cp-phat-trien-cong-dan-so.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-phu/quyet-dinh-1255-2026-qd-ttg-xa-hoi-hoa-giao-duc.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/chinh-quyen-dia-phuong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-quyen-dia-phuong/303-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-sach-xa-hoi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chinh-sach-xa-hoi/chinh-sach-tro-giup-xa-hoi-doi-voi-doi-tuong-bao-tro-xa-hoi/</loc></url>
@@ -123,11 +131,14 @@
   <url><loc>https://docs.diepxuan.com/van-ban/chua-phan-loai/438-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chua-phan-loai/440-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chua-phan-loai/58-2026-l-ctn.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/chung-khoan/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/chung-khoan/nghi-dinh-200-2026-nd-cp-chao-ban-giao-dich-trai-phieu-doanh-nghiep.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/29-2026-tt-bvhttdl.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/297-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/298-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/co-cau-to-chuc/299-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/cong-an/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-an/107-2026-tt-bca-quy-chuan-ky-thuat-trung-tam-sat-hach-lai-xe.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-an/109-2026-tt-bca-dao-tao-sat-hach-cap-giay-phep-lai-xe.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-an/115-2026-tt-bca-the-giay-phep-chung-nhan-an-ninh-hang-khong.html</loc></url>
@@ -147,11 +158,13 @@
   <url><loc>https://docs.diepxuan.com/van-ban/cong-nghiep/nghi-dinh-275-2026-nd-cp-xu-phat-hoa-chat-vat-lieu-no-cong-nghiep.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-nghiep/quan-ly-phan-bon/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-nghiep/su-dung-nang-luong-tiet-kiem-va-hieu-qua/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/35-2026-tt-bct.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/43-2026-tt-bct.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/44-2026-tt-bct.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/45-2026-tt-bct.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/cong-thuong/thong-tu-41-2026-tt-bct.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/da-nganh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/da-nganh/nghi-quyet-141-nq-cp-4-luat-thuong-mai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/da-nganh/nghi-quyet-148-nq-cp-phien-hop-chinh-phu-thang-5-2026/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/da-nganh/nghi-quyet-31-2026-qh16-ky-hop-thu-nhat/</loc></url>
@@ -168,20 +181,25 @@
   <url><loc>https://docs.diepxuan.com/van-ban/dan-su/dan-su/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dan-su/dang-ky-bien-phap-bao-dam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dan-su/quy-dinh-thi-hanh-bo-luat-dan-su-ve-bao-dam-thuc-hien-nghia-vu/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/dan-toc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dan-toc/307-2026-nd-cp-nguoi-co-uy-tin-dan-toc-thieu-so.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-dinh-147-2026-nd-cp-co-che-dac-thu-du-an-ton-dong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-dinh-147-2026/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-dinh-193-2026-nd-cp-quyet-toan-von-dau-tu.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-dinh-49-2026-nd-cp-thao-go-kho-khan-thi-hanh-luat-dat-dai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-dinh-50-2026-nd-cp-huong-dan-nghi-quyet-254-tien-su-dung-dat-tien-thue-dat/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai-dau-tu/nghi-quyet-29-2026-qh16-co-che-dac-thu-dat-dai-du-an-ton-dong/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/64-2026-l-ctn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/65-2026-l-ctn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/nghi-dinh-281-2026-nd-cp-sua-doi-123-2024-xu-phat-hanh-chinh-dat-dai.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/nghi-dinh-49-2026-nd-cp-huong-dan-nq-254-dat-dai.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/nghi-dinh-50-2026-nd-cp-tien-su-dung-dat-tien-thue-dat.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dat-dai/quyet-dinh-1341-2026-qd-ttg-ho-tro-do-dac-ban-do-dia-chinh.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/dau-thua/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dau-thua/nghi-dinh-349-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/dau-tu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dau-tu/102-2026-tt-btc-huong-dan-giam-sat-kiem-tra-danh-gia-von-nha-nuoc-tai-doanh-nghiep.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dau-tu/109-2026-qd-ubnd.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/dau-tu/274-2026-nd-cp-lua-chon-nha-dau-tu-du-an-dau-tu-kinh-doanh.html</loc></url>
@@ -213,6 +231,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc-dao-tao/thong-tu-45-2026-tt-bgddt-sua-doi-tt-15-2025-chuc-nang-so-gd-dt-phong-vh-xh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc-dao-tao/thong-tu-46-2026-tt-bgddt-dieu-le-truong-trung-hoc-nghe.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc-dao-tao/thong-tu-63-2026-tt-btc-noi-dung-muc-chi-thi-ky-nang-nghe.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/175-2026-tt-btc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/182-2026-nd-cp-phu-cap-uu-dai-nha-giao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/308-2026-nd-cp-chinh-sach-ho-tro-doanh-nghiep-va-quy-dao-tao-nhan-luc.html</loc></url>
@@ -242,6 +261,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/thong-tu-44-2026-tt-bgddt-trinh-tu-thu-tuc-chuong-trinh-khcn-doi-moi-sang-tao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/thong-tu-48-2026-tt-bgddt-quy-che-truong-tu-thuc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-duc/thong-tu-52-2026-tt-bgdut-lien-thong-giao-duc-viet-nam.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-duong-bo/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-duong-bo/nghi-dinh-241-2026-nd-cp-sua-doi-nghi-dinh-165-2024-ve-luat-duong-bo.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-van-tai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-van-tai/105-2026-tt-bca.html</loc></url>
@@ -261,9 +281,12 @@
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-van-tai/nghi-dinh-94-2026-nd-cp-dao-tao-sat-hach-lai-xe.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-van-tai/thong-tu-35-2026-tt-bxd-dang-kiem-vien-tau-bien.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong-van-tai/thong-tu-37-2026-tt-bca-dang-ky-xe-vneid/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/giao-thong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong/86-2026-tt-bxd.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/giao-thong/thong-tu-110-2026-tt-bca-quy-dinh-chi-tiet-chuong-trinh-dao-tao-an-ninh-hang-khong.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/hai-quan-thuong-mai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hai-quan-thuong-mai/nghi-dinh-153-2026-nd-cp-hai-quan-phong-chong-buon-lap.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/hang-hai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hang-hai/65-2026-tt-bxd.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh-tu-phap/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh-tu-phap/cap-ban-sao-tu-so-goc-chung-thuc-ban-sao-tu-ban-chinh-chung-thuc-chu-ky/</loc></url>
@@ -273,6 +296,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh-tu-phap/nghi-dinh-191-2026-nd-cp-quy-che-lam-viec-chinh-phu.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh-tu-phap/nuoi-con-nuoi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh-tu-phap/quoc-tich-viet-nam/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh/21-2026-tt-btp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh/224-2026-nd-cp-thi-hanh-luat-chuyen-doi-so.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh/244-2026-nd-cp-phat-ngon-va-cung-cap-thong-tin-cho-bao-chi.html</loc></url>
@@ -289,6 +313,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/hanh-chinh/nghi-dinh-61-2026-nd-cp-phuong-tien-thiet-bi-ky-thuat-nghiep-vu-phat-hien-vphc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hinh-su/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hinh-su/hinh-su/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/hoa-chat/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/hoa-chat/nghi-dinh-26-2026-nd-cp-hoa-chat-nguyen-hiem-san-pham-hang-hoa.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ke-toan-kiem-toan/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ke-toan-kiem-toan/ke-toan/</loc></url>
@@ -321,6 +346,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc-cong-nghe/thong-tu-30-2026-tt-bkhcn-danh-muc-hang-hoa-luong-dung.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc-cong-nghe/thong-tu-32-2026-tt-bkhcn-danh-muc-14-linh-vuc-nguoi-co-chuc-vu.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc-cong-nghe/tieu-chuan-va-quy-chuan-ky-thuat/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/314-2026-nd-cp/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/47-2026-tt-bkhcn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/48-2026-tt-bkhcn.html</loc></url>
@@ -328,6 +354,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/53-2026-l-ctn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/thong-tu-05-2026-tt-bk-hcn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/khoa-hoc/thong-tu-45-2026-tt-bkhcn-cat-giam-don-gian-hoa-thu-tuc-do-luong-hieu-qua.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/kinh-te/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/kinh-te/1248-2026-qd-ttg-bo-tieu-chi-cong-nghiep-hoa.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/kinh-te/40-2026-qd-ttg.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/lao-dong/</loc></url>
@@ -360,10 +387,12 @@
   <url><loc>https://docs.diepxuan.com/van-ban/moi-truong/bao-ve-moi-truong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/moi-truong/da-dang-sinh-hoc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/moi-truong/thong-tu-31-2026-tt-bnnmt.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/nang-luong-tai-nguyen/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong-tai-nguyen/243-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong-tai-nguyen/nghi-quyet-28-2026-nq-cp-co-che-khai-thac-than-vuot-15-phan-tram-cong-suat.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong-tai-nguyen/thong-tu-29-2026-tt-bct-van-hanh-thi-truong-ban-buon-dien-canh-tranh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong-tai-nguyen/thong-tu-30-2026-tt-bct-gia-dich-vu-phat-dien-nha-may-bot.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/nang-luong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong/278-2026-ND-CP-co-che-dieu-chinh-gia-ban-le-dien.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong/nghi-dinh-272-2026-nd-cp-dien-gio-ngoai-khoi.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nang-luong/nghi-quyet-29-2026-nq-cp-thi-diem-xang-E10.html</loc></url>
@@ -372,6 +401,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang-tien-te/cac-cong-cu-chuyen-nhuong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang-tien-te/ngan-hang-nha-nuoc-viet-nam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang-tien-te/ngoai-hoi/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang/106-2026-tt-btc-dang-ky-hoat-dong-ngan-hang-chinh-sach-xa-hoi.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang/37-2026-tt-nhnn-sua-doi-thong-tu-04-2025-tt-nhnn-luu-tru-ho-so-ngan-hang.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngan-hang/42-2026-tt-nhnn.html</loc></url>
@@ -398,6 +428,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao-dieu-uoc-quoc-te/quyen-uu-dai-mien-tru-danh-cho-co-quan-dai-dien-ngoai-giao-co-quan-lanh-su-va-co-quan-dai-dien-cua-to-chuc-quoc-te-tai-viet-nam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao-dieu-uoc-quoc-te/thoa-thuan-quoc-te/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao-dieu-uoc-quoc-te/to-chuc-quan-ly-hoi-nghi-hoi-thao-quoc-te-tai-viet-nam/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/07-2026-tt-bng-bai-bo-van-ban-quy-pham-phap-luat.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/07-2026-tt-bng.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/10-2026-tt-bng-huong-dan-thi-hanh-nghi-quyet-197-2025-qh15.html</loc></url>
@@ -408,7 +439,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/nghi-dinh-306-2026-nd-cp-chuc-nang-nhiem-vu-co-cau-to-chuc-bo-ngoai-giao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/thong-tu-02-2026-tt-bng-phan-cap-nhiem-vu-quyen-han-bo-ngoai-giao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/ngoai-giao/thong-tu-03-2026-tt-bng-phan-cap-tham-quyen-chung-nhan-lanh-su.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/noi-vu-hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu-hanh-chinh/thong-tu-09-2026-tt-bnv.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/19-2026-tt-bnv/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/35-2026-tt-bnv.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/noi-vu/thong-tu-06-2026-tt-bnv-sua-doi-tt-10-2025-chuc-nang-so-noi-vu/</loc></url>
@@ -429,10 +462,13 @@
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-nong-thon/thuy-loi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-nong-thon/thuy-san/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-nong-thon/trong-trot/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-va-moi-truong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep-va-moi-truong/thong-tu-32-2026-tt-bnnmt-bai-bo-van-ban-phap-luat.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep/80-2026-tt-bnnmt.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep/81-2026-tt-bnnmt.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/nong-nghiep/thong-tu-31-2026-tt-bnnmt-dinh-gia-rung-chi-tra-dich-vu-cac-bon.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/quan-ly-hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/quan-ly-hanh-chinh/nghi-dinh-75-2026-nd-cp-che-do-tu-chu-quan-ly-kinh-phi-hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/quoc-phong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/quoc-phong/103-2026-tt-bqp-tru-cap-quan-nhan.html</loc></url>
@@ -455,6 +491,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/quoc-phong/si-quan-quan-doi-nhan-dan-viet-nam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/quoc-phong/thong-tu-32-2026-tt-bqp-loai-khoi-bien-che-tai-san-cong-bo-quoc-phong.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/quoc-phong/thuc-hien-che-do-huu-tri-doi-voi-quan-nhan-truc-tiep-tham-gia-khang-chien-chong-my-cuu-nuoc-tu-ngay-30-thang-4-nam-1975-tro-ve-truoc-co-20-nam-tro-len-phuc-vu-quan-doi-da-phuc-vien-xuat-ngu/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh-ngan-sach/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh-ngan-sach/nghi-dinh-06-2026-nd-cp-ngan-hanh-chinh-sa-xa-hoi.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh-ngan-sach/nghi-quyet-27-2026-qh16-ke-hoach-dau-tu-cong-trung-han.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh-ngan-sach/thong-tu-03-2026-tt-btc-co-che-tu-chu-tai-chinh.html</loc></url>
@@ -533,6 +570,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh/thong-tu-99-2026-tt-btc-tai-chinh-dien-hat-nhan.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh/thuc-hanh-tiet-kiem-chong-lang-phi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-chinh/thue-phi-le-phi-cac-khoan-thu-khac/97-2026-tt-btc-bai-bo-thong-tu-55-2010-tt-btc.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/tai-nguyen-moi-truong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-nguyen-moi-truong/2839-QD-BNNMT-cong-bo-gia-tri-dong-chay-toi-thieu-ha-luu-dap-ho-chua.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-nguyen-moi-truong/thong-tu-19-2026-tt-bnnmt-do-dac-ban-do-dia-chinh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-nguyen/</loc></url>
@@ -548,9 +586,12 @@
   <url><loc>https://docs.diepxuan.com/van-ban/tai-san-cong-no-cong-du-tru-nha-nuoc/quan-ly-va-su-dung-nguon-ho-tro-phat-trien-chinh-thuc-oda-va-nguon-von-vay-uu-dai-cua-cac-nha-tai-tro.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-san-cong-no-cong-du-tru-nha-nuoc/quan-ly-va-su-dung-vien-tro-khong-hoan-lai-khong-thuoc-ho-tro-phat-trien-chinh-thuc-cua-cac-co-quan-to-chuc-ca-nhan-nuoc-ngoai-danh-cho-viet-nam/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tai-san-cong-no-cong-du-tru-nha-nuoc/trung-mua-trung-dung-tai-san/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thanh-tra/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thanh-tra/03-2026-tt-ttcp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/the-thao/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/the-thao/nghi-dinh-285-2026-nd-cp-sua-doi-46-2019-xu-phat-the-thao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thi-dua-khen-thuong-cac-danh-hieu-vinh-du-nha-nuoc/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thi-dua/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thi-dua/64-2026-tt-bxd/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thi-hanh-an/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thi-hanh-an/dac-xa/</loc></url>
@@ -567,7 +608,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/thong-tin-bao-chi-xuat-ban/xuat-ban/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thong-tu-04-2026-tt-bdttg.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thong-tu-87-2026-tt-bqp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thu-y/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thu-y/nghi-dinh-204-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-linh-vuc-thu-y/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thue-hoac-hai-quan/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-hoac-hai-quan/nghi-dinh-169-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-linh-vuc-hai-quan.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/252-2026-nd-cp-huong-dan-luat-quan-ly-thue.html</loc></url>
@@ -592,7 +635,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/thue-thu-nhap-doanh-nghiep/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/thue-tieu-thu-dac-biet/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi-cac-khoan-thu-khac/thue-xuat-khau-thue-nhap-khau/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue-phi-le-phi/nghi-quyet-25-2026-nq-cp-thue-xang-dau.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thue/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue/177-2026-tt-btc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue/252-2026-nd-cp-huong-dan-luat-quan-ly-thue.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue/253-2026-nd-cp-huong-dan-luat-thue-thu-nhap-ca-nhan.html</loc></url>
@@ -600,6 +645,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/thue/435-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue/441-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thue/91-2026-tt-btc-hoa-don-dien-tu.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-cong-thuong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-cong-thuong/thong-tu-31-2026-tt-bct-truy-xuat-nguon-goc-san-pham.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-cong-thuong/thong-tu-42-2026-tt-bct-danh-muc-hang-hoa-luong-dung-thuoc-quan-ly-bo-cong-thuong.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dau-tu-chung-khoan/</loc></url>
@@ -621,11 +667,14 @@
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dau-tu-chung-khoan/thong-tu-24-2026-tt-bct-quy-tac-xuat-xu-hang-hoa-cepa/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dau-tu-chung-khoan/thong-tu-28-2026-tt-bct-attp-nhap-khau/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dau-tu-chung-khoan/thuong-mai/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dien-tu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dien-tu/248-2026-nd-cp-huong-dan-luat-thuong-mai-dien-tu.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai-dien-tu/nghi-dinh-248-2026-nd-cp-livestream.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai/240-2026-ND-CP-he-sinh-thai-FTA.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai/nghi-dinh-137-2026-nd-cp-kinh-doanh-da-cap.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/thuong-mai/nghi-dinh-302-2026-nd-cp-kinh-doanh-hang-hoa-qua-so-giao-dich.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/tiep-can-thong-tin/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tiep-can-thong-tin/126-2026-tt-btc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tiep-can-thong-tin/337-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-bo-may-nha-nuoc/</loc></url>
@@ -642,6 +691,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-chinh-tri-xa-hoi-hoi/quyen-lap-hoi-va-to-chuc-hoat-dong-quan-ly-hoi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-chinh-tri-xa-hoi-hoi/thanh-nien/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-chinh-tri-xa-hoi-hoi/to-chuc-hoat-dong-cua-quy-xa-hoi-quy-tu-thien/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-nha-nuoc/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-chuc-nha-nuoc/quyet-dinh-1246-2026-qd-ttg-phe-chuan-ket-qua-bau-chuc-vu-pho-chu-tich-ubnd-tinh-dak-lak-nk-2026-2031.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-tung-va-cac-phuong-thuc-giai-quyet-tranh-chap/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/to-tung-va-cac-phuong-thuc-giai-quyet-tranh-chap/hoa-giai-doi-thoai-tai-toa-an/</loc></url>
@@ -672,6 +722,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/trat-tu-an-toan-xa-hoi/quan-ly-su-dung-vu-khi-vat-lieu-no-va-cong-cu-ho-tro/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/trat-tu-an-toan-xa-hoi/quan-ly-va-su-dung-con-dau/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/trat-tu-an-toan-xa-hoi/xu-ly-vi-pham-hanh-chinh/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/231-2026-nd-cp-quan-ly-giam-sat-giao-duc-nguoi-chap-hanh-an-hinh-su-tai-cong-dong.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/nghi-dinh-151-2026-nd-cp-thi-hanh-an-dan-su.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/nghi-dinh-152-2026-nd-cp-thi-hanh-an-dan-su.html</loc></url>
@@ -682,6 +733,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/nghi-dinh-216-2026-nd-cp-ly-lich-tu-phap.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/nghi-dinh-228-2026-nd-cp-sua-doi-xu-phat-vphc-do-dac-ban-do.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap-thi-hanh-an/thong-tu-82-2026-tt-bqp-che-do-gap-nhan-qua-lien-lac-cua-pham-nhan.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/tu-phap/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap/13-2026-ttlt-vksndtc-tandtc-bca-bqp-btp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap/324-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/tu-phap/nghi-dinh-154-2026-nd-cp-tiep-cong-dan.html</loc></url>
@@ -705,26 +757,33 @@
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa-the-thao-du-lich/thu-vien/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa-the-thao-du-lich/thuc-hien-nep-song-van-minh-trong-viec-cuoi-viec-tang/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa-the-thao-du-lich/to-chuc-le-tang-can-bo-cong-chuc-vien-chuc/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/van-hoa-truyen-thong/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa-truyen-thong/244-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/277-nd-cp-ha-tang-van-hoa.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/nghi-dinh-277-2026-nd-cp-ha-tang-van-hoa-so.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/nghi-dinh-287-2026-nd-cp-tien-ban-quyen.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/nghi-quyet-291-2026-nq-tpqh16-phat-trien-van-hoa.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/thong-tu-20-2026-tt-bvhttdl-giay-phep-bao-chi.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-hoa/thong-tu-23-2026-tt-bvhttdl.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/van-phong-chinh-phu/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-phong-chinh-phu/thong-bao-365-2026-tb-vpcp-ket-luan-pho-thuong-tuong-tai-ho-chi-minh.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-phong-chinh-phu/thong-bao-365-2026-tb-vpcp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-thu-luu-tru/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/van-thu-luu-tru/cong-tac-van-thu/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/311-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/76-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/78-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/79-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vi-pham-hanh-chinh/80-2026-nd-cp.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-buu-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-buu-chinh/thong-tu-08-2026-tt-bk-hcn-huong-dan-xac-thuc-thue-bao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-buu-chinh/thong-tu-08-2026-tt-bkhoa-hoc-cong-nghe-xac-thuc-thue-bao.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-buu-chinh/thong-tu-56-2026-tt-btc-phi-vien-thong-sua-doi-52-2025.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-cong-nghe-thong-tin/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/vien-thong-cong-nghe-thong-tin/nghi-dinh-174-2026-nd-cp-xu-phat-vi-pham-hanh-chinh-linh-vuc-buu-chinh-vien-thong.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/xa-hoi/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xa-hoi/cong-dien-46-2026-cd-ttg-phong-chong-duoi-nuoc-tre-em.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xa-hoi/cong-dien-47-2026-cd-ttg-tai-nan-phu-quoc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung-nha-o-do-thi/</loc></url>
@@ -742,6 +801,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung-phap-luat-va-thi-hanh-phap-luat/thuc-hien-dan-chu-trong-hoat-dong-cua-co-quan-hanh-chinh-nha-nuoc-va-don-vi-su-nghiep-cong-lap/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung-phap-luat-va-thi-hanh-phap-luat/tiep-nhan-xu-ly-phan-anh-kien-nghi-cua-ca-nhan-to-chuc-ve-quy-dinh-hanh-chinh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung-phap-luat-va-thi-hanh-phap-luat/trung-cau-y-dan/</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/433-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/52-2026-l-ctn.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/62-2026-tt-bxd-qcvn-32-duong-sat-do-thi-metro.html</loc></url>
@@ -763,7 +823,9 @@
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/thong-tu-57-2026-tt-bxd-dang-kiem-cong-trinh-bien.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/thong-tu-60-2026-tt-bxd-phan-cap-tham-quyen-quan-ly-cong-chuc-vien-chuc-bo-xay-dung.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xay-dung/thong-tu-68-2026-tt-bxd.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-canh/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-canh/thong-tu-69-2026-tt-bca-sua-doi-mau-ho-chieu-giay-thong-hanh.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-khau/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-khau/176-2026-tt-btc.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-khau/437-2026-nd-cp.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/xuat-nhap-khau/439-2026-nd-cp.html</loc></url>
@@ -786,6 +848,7 @@
   <url><loc>https://docs.diepxuan.com/van-ban/y-te-duoc/phong-chong-tac-hai-cua-thuoc-la/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/y-te-duoc/quan-ly-trang-thiet-bi-y-te/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/y-te-duoc/thong-tu-12-2026-tt-btc-giam-dinh-chi-phi-kcb-bhyt.html</loc></url>
+  <url><loc>https://docs.diepxuan.com/van-ban/y-te/</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/y-te/25-2026-tt-byt-quan-ly-chat-luong-xet-nghiem.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/y-te/30-2026-tt-byt-ghi-nhan-thanh-phan-dinh-duong.html</loc></url>
   <url><loc>https://docs.diepxuan.com/van-ban/y-te/32-2026-NQ-CP.html</loc></url>

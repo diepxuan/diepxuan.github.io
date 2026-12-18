@@ -8,25 +8,39 @@
 <link rel="canonical" href="https://docs.diepxuan.com/van-ban/khoa-hoc-cong-nghe/cong-nghe-cao/">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
-<link rel="apple-touch-icon" href="/assets/favicon.svg">
-<link rel="stylesheet" href="/assets/css/main.css">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
 
 </head>
 <body>
-<nav class="site-nav">
-  <div class="nav-container">
-    <a href="/" class="nav-logo"><svg class="logo-icon" width="24" height="24" viewBox="34.85 0 1920.95 1989" fill="currentColor" aria-hidden="true"><path d="M8405 19767 c-1705 -875 -2873 -1816 -3567 -2877 -927 -1416 -952 -2996 -73 -4750 359 -716 867 -1459 1593 -2329 86 -102 258 -305 382 -451 1095 -1282 1560 -1916 1906 -2600 319 -627 458 -1183 441 -1750 -29 -938 -368 -1831 -965 -2545 -182 -217 -484 -496 -722 -665 -232 -166 -558 -347 -800 -444 -813 -328 -1681 -380 -2565 -154 -532 135 -1011 369 -1445 704 -142 110 -440 404 -550 544 -382 483 -607 1040 -671 1659 -15 142 -6 469 16 606 94 595 384 1131 861 1595 574 557 1323 924 2119 1036 84 12 197 18 379 19 l258 1 24 59 c13 32 22 60 20 62 -10 11 -382 24 -516 18 -672 -27 -1267 -178 -1851 -471 -1253 -627 -2174 -1832 -2315 -3028 -34 -288 -11 -717 57 -1076 306 -1602 1552 -2670 3393 -2910 143 -18 210 -20 744 -20 563 0 594 1 762 24 1659 227 3165 1244 4004 2705 327 568 540 1195 620 1826 66 519 39 1128 -74 1636 -120 539 -224 846 -421 1239 -312 623 -722 1198 -1640 2300 -296 355 -337 403 -719 821 -664 727 -1064 1241 -1401 1799 -112 187 -315 586 -389 765 -488 1192 -459 2319 90 3440 286 584 678 1118 1240 1689 529 537 1143 1041 1874 1538 88 59 155 108 150 108 -5 0 -117 -56 -249 -123z"/></svg><span class="logo-text">Tài liệu Điệp Xuân</span></a>
-    <div class="nav-menu">
-        <a href="/" class="nav-item">Trang chủ</a>
-        <a href="/news/" class="nav-item">Tin tức</a>
-        <a href="/documents/" class="nav-item">Văn bản Nội bộ</a>
-        <a href="/van-ban/" class="nav-item active">Văn bản Pháp luật</a>
-    </div>
+<a class="dx-skip-link" href="#main">Bỏ qua điều hướng</a>
+
+<header class="dx-header">
+  <div class="dx-container dx-header__inner">
+    <a class="dx-logo" href="/">
+      <img class="dx-logo__img" src="/assets/img/logo-diep-xuan.svg" alt="" aria-hidden="true" width="40" height="40">
+      <span>Tài liệu Điệp Xuân</span>
+    </a>
+
+    <button class="dx-nav__toggle" type="button" aria-expanded="false" aria-controls="dx-nav">
+      Menu
+    </button>
+
+    <nav id="dx-nav" aria-label="Điều hướng chính">
+      <ul class="dx-nav__list" data-open="false">
+          <li><a class="dx-nav__link" href="/">Trang chủ</a></li>
+          <li><a class="dx-nav__link" href="/news/">Tin tức</a></li>
+          <li><a class="dx-nav__link" href="/documents/">Văn bản Nội bộ</a></li>
+          <li><a class="dx-nav__link" href="/van-ban/" aria-current="page">Văn bản Pháp luật</a></li>
+      </ul>
+    </nav>
   </div>
-</nav>
-<div class="container">
-  <div class="content">
-<article class="doc"><h2>THÔNG TIN VĂN BẢN</h2>
+</header>
+
+<main id="main">
+<section class="dx-section">
+  <div class="dx-container">
+    <article class="dx-prose"><h2>THÔNG TIN VĂN BẢN</h2>
 <table>
 <thead>
 <tr>
@@ -4855,21 +4869,22 @@ khoa học và công nghệ và các nguồn kinh phí khác để thực hiện
 <p>Điều 19.3.TT.10.23. Trách nhiệm thi hành 1. Bộ trưởng, Thủ trưởng cơ quan ngang bộ, Thủ trưởng cơ quan thuộc Chính phủ, Chủ tịch Ủy ban nhân dân các tỉnh, thành phố trực thuộc Trung ương và tổ chức, cá nhân liên quan có trách nhiệm thi hành Thông tư này.</p>
 </article>
   </div>
-</div>
-<footer>
-  <div class="footer-content">
-    <div>
-      <div class="copyright">&copy; 2026 Diep Xuan Company. All rights reserved.</div>
-      <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
-    </div>
-    <div class="footer-links">
-      <a href="/">Trang chu</a>
-      <a href="/news/">Tin tuc</a>
-      <a href="/documents/">Tai lieu</a>
-      <a href="/van-ban/">Van ban phap luat</a>
-      <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
-    </div>
+</section>
+</main>
+
+<footer class="dx-footer">
+  <div class="dx-container dx-footer__inner">
+    <p>&copy; <span data-current-year>2026</span> Công ty TNHH Điệp Xuân.</p>
+    <ul class="dx-footer__links">
+      <li><a href="/">Trang chủ</a></li>
+      <li><a href="/news/">Tin tức</a></li>
+      <li><a href="/documents/">Tài liệu</a></li>
+      <li><a href="/van-ban/">Văn bản pháp luật</a></li>
+      <li><a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
   </div>
 </footer>
+
+<script src="/assets/js/main.js"></script>
 </body>
 </html>

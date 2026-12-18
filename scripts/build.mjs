@@ -111,7 +111,8 @@ function walkMd(dir, { skip = [] } = {}) {
 const SKIP_DIRS = ["node_modules", ".git", "venv", "memory", "tmp", "workspace", "crawled", "phap-dien", "2026-archive"];
 
 const mdSources = [
-  ...walkMd(join(root, "van-ban"), { skip: SKIP_DIRS }),
+  ...walkMd(join(root, "van-ban"), { skip: SKIP_DIRS })
+    .filter((p) => !(basename(p) === "index.md" && dirname(relative(root, p)) === "van-ban")),
   ...walkMd(join(root, "documents"), { skip: SKIP_DIRS })
     .filter((p) => basename(p) !== "index.md"),
   ...walkMd(join(root, "_posts"), { skip: SKIP_DIRS }),
@@ -123,6 +124,68 @@ marked.setOptions({ gfm: true, breaks: false });
 const built = [];      // { outRel, html }
 const seen = new Map(); // outRel -> source, phát hiện trùng
 const conflicts = [];
+
+// Pass 1: lập bản đồ nguồn -> đường dẫn output để resolve link tương đối.
+// Link trong nội dung viết theo đường dẫn repo (vd "bao-hiem/bao-hiem-xa-hoi/"),
+// không theo URL trang — khi trang nằm ở /van-ban/<nhom>/ thì browser hiểu sai.
+const OUT_BY_REL = new Map();   // "van-ban/bao-hiem/bao-hiem-xa-hoi.md" -> "/van-ban/bao-hiem/bao-hiem-xa-hoi/"
+const OUT_BY_DIR = new Map();   // "van-ban/bao-hiem/bao-hiem-xa-hoi"     -> same URL
+const subPath = (p) => relative(root, p).replace(/\\/g, "/");
+
+function urlOfOutRel(outRel) {
+  if (outRel === "index.html") return "/";
+  if (outRel.endsWith("/index.html")) return "/" + outRel.slice(0, -"index.html".length);
+  return "/" + outRel;
+}
+
+for (const f of mdSources) {
+  const raw = readFileSync(f, "utf8");
+  const { meta } = parseFrontMatter(raw);
+  const rel = subPath(f);
+  const outRel = outPathFor(rel, meta);
+  const url = urlOfOutRel(outRel);
+  OUT_BY_REL.set(rel, url);
+  OUT_BY_REL.set(rel.replace(/\.md$/, ".md"), url);
+  OUT_BY_DIR.set(rel.replace(/\.md$/, ""), url);
+  OUT_BY_DIR.set(rel.replace(/\/index\.md$/, ""), url);
+}
+
+// Resolve href tương đối: tính theo thư mục của file nguồn, KHÔNG theo URL.
+function resolveRelative(href, srcRel) {
+  if (!href || href.startsWith("#") || href.startsWith("/") || href.startsWith("http")
+      || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("data:")) {
+    return null;
+  }
+  const [target, hash = ""] = href.split("#");
+  if (!target) return null;
+  const base = srcRel.slice(0, srcRel.lastIndexOf("/") + 1);
+  const parts = [];
+  for (const seg of (base + target).split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") { parts.pop(); continue; }
+    parts.push(seg);
+  }
+  let key = parts.join("/");
+  let suffix = "";
+  if (key.endsWith(".md")) {
+    suffix = hash ? "#" + hash : "";
+    key = key.replace(/\.md$/, ".md");
+    if (OUT_BY_REL.has(key)) return OUT_BY_REL.get(key) + suffix;
+    return null;
+  }
+  key = key.replace(/\/$/, "");
+  if (OUT_BY_DIR.has(key)) return OUT_BY_DIR.get(key) + (hash ? "#" + hash : "");
+  if (OUT_BY_REL.has(key + ".md")) return OUT_BY_REL.get(key + ".md") + (hash ? "#" + hash : "");
+  return null;
+}
+
+// Sửa link tương đối trong HTML đã render (chỉ trong phần nội dung bài).
+function fixRelativeLinks(html, srcRel) {
+  return html.replace(/href="([^"]+)"/g, (whole, href) => {
+    const resolved = resolveRelative(href, srcRel);
+    return resolved ? `href="${resolved}"` : whole;
+  });
+}
 
 function renderOne(absPath) {
   const rel = relative(root, absPath).replace(/\\/g, "/");
@@ -139,12 +202,16 @@ function renderOne(absPath) {
   // Link noi bo kieu markdown (.md) -> .html de HTML tinh khong bi gay.
   const bodyFixed = body.replace(/(\]\()([^)\s]+\.md)(#[^)]*)?(\))/g,
     (_, a, pth, hash = "", c) => `${a}${pth.replace(/\.md$/, ".html")}${hash}${c}`);
-  const html = marked.parse(bodyFixed);
+  const html = fixRelativeLinks(marked.parse(bodyFixed), rel);
   const title = meta.title || rel.replace(/\.md$/, "");
   const active = "/" + outRel.split("/")[0] + "/";
   const page = layout.page({
     title,
-    body: `<article class="doc">${html}</article>`,
+    body: `<section class="dx-section">
+  <div class="dx-container">
+    <article class="dx-prose">${html}</article>
+  </div>
+</section>`,
     description: meta.description || "",
     active,
     canonical: "/" + outRel.replace(/index\.html$/, ""),
@@ -163,15 +230,206 @@ const home = layout.page({
   active: "/",
   description: site.description,
   canonical: "/",
-  body: `<h1>${layout.esc(site.name)}</h1>
-<p>${layout.esc(site.description)}</p>
-<h2>Mục chính</h2>
-<ul>
-  <li><a href="/van-ban/">Văn bản Pháp luật</a> — kho văn bản pháp luật, phân theo lĩnh vực</li>
-  <li><a href="/documents/">Tài liệu Nội bộ</a> — tài liệu và quy trình nội bộ</li>
-  <li><a href="/news/">Tin tức</a> — bài viết kỹ thuật</li>
-</ul>`,
+  body: `<section class="dx-hero">
+  <div class="dx-container">
+    <h1 class="dx-hero__title">${layout.esc(site.name)}</h1>
+    <p class="dx-hero__lead">${layout.esc(site.description)}</p>
+    <div class="dx-actions">
+      <a class="dx-btn dx-btn--primary" href="/van-ban/">Xem văn bản pháp luật</a>
+      <a class="dx-btn dx-btn--ghost" href="/documents/">Tài liệu nội bộ</a>
+    </div>
+  </div>
+</section>
+
+<section class="dx-section">
+  <div class="dx-container">
+    <h2 class="dx-h2">Mục chính</h2>
+    <p class="dx-subtitle">Kho văn bản pháp luật, tài liệu nội bộ và bài viết kỹ thuật của Điệp Xuân.</p>
+    <div class="dx-grid">
+      <article class="dx-card">
+        <h3 class="dx-card__title">Văn bản Pháp luật</h3>
+        <p class="dx-card__text">Kho văn bản pháp luật, phân theo lĩnh vực.</p>
+        <p class="dx-card__link"><a href="/van-ban/">van-ban/</a></p>
+      </article>
+      <article class="dx-card">
+        <h3 class="dx-card__title">Tài liệu Nội bộ</h3>
+        <p class="dx-card__text">Tài liệu, báo cáo và quy trình nội bộ công ty.</p>
+        <p class="dx-card__link"><a href="/documents/">documents/</a></p>
+      </article>
+      <article class="dx-card">
+        <h3 class="dx-card__title">Tin tức</h3>
+        <p class="dx-card__text">Bài viết kỹ thuật và hướng dẫn của đội ngũ.</p>
+        <p class="dx-card__link"><a href="/news/">news/</a></p>
+      </article>
+    </div>
+  </div>
+</section>`,
 });
+
+/* Trang /van-ban/ — sinh tinh tu du lieu that.
+   Bản cũ (van-ban/index.md) render bằng JavaScript + 36 số đếm gõ cứng, sai 23
+   nhóm và thiếu 66 nhóm. Ở đây: đọc front matter các trang nhóm, đếm file thật. */
+const groupPages = new Map();   // slug -> title
+for (const p of walkMd(join(root, "van-ban"), { skip: SKIP_DIRS })) {
+  const { meta } = parseFrontMatter(readFileSync(p, "utf8"));
+  if (!meta.permalink) continue;
+  const m = String(meta.permalink).match(/^\/van-ban\/([a-z0-9-]+)\/?$/);
+  if (m) groupPages.set(m[1], meta.title || m[1]);
+}
+
+/* Nhóm kỹ thuật, không phải lĩnh vực pháp luật — không hiện trong danh mục. */
+const NON_GROUP_DIRS = new Set(["tracking", "chua-phan-loai"]);
+const LEGACY_DIRS = new Set(["_layouts", "crawled", "phap-dien", "2026-archive", ...NON_GROUP_DIRS]);
+
+/* Ten hien thi (tieng Viet co dau) cho nhom chua co trang index.
+   Cac nhom da co trang markdown thi dung title trong front matter cua trang do. */
+const GROUP_TITLES = {
+  "an-ninh-trat-tu": "An ninh, trật tự",
+  "an-ninh-xuat-nhap-canh": "An ninh xuất nhập cảnh",
+  "an-sinh-xa-hoi": "An sinh xã hội",
+  "bao-chi": "Báo chí",
+  "bien-gioi-quoc-gia": "Biên giới quốc gia",
+  "bo-noi-vu": "Bộ Nội vụ",
+  "can-bo": "Cán bộ",
+  "chinh-phu": "Chính phủ",
+  "chinh-quyen-dia-phuong": "Chính quyền địa phương",
+  "chung-khoan": "Chứng khoán",
+  "co-cau-to-chuc": "Cơ cấu tổ chức",
+  "cong-an": "Công an",
+  "cong-thuong": "Công thương",
+  "da-nganh": "Đa ngành",
+  "dan-toc": "Dân tộc",
+  "dat-dai": "Đất đai",
+  "dat-dai-dau-tu": "Đất đai, đầu tư",
+  "dau-thua": "Đấu thầu",
+  "dau-tu": "Đầu tư",
+  "giao-duc": "Giáo dục",
+  "giao-thong": "Giao thông",
+  "giao-thong-duong-bo": "Giao thông đường bộ",
+  "hai-quan-thuong-mai": "Hải quan, thương mại",
+  "hang-hai": "Hàng hải",
+  "hanh-chinh": "Hành chính",
+  "hoa-chat": "Hóa chất",
+  "khoa-hoc": "Khoa học",
+  "kinh-te": "Kinh tế",
+  "nang-luong": "Năng lượng",
+  "nang-luong-tai-nguyen": "Năng lượng, tài nguyên",
+  "ngan-hang": "Ngân hàng",
+  "ngoai-giao": "Ngoại giao",
+  "noi-vu": "Nội vụ",
+  "noi-vu-hanh-chinh": "Nội vụ, hành chính",
+  "nong-nghiep": "Nông nghiệp",
+  "nong-nghiep-va-moi-truong": "Nông nghiệp và môi trường",
+  "quan-ly-hanh-chinh": "Quản lý hành chính",
+  "tai-chinh-ngan-sach": "Tài chính, ngân sách",
+  "tai-nguyen-moi-truong": "Tài nguyên, môi trường",
+  "thanh-tra": "Thanh tra",
+  "the-thao": "Thể thao",
+  "thi-dua": "Thi đua",
+  "thi-dua-khen-thuong-cac-danh-hieu-vinh-du-nha-nuoc": "Thi đua, khen thưởng, các danh hiệu vinh dự nhà nước",
+  "thu-y": "Thú y",
+  "thue": "Thuế",
+  "thue-hoac-hai-quan": "Thuế hoặc hải quan",
+  "thue-phi-le-phi": "Thuế, phí, lệ phí",
+  "thuong-mai": "Thương mại",
+  "thuong-mai-cong-thuong": "Thương mại, công thương",
+  "thuong-mai-dien-tu": "Thương mại điện tử",
+  "tiep-can-thong-tin": "Tiếp cận thông tin",
+  "to-chuc-nha-nuoc": "Tổ chức nhà nước",
+  "tu-phap": "Tư pháp",
+  "tu-phap-thi-hanh-an": "Tư pháp, thi hành án",
+  "van-hoa": "Văn hóa",
+  "van-hoa-truyen-thong": "Văn hóa truyền thống",
+  "van-phong-chinh-phu": "Văn phòng Chính phủ",
+  "vi-pham-hanh-chinh": "Vi phạm hành chính",
+  "vien-thong-buu-chinh": "Viễn thông, bưu chính",
+  "vien-thong-cong-nghe-thong-tin": "Viễn thông, công nghệ thông tin",
+  "xa-hoi": "Xã hội",
+  "xay-dung": "Xây dựng",
+  "xuat-nhap-canh": "Xuất nhập cảnh",
+  "xuat-nhap-khau": "Xuất nhập khẩu",
+  "y-te": "Y tế",
+};
+
+function slugToTitle(slug) {
+  if (GROUP_TITLES[slug]) return GROUP_TITLES[slug];
+  const s = slug.replace(/-/g, " ");
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
+const groupRows = [];
+for (const name of readdirSync(join(root, "van-ban"), { withFileTypes: true })) {
+  if (!name.isDirectory() || LEGACY_DIRS.has(name.name)) continue;
+  const count = walkMd(join(root, "van-ban", name.name), { skip: SKIP_DIRS }).length;
+  if (count === 0) continue;
+  groupRows.push({
+    slug: name.name,
+    title: groupPages.get(name.name) || slugToTitle(name.name),
+    count,
+    hasPage: groupPages.has(name.name),
+  });
+}
+groupRows.sort((a, b) => b.count - a.count || a.title.localeCompare(b.title, "vi"));
+
+// Tong van ban = tong cac nhom (khong tinh 66 file o root: 42 file do la
+// trang nhom, con lai la van ban le chua xep nhom — tranh dem trung 2 lan).
+const totalDocs = groupRows.reduce((a, g) => a + g.count, 0);
+
+const vanBanIndex = layout.page({
+  title: "Văn bản Pháp luật",
+  active: "/van-ban/",
+  canonical: "/van-ban/",
+  description: "Kho văn bản pháp luật, phân loại theo lĩnh vực.",
+  body: `<section class="dx-section">
+  <div class="dx-container">
+    <h1 class="dx-h1">Văn bản Pháp luật</h1>
+    <p class="dx-subtitle">${totalDocs} văn bản, phân loại theo ${groupRows.length} lĩnh vực.</p>
+    <div class="dx-grid">
+${groupRows.map((g) => `      <a class="dx-card" href="/van-ban/${g.slug}/">
+        <h2 class="dx-card__title">${layout.esc(g.title)}</h2>
+        <p class="dx-card__text">${g.count} văn bản</p>
+      </a>`).join("\n")}
+    </div>
+  </div>
+</section>`,
+});
+
+/* Trang index cho nhom chua co file markdown (67 nhom): build-time, KHONG sua
+   nguon. Nhom co trang markdown thi trang do giu nguyen (no da co trong built). */
+const groupIndexPages = [];
+const builtIndexSet = new Set(built.map((b) => b.outRel));
+for (const g of groupRows) {
+  if (g.hasPage) continue;
+  const outRel = `van-ban/${g.slug}/index.html`;
+  if (builtIndexSet.has(outRel)) continue;
+  const docs = walkMd(join(root, "van-ban", g.slug), { skip: SKIP_DIRS })
+    .map((p) => {
+      const { meta } = parseFrontMatter(readFileSync(p, "utf8"));
+      const rel = relative(root, p).replace(/\\/g, "/");
+      // Dung URL output that (permalink) — file co the co permalink duong-dan-khac.
+      const href = OUT_BY_REL.get(rel) || ("/" + rel.replace(/\.md$/, ".html"));
+      return { title: meta.title || basename(p, ".md"), href };
+    })
+    .sort((a, b) => a.title.localeCompare(b.title, "vi"));
+  built.push({
+    outRel,
+    html: layout.page({
+      title: g.title,
+      active: "/van-ban/",
+      canonical: `/van-ban/${g.slug}/`,
+      body: `<section class="dx-section">
+  <div class="dx-container">
+    <h1 class="dx-h1">${layout.esc(g.title)}</h1>
+    <p class="dx-subtitle">${g.count} văn bản trong lĩnh vực này.</p>
+    <ul class="dx-list">
+${docs.map((d) => `      <li><a href="${d.href}">${layout.esc(d.title)}</a></li>`).join("\n")}
+    </ul>
+  </div>
+</section>`,
+    }),
+    source: `(generated) van-ban/${g.slug}/index.html`,
+  });
+}
 
 const notFound = layout.notFound();
 
@@ -187,21 +445,24 @@ const posts = walkMd(join(root, "_posts"))
     if (Array.isArray(cats)) cats = cats.map((c) => String(c).toLowerCase().replace(/\s+/g, "-")).join("/");
     else cats = String(cats).trim().toLowerCase().replace(/\s+/g, "-");
     const href = "/" + (cats ? cats + "/" : "") + `${y}/${mo}/${d}/${slug}.html`;
-    return { title: meta.title || slug, date: `${d}/${mo}/${y}`, href };
+    return { title: meta.title || slug, date: `${d}/${mo}/${y}`, iso: `${y}-${mo}-${d}`, href };
   })
   .filter(Boolean)
-  .sort((a, b) => b.href.localeCompare(a.href));
+  .sort((a, b) => (b.iso + b.href).localeCompare(a.iso + a.href));
 
 const newsPage = layout.page({
   title: "Tin tức",
   active: "/news/",
   canonical: "/news/",
-  body: `<h1>Tin tức Kỹ thuật &amp; Bài viết</h1>
-<p>Cập nhật mới nhất, hướng dẫn và tài liệu kỹ thuật từ đội ngũ Điệp Xuân.</p>
-<h2>Bài viết gần đây</h2>
-<ul class="post-list">
-${posts.map((p) => `  <li><a href="${p.href}">${layout.esc(p.title)}</a> <span class="post-meta">${p.date}</span></li>`).join("\n")}
-</ul>`,
+  body: `<section class="dx-section">
+  <div class="dx-container">
+    <h1 class="dx-h1">Tin tức Kỹ thuật &amp; Bài viết</h1>
+    <p class="dx-subtitle">Cập nhật mới nhất, hướng dẫn và tài liệu kỹ thuật từ đội ngũ Điệp Xuân.</p>
+    <ul class="dx-list">
+${posts.map((p) => `      <li><a href="${p.href}">${layout.esc(p.title)}</a><span class="dx-list__meta">${p.date}</span></li>`).join("\n")}
+    </ul>
+  </div>
+</section>`,
 });
 
 /* Trang /documents/ — danh sách tài liệu nội bộ thật. */
@@ -218,12 +479,15 @@ const documentsPage = layout.page({
   title: "Tài liệu",
   active: "/documents/",
   canonical: "/documents/",
-  body: `<h1>Tài liệu Nội bộ</h1>
-<p>Kho lưu trữ tài liệu, báo cáo và quy trình nội bộ của Công ty TNHH Điệp Xuân.</p>
-<h2>Danh sách tài liệu</h2>
-<ul class="doc-list">
-${docFiles.map((d) => `  <li><a href="${d.href}">${layout.esc(d.title)}</a></li>`).join("\n")}
-</ul>`,
+  body: `<section class="dx-section">
+  <div class="dx-container">
+    <h1 class="dx-h1">Tài liệu Nội bộ</h1>
+    <p class="dx-subtitle">Kho lưu trữ tài liệu, báo cáo và quy trình nội bộ của Công ty TNHH Điệp Xuân.</p>
+    <ul class="dx-list">
+${docFiles.map((d) => `      <li><a href="${d.href}">${layout.esc(d.title)}</a></li>`).join("\n")}
+    </ul>
+  </div>
+</section>`,
 });
 
 /* ---------- ghi ra đĩa (hoặc --check) ---------- */
@@ -249,6 +513,8 @@ for (const b of built) {
 
 writeFileSync(join(DOCS, "index.html"), home, "utf8");
 writeFileSync(join(DOCS, "404.html"), notFound, "utf8");
+mkdirSync(join(DOCS, "van-ban"), { recursive: true });
+writeFileSync(join(DOCS, "van-ban/index.html"), vanBanIndex, "utf8");
 mkdirSync(join(DOCS, "news"), { recursive: true });
 writeFileSync(join(DOCS, "news/index.html"), newsPage, "utf8");
 mkdirSync(join(DOCS, "documents"), { recursive: true });
