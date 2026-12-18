@@ -15,6 +15,10 @@ nguoi-ky: Thủ tướng Chính phủ
 co-quan-ban-hanh: Thủ tướng Chính phủ
 ngay-hieu-luc: "2026-07-10"
 source: vanban.chinhphu.vn; datafiles.chinhphu.vn
+pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/1255-qdttg.signed.pdf"
+pdf_release: 1255-2026-qd-ttg-xa-hoi-hoa-giao-duc.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 733574
 ---
 
 # CỘNG HÒA XÃ HỘI CHỦ NGHĨA VIỆT NAM
