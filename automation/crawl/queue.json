@@ -393,50 +393,55 @@
    "so_hieu": "58/2026/L-CTN",
    "so_hieu_norm": "58/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T03:46:50",
+   "output": "van-ban/chua-phan-loai/58-2026-l-ctn.md"
   },
   {
    "docid": "220624",
    "so_hieu": "57/2026/L-CTN",
    "so_hieu_norm": "57/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T03:46:51",
+   "output": "van-ban/tai-chinh/57-2026-l-ctn.md"
   },
   {
    "docid": "220601",
    "so_hieu": "54/2026/L-CTN",
    "so_hieu_norm": "54/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T03:46:52",
+   "output": "van-ban/y-te/54-2026-l-ctn.md"
   },
   {
    "docid": "220623",
    "so_hieu": "53/2026/L-CTN",
    "so_hieu_norm": "53/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T03:46:53",
+   "output": "van-ban/khoa-hoc/53-2026-l-ctn.md"
   },
   {
    "docid": "220622",
    "so_hieu": "52/2026/L-CTN",
    "so_hieu_norm": "52/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T03:46:55",
+   "output": "van-ban/xay-dung/52-2026-l-ctn.md"
   },
   {
    "docid": "220621",
