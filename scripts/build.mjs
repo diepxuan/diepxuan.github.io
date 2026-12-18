@@ -252,6 +252,53 @@ function phapdienNote() {
 </div>`;
 }
 
+/* Bang thong tin van ban lay tu front matter (ngay_ban_hanh, nguoi_ky, ...).
+   Truoc day metadata nam chet trong front matter, khong hien ra trang. Chi ap
+   dung cho VAN BAN THAT (van-ban/ + layout: vanban / van-ban / document / vb),
+   KHONG ap cho trang de muc phap dien. Neu than bai da co bang "THONG TIN VAN
+   BAN" (341 file) thi bo qua de khong trung 2 bang. */
+const META_LABELS = [
+  ["so_hieu", "Số hiệu"],
+  ["loai_van_ban", "Loại văn bản"],
+  ["co_quan_ban_hanh", "Cơ quan ban hành"],
+  ["nguoi_ky", "Người ký"],
+  ["chuc_danh_nguoi_ky", "Chức danh người ký"],
+  ["ngay_ban_hanh", "Ngày ban hành"],
+  ["ngay_hieu_luc", "Ngày hiệu lực"],
+  ["trang_thai", "Trạng thái"],
+  ["linh_vuc", "Lĩnh vực"],
+  ["trich_yeu", "Trích yếu"],
+  ["ngon_ngu", "Ngôn ngữ"],
+  ["thay_the", "Thay thế"],
+];
+const META_ALIAS = {
+  sohieu: "so_hieu", ngaybanhanh: "ngay_ban_hanh", ngayhieuluc: "ngay_hieu_luc",
+  ngay_co_hieu_luc: "ngay_hieu_luc", nguoiky: "nguoi_ky", signer: "nguoi_ky",
+  loaivanban: "loai_van_ban", trichyeu: "trich_yeu",
+  coquananbanhanh: "co_quan_ban_hanh", hieuluc: "ngay_hieu_luc",
+  trangthai: "trang_thai", status: "trang_thai", effective_date: "ngay_hieu_luc",
+};
+
+function metadataTable(meta, hasBodyTable) {
+  if (hasBodyTable) return "";
+  const val = (k) => {
+    const v = meta[k] ?? meta[META_ALIAS[k]] ??
+      Object.entries(META_ALIAS).filter(([, t]) => t === k)
+        .map(([a]) => meta[a]).find((x) => x);
+    return v == null ? "" : String(v).trim();
+  };
+  const rows = [];
+  for (const [k, label] of META_LABELS) {
+    const v = val(k);
+    if (!v || v === "-" || v === "Đang cập nhật") continue;
+    rows.push(`<tr><th>${layout.esc(label)}</th><td>${layout.esc(v)}</td></tr>`);
+  }
+  if (!rows.length) return "";
+  return `<table class="dx-meta-table"><tbody>
+${rows.join("\n")}
+</tbody></table>`;
+}
+
 function renderOne(absPath) {
   const rel = relative(root, absPath).replace(/\\/g, "/");
   const raw = readFileSync(absPath, "utf8");
@@ -270,7 +317,9 @@ function renderOne(absPath) {
   const isPd = rel.startsWith("phap-dien/");
   const bodyPrepared = isPd ? transformPhapdien(bodyFixed) : bodyFixed;
   const htmlRaw = fixAbsoluteLinks(fixRelativeLinks(marked.parse(bodyPrepared), rel));
-  const html = isPd ? phapdienNote() + htmlRaw : htmlRaw;
+  const hasBodyTable = /THÔNG TIN VĂN BẢN|class="dx-meta-table"/.test(htmlRaw);
+  const metaTable = isPd ? "" : metadataTable(meta, hasBodyTable);
+  const html = (isPd ? phapdienNote() : metaTable) + htmlRaw;
   const title = meta.title || rel.replace(/\.md$/, "");
   const active = "/" + outRel.split("/")[0] + "/";
   const page = layout.page({
