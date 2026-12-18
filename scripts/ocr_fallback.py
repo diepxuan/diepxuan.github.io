@@ -84,10 +84,24 @@ def docid_from_fm(fm: str) -> str | None:
 
 
 def needs_ocr(fm: str, body: str) -> bool:
-    """Van ban thieu toan van: khong co Điều/Chương va than bai ngan."""
+    """TRUE chi khi van ban la STUB (thieu toan van that).
+
+    Van ban ngan nhu Lenh cong bo Luat (~800 ky tu) hay Quyet dinh la noi dung
+    DAY DU — KHONG phai stub. Neu chi xet "khong co Dieu/Chuong + ngan" thi OCR
+    se ghi de noi dung sach bang OCR co the sai.
+    """
     if re.search(r"^#{2,3}\s+(Điều|Chương)\b", body, re.M):
         return False
-    return len(body.strip()) < 4000
+    # "Đang cập nhật" cũng có thể nằm trong bang thong tin cua VAN BAN DAY DU
+    # (vd Số công báo Đang cập nhật) -> phai kem dieu kien than bai ngan.
+    if len(body.strip()) >= 4000:
+        return False
+    head = body[:6000].lower()
+    return ("đang cập nhật" in head
+            or "chưa có nội dung" in head
+            or "chưa crawl" in head
+            or "stub" in head[:400]
+            or "status: stub" in fm.lower())
 
 
 def download(url: str, dest: Path) -> bool:
