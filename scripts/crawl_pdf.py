@@ -166,8 +166,10 @@ def main() -> int:
         if args.dry_run:
             print(f"  [dry] {p.relative_to(ROOT)} {size//1024} KB {url[:70]}")
             continue
+        # Chi ghi pdf_url (link nguon). KHONG ghi pdf_release o day: chi
+        # pdf_release_upload.py moi ghi khi asset da upload that, neu khong se
+        # sinh nut "Tai PDF" tro toi asset chua ton tai (404).
         fm = set_field(fm, "pdf_url", url)
-        fm = set_field(fm, "pdf_release", f"vanban/{p.stem}.pdf")
         write_fm(p, fm, body)
         ok += 1
         print(f"  [ok]  {p.relative_to(ROOT)} {size//1024} KB")

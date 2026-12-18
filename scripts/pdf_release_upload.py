@@ -95,13 +95,16 @@ def main() -> int:
             continue
         fm, _ = read_fm(p)
         mu = re.search(r'^pdf_url:\s*"?([^"\n]+)"?', fm, re.M)
-        mr = re.search(r'^pdf_release:\s*"?([^"\n]+)"?', fm, re.M)
-        if not mu or not mr:
+        if not mu:
             continue
         ms = re.search(r"^pdf_size:", fm, re.M)
         if ms:
-            continue
-        items.append((p, mu.group(1).strip(), mr.group(1).strip()))
+            continue   # da upload lan truoc
+        mr = re.search(r'^pdf_release:\s*"?([^"\n]+)"?', fm, re.M)
+        # Ten asset: uu tien pdf_release (ten co the co nguon), khong thi lay
+        # theo ten file .md.
+        asset = mr.group(1).strip() if mr else (p.stem + ".pdf")
+        items.append((p, mu.group(1).strip(), asset))
 
     total = len(items)
     items = items[: args.limit]

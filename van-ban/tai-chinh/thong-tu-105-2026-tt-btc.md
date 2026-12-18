@@ -11,6 +11,7 @@ tags:
   - bo-tai-chinh
 docid: 218968
 source: luatvietnam.vn
+pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/105-btc.signed.pdf"
 ---
 
 # Thông tư 105/2026/TT-BTC bãi bỏ Thông tư 87/2019/TT-BTC hướng dẫn thực hiện xử phạt vi phạm hành chính trong lĩnh vực kho bạc nhà nước

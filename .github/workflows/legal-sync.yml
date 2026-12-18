@@ -65,6 +65,25 @@ jobs:
         if: ${{ github.event.inputs.mode != 'discover' }}
         run: python3 scripts/crawl_fulltext.py --limit ${{ github.event.inputs.limit || '5' }}
 
+      - name: Cai OCR tools (tesseract + poppler-utils)
+        if: ${{ github.event.inputs.mode != 'discover' }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-vie poppler-utils
+
+      - name: PDF gốc — tìm link + tải + upload Release
+        if: ${{ github.event.inputs.mode != 'discover' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # Sếp quyết 2026-12-18: lưu PDF gốc ở GitHub Releases (không commit git).
+          python3 scripts/crawl_pdf.py --limit 20 || true
+          python3 scripts/pdf_release_upload.py --limit 20 || true
+
+      - name: OCR fallback — văn bản thiếu toàn văn
+        if: ${{ github.event.inputs.mode != 'discover' }}
+        run: python3 scripts/ocr_fallback.py --limit 3 || true
+
       - name: Gate — OCR quality
         if: ${{ github.event.inputs.mode != 'discover' }}
         run: |

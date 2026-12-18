@@ -12,6 +12,9 @@ loai_van_ban: "Nghị định"
 ngon_ngu: "vi"
 source: "https://vanban.chinhphu.vn/?pageid=27160&docid=217356"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/3/88-ndcp.signed.pdf"
+pdf_release: nghi-dinh-88-2026-nd-cp-quan-ly-du-lieu-giao-duc.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 657917
 ---
 
 ## Thông tin chung
