@@ -448,50 +448,55 @@
    "so_hieu": "51/2026/L-CTN",
    "so_hieu_norm": "51/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:38",
+   "output": "van-ban/chua-phan-loai/51-2026-l-ctn.md"
   },
   {
    "docid": "220600",
    "so_hieu": "50/2026/L-CTN",
    "so_hieu_norm": "50/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:39",
+   "output": "van-ban/chua-phan-loai/50-2026-l-ctn.md"
   },
   {
    "docid": "220620",
    "so_hieu": "49/2026/L-CTN",
    "so_hieu_norm": "49/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:41",
+   "output": "van-ban/hanh-chinh/49-2026-l-ctn.md"
   },
   {
    "docid": "220599",
    "so_hieu": "48/2026/L-CTN",
    "so_hieu_norm": "48/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:42",
+   "output": "van-ban/tai-chinh/48-2026-l-ctn.md"
   },
   {
    "docid": "220598",
    "so_hieu": "47/2026/L-CTN",
    "so_hieu_norm": "47/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:44",
+   "output": "van-ban/chua-phan-loai/47-2026-l-ctn.md"
   },
   {
    "docid": "220619",
@@ -945,6 +950,36 @@
    "so_hieu_norm": "46/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-chinh/nghi-quyet-46-2026-nq-cp-ve-chia-co-tuc-cua-tong-cong-ty-hang-hai-viet-nam-ctcp-455870-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220724",
+   "so_hieu": "82/2026/TT-BNNMT",
+   "so_hieu_norm": "82/2026/TTBNNMT",
+   "issue_date": "17/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220719",
+   "so_hieu": "443/2026/NĐ-CP",
+   "so_hieu_norm": "443/2026/NDCP",
+   "issue_date": "15/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220729",
+   "so_hieu": "94/2026/QĐ-UBND",
+   "so_hieu_norm": "94/2026/QDUBND",
+   "issue_date": "11/12/2026",
    "stage": "discover",
    "status": "queued",
    "attempts": 0,
