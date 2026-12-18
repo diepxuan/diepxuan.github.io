@@ -15,6 +15,10 @@ tags:
   - Tố tụng hình sự
 docid: 219287
 source: vanban.chinhphu.vn; datafiles.chinhphu.vn
+pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/8/13-ttlt-vksndtc.signed.pdf"
+pdf_release: 13-2026-ttlt-vksndtc-tandtc-bca-bqp-btp.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 2091760
 ---
 
 ## THÔNG TIN VĂN BẢN
