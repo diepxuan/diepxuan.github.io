@@ -593,3 +593,12 @@ summary:focus-visible,
 .dx-meta-table td {
   background: var(--dx-bg);
 }
+
+/* Link tải PDF gốc (GitHub Releases) */
+.dx-pdf-link {
+  margin-block: 0 24px;
+}
+
+.dx-pdf-link .dx-btn {
+  display: inline-block;
+}

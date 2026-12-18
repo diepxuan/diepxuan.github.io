@@ -279,8 +279,28 @@ const META_ALIAS = {
   trangthai: "trang_thai", status: "trang_thai", effective_date: "ngay_hieu_luc",
 };
 
+function pdfLinkBlock(meta) {
+  const val = (k) => {
+    const v = meta[k] ?? meta[META_ALIAS[k]] ??
+      Object.entries(META_ALIAS).filter(([, t]) => t === k)
+        .map(([a]) => meta[a]).find((x) => x);
+    return v == null ? "" : String(v).trim();
+  };
+  const pdfUrl = val("pdf_url");
+  const relAsset = val("pdf_release");
+  const relTag = val("pdf_release_tag") || "vanban-pdf";
+  if (relAsset) {
+    const href = `https://github.com/diepxuan/diepxuan.github.io/releases/download/${encodeURIComponent(relTag)}/${encodeURIComponent(relAsset.split("/").pop())}`;
+    return `<p class="dx-pdf-link"><a class="dx-btn" href="${href}" rel="noopener">Tải PDF gốc (bản ký số)</a></p>`;
+  }
+  if (pdfUrl) {
+    return `<p class="dx-pdf-link"><a class="dx-btn" href="${layout.esc(pdfUrl)}" rel="noopener">Tải PDF gốc</a></p>`;
+  }
+  return "";
+}
+
 function metadataTable(meta, hasBodyTable) {
-  if (hasBodyTable) return "";
+  if (hasBodyTable) return pdfLinkBlock(meta);
   const val = (k) => {
     const v = meta[k] ?? meta[META_ALIAS[k]] ??
       Object.entries(META_ALIAS).filter(([, t]) => t === k)
@@ -293,10 +313,13 @@ function metadataTable(meta, hasBodyTable) {
     if (!v || v === "-" || v === "Đang cập nhật") continue;
     rows.push(`<tr><th>${layout.esc(label)}</th><td>${layout.esc(v)}</td></tr>`);
   }
-  if (!rows.length) return "";
+  // Link PDF goc (Sếp quyết: lưu GitHub Releases, không commit PDF vào git)
+  // do pdfLinkBlock() lo, khong lap lai trong bang.
+  const pdf = pdfLinkBlock(meta);
+  if (!rows.length) return pdf;
   return `<table class="dx-meta-table"><tbody>
 ${rows.join("\n")}
-</tbody></table>`;
+</tbody></table>` + pdf;
 }
 
 function renderOne(absPath) {

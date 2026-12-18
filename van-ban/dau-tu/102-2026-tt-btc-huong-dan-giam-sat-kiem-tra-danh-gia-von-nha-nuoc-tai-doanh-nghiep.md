@@ -29,6 +29,10 @@ trich_yeu: "Hướng dẫn một số nội dung về giám sát, kiểm tra, đ
 date: 2026-07-17
 modified: 2026-07-24
 trang_thai: hoan-thien
+pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/102-btc.signed.pdf"
+pdf_release: 102-2026-tt-btc-huong-dan-giam-sat-kiem-tra-danh-gia-von-nha-nuoc-tai-doanh-nghiep.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 16577267
 ---
 
 # THÔNG TƯ 102/2026/TT-BTC
