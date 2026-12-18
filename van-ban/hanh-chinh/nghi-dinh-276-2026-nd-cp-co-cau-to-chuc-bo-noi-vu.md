@@ -23,6 +23,9 @@ docid: "218832"
 source: "vanban.chinhphu.vn"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/276-ndcp.signed.pdf"
 toc: true
+pdf_release: nghi-dinh-276-2026-nd-cp-co-cau-to-chuc-bo-noi-vu.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 610112
 ---
 
 # Nghị định 276/2026/NĐ-CP

@@ -12,6 +12,9 @@ loai_van_ban: "Thông tư"
 ngon_ngu: "vi"
 source: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/40-bgddt.pdf"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/5/40-bgddt.pdf"
+pdf_release: thong-tu-40-2026-tt-bgd-dt-cong-tac-sinh-vien.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 1373866
 ---
 
 ## Thông tin chung

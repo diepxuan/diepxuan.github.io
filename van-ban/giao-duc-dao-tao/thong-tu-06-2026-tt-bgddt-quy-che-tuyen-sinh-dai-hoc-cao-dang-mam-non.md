@@ -32,8 +32,10 @@ tags:
   - quy-che
   - 2026
 status: "complete"
+pdf_release: thong-tu-06-2026-tt-bgddt-quy-che-tuyen-sinh-dai-hoc-cao-dang-mam-non.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 1268693
 ---
-
 
 # Thông tư 06/2026/TT-BGDĐT ban hành Quy chế tuyển sinh các ngành đào tạo trình độ đại học và ngành Giáo dục Mầm non trình độ cao đẳng
 

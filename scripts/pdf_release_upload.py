@@ -120,9 +120,30 @@ def main() -> int:
     if not ensure_release(args.release_tag):
         return 1
 
-    ok = fail = 0
+    # Asset da co tren Release: khong tai lai / upload lai (idempotent).
+    # Size lay tu Release de ghi pdf_size, van ban van duoc danh dau da upload.
+    existing = {}
+    rv = gh("release", "view", args.release_tag, "--json", "assets")
+    if rv.returncode == 0:
+        try:
+            for a in json.loads(rv.stdout).get("assets", []):
+                existing[a["name"]] = int(a.get("size") or 0)
+        except Exception:  # noqa: BLE001
+            existing = {}
+
+    ok = skip = fail = 0
     for p, url, asset in items:
         name = asset.split("/")[-1]
+        asset_name = re.sub(r"[^A-Za-z0-9._-]", "-", name)
+        if asset_name in existing:
+            fm, body = read_fm(p)
+            fm = set_field(fm, "pdf_release", asset_name)
+            fm = set_field(fm, "pdf_release_tag", args.release_tag)
+            fm = set_field(fm, "pdf_size", str(existing[asset_name]))
+            write_fm(p, fm, body)
+            skip += 1
+            print(f"  [skip] {asset_name} da co tren Release ({existing[asset_name]//1024} KB)")
+            continue
         dest = CACHE / name
         if not dest.exists():
             data = fetch_bytes(url)
@@ -135,8 +156,6 @@ def main() -> int:
                 continue
             dest.write_bytes(data)
         size = dest.stat().st_size
-        # ten asset don gian, khong dau / de tranh URL encode
-        asset_name = re.sub(r"[^A-Za-z0-9._-]", "-", name)
         r = gh("release", "upload", args.release_tag, str(dest), "--clobber")
         if r.returncode != 0:
             print(f"  [err] upload {asset_name}: {r.stderr.strip()[:150]}")
@@ -153,7 +172,7 @@ def main() -> int:
             # cache giu lai de buoc OCR fallback dung ngay sau
             pass
 
-    print(f"Ket qua: uploaded={ok} fail={fail}")
+    print(f"Ket qua: uploaded={ok} skipped={skip} fail={fail}")
     return 0 if fail == 0 else 0  # khong fail job vi PDF khong co la binh thuong
 
 

@@ -29,6 +29,9 @@ tags:
   - 2026
 status: "hoan-thien"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/7/104-ttbtc.signed.pdf"
+pdf_release: 104-2026-tt-btc-phan-cap-tham-quyen-va-quy-trinh-kiem-tra-chuyen-nganh.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 1419325
 ---
 
 # Thông tư 104/2026/TT-BTC quy định phân cấp thẩm quyền và quy trình kiểm tra chuyên ngành trong một số lĩnh vực quản lý nhà nước của Bộ Tài chính

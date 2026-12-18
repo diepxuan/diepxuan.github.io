@@ -23,6 +23,9 @@ tags:
   - chuc-nang-so-gd-dt
   - phong-van-hoa-xa-hoi
 docid: "45-2026-TT-BGDDT"
+pdf_release: thong-tu-45-2026-tt-bgddt-sua-doi-tt-15-2025-chuc-nang-so-gd-dt-phong-vh-xh.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 2988073
 ---
 
 ## Thông tin văn bản

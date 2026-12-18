@@ -77,12 +77,23 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           # Sếp quyết 2026-12-18: lưu PDF gốc ở GitHub Releases (không commit git).
-          python3 scripts/crawl_pdf.py --limit 20 || true
-          python3 scripts/pdf_release_upload.py --limit 20 || true
+          # dry-run: chỉ thử (--dry-run), KHÔNG ghi front matter, KHÔNG upload Release.
+          if [ "${{ github.event.inputs.mode }}" = "dry-run" ]; then
+            python3 scripts/crawl_pdf.py --limit 20 --dry-run || true
+            python3 scripts/pdf_release_upload.py --limit 20 --dry-run || true
+          else
+            python3 scripts/crawl_pdf.py --limit 20 || true
+            python3 scripts/pdf_release_upload.py --limit 20 || true
+          fi
 
       - name: OCR fallback — văn bản thiếu toàn văn
         if: ${{ github.event.inputs.mode != 'discover' }}
-        run: python3 scripts/ocr_fallback.py --limit 3 || true
+        run: |
+          if [ "${{ github.event.inputs.mode }}" = "dry-run" ]; then
+            python3 scripts/ocr_fallback.py --limit 3 --dry-run || true
+          else
+            python3 scripts/ocr_fallback.py --limit 3 || true
+          fi
 
       - name: Gate — OCR quality
         if: ${{ github.event.inputs.mode != 'discover' }}

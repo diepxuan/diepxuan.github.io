@@ -11,6 +11,9 @@ loai_van_ban: "Thông tư"
 co_quan_ban_hanh: "Bộ Nội vụ"
 source_url: "https://vanban.chinhphu.vn/?docid=218315&pageid=27160"
 pdf_url: "https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/6/13-bnv.pdf"
+pdf_release: thong-tu-13-2026-tt-bnv-huong-dan-luong-co-so.pdf
+pdf_release_tag: vanban-pdf
+pdf_size: 846069
 ---
 
 ## Thông tin chung
