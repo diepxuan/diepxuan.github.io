@@ -244,3 +244,82 @@ footer {
   .meta-table { font-size: 0.85rem; }
   .meta-table th { width: 130px; }
 }
+/* --- Site Navigation ---
+   CSS này trước nằm inline trong _includes/navigation.html (Jekyll).
+   Khi chuyển sang HTML tĩnh, include bị xoá -> nav mất style. Đưa vào đây. */
+.site-nav {
+  background: linear-gradient(135deg, #1a237e 0%, #283593 100%);
+  color: white;
+  padding: 1rem 0;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+.nav-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.nav-logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: white;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.nav-logo:hover { color: #bbdefb; text-decoration: none; }
+.logo-icon { width: 32px; height: 32px; flex-shrink: 0; }
+.logo-text { display: inline-block; }
+.nav-menu {
+  display: flex;
+  gap: 2rem;
+  align-items: center;
+}
+.nav-item {
+  color: white;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+.nav-item:hover { background: rgba(255, 255, 255, 0.1); color: #bbdefb; }
+.nav-item.active {
+  background: rgba(255, 255, 255, 0.2);
+  color: #bbdefb;
+  font-weight: 500;
+}
+
+@media (max-width: 768px) {
+  .nav-container { flex-direction: column; gap: 1rem; }
+  .nav-menu { flex-wrap: wrap; justify-content: center; gap: 1rem; }
+  .nav-item { padding: 0.5rem; }
+}
+
+/* --- Document page --- */
+.doc { line-height: 1.7; }
+.doc > h1:first-child { margin-top: 0; }
+.doc h2 { border-bottom: 2px solid var(--color-border); padding-bottom: 0.4rem; }
+.doc table { font-size: 0.9rem; }
+.doc p { margin: 0.85rem 0; }
+
+/* --- List pages (news, documents) --- */
+.post-list, .doc-list { list-style: none; padding: 0; margin: 1.25rem 0; }
+.post-list li, .doc-list li {
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.post-list li:last-child, .doc-list li:last-child { border-bottom: none; }
+.post-list a, .doc-list a { font-weight: 500; color: var(--color-primary); }
+.post-list a:hover, .doc-list a:hover { color: var(--color-accent); }
+.post-list .post-meta { margin: 0; white-space: nowrap; }
