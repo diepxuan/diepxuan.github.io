@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>documents/PLAN_HIEN_THI_VAN_BAN | Tài liệu Điệp Xuân</title>
+
+<link rel="canonical" href="https://docs.diepxuan.com/documents/PLAN_HIEN_THI_VAN_BAN.html">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="icon" type="image/x-icon" href="/assets/favicon.ico">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="stylesheet" href="/assets/css/style.css">
+
+</head>
+<body>
+<a class="dx-skip-link" href="#main">Bỏ qua điều hướng</a>
+
+<header class="dx-header">
+  <div class="dx-container dx-header__inner">
+    <a class="dx-logo" href="/">
+      <img class="dx-logo__img" src="/assets/img/logo-diep-xuan.svg" alt="" aria-hidden="true" width="40" height="40">
+      <span>Tài liệu Điệp Xuân</span>
+    </a>
+
+    <button class="dx-nav__toggle" type="button" aria-expanded="false" aria-controls="dx-nav">
+      Menu
+    </button>
+
+    <nav id="dx-nav" aria-label="Điều hướng chính">
+      <ul class="dx-nav__list" data-open="false">
+          <li><a class="dx-nav__link" href="/">Trang chủ</a></li>
+          <li><a class="dx-nav__link" href="/news/">Tin tức</a></li>
+          <li><a class="dx-nav__link" href="/documents/" aria-current="page">Văn bản Nội bộ</a></li>
+          <li><a class="dx-nav__link" href="/van-ban/">Văn bản Pháp luật</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="dx-section">
+  <div class="dx-container">
+    <article class="dx-prose"><h1>PLAN_HIEN_THI_VAN_BAN.md — Phương án hiển thị văn bản pháp luật</h1>
+<p><strong>Ngày</strong>: 2026-12-18
+<strong>Người yêu cầu</strong>: Sếp
+<strong>Trang được nêu</strong>: <a href="https://docs.diepxuan.com/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/">https://docs.diepxuan.com/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/</a>
+<strong>Liên quan</strong>: <code>PLAN_CRAWL_LEGAL_AUTOMATION.md</code>, <code>OCR_QUALITY_GATE.md</code>, <code>LEGISLATION_TRACKING.md</code></p>
+<hr>
+<h2>1. Vấn đề</h2>
+<p>Sếp mở <code>/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/</code> và thấy <strong>đây không phải văn bản pháp luật</strong>.
+Kiểm tra xác nhận: đây là <strong>trang đề mục của Bộ Pháp điển</strong> (do Bộ Tư pháp tổng hợp theo chủ đề),
+không phải một văn bản pháp luật duy nhất.</p>
+<h3>Bằng chứng</h3>
+<table>
+<thead>
+<tr>
+<th>Kiểm tra</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Front matter</td>
+<td><code>Loại văn bản: Trang tổng hợp</code>; Số hiệu / Người ký / Ngày ban hành = <code>-</code></td>
+</tr>
+<tr>
+<td>Nội dung</td>
+<td><code>## Danh sách điều khoản</code> với <strong>737 heading mã MAPC</strong> (<code>08001000000000001000</code>)</td>
+</tr>
+<tr>
+<td>Tiêu đề điều</td>
+<td><code>Điều 8.1.LQ.1. Trẻ em</code> — không có số hiệu văn bản</td>
+</tr>
+<tr>
+<td>Toàn văn</td>
+<td><strong>Không có</strong> — chỉ tiêu đề/tóm tắt; 121 dòng bị cắt <code>...</code></td>
+</tr>
+<tr>
+<td>Footer trang</td>
+<td><code>Nguồn: Cổng thông tin điện tử Chính phủ</code> (không phải nguồn pháp điển)</td>
+</tr>
+</tbody></table>
+<p>Nội dung thực chất là <strong>chỉ mục</strong>: 80 văn bản trích dẫn khác nhau được xếp theo chủ đề
+&quot;trẻ em&quot;, &quot;bình đẳng giới&quot;... Mỗi <code>Điều 8.1.LQ.1</code> là <strong>Điều 1 của Luật 102/2016/QH13</strong>
+được trích vào pháp điển — không phải Điều 1 của một văn bản riêng.</p>
+<h3>3 loại nội dung đang trộn trong <code>van-ban/</code></h3>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>Số lượng</th>
+<th>Dung lượng</th>
+<th>Hiển thị đúng?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Văn bản pháp luật thật</strong> (<code>layout: vanban</code>)</td>
+<td>440</td>
+<td>28 MB</td>
+<td>đúng — có toàn văn Điều/Chương</td>
+</tr>
+<tr>
+<td><strong>Trang đề mục pháp điển</strong> (<code>## Danh sách điều khoản</code>)</td>
+<td>42 (root)</td>
+<td>14 MB</td>
+<td><strong>SAI — trông như văn bản</strong></td>
+</tr>
+<tr>
+<td><strong>Trang đề mục con pháp điển</strong></td>
+<td>214</td>
+<td>118 MB</td>
+<td><strong>SAI — trông như văn bản</strong></td>
+</tr>
+<tr>
+<td>Khác (page, document, thiếu layout)</td>
+<td>87</td>
+<td>4 MB</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<p>Tổng <code>van-ban/</code>: 783 file, 164 MB — <strong>80% dung lượng là pháp điển</strong> (256 file, 132 MB).</p>
+<hr>
+<h2>2. Kiểm tra lại quá trình crawl → lưu → build → hiển thị</h2>
+<h3>2.1. Quy trình hiện tại (đã chạy)</h3>
+<pre><code>vanban.chinhphu.vn (listing)
+  → crawl_discover.py    → automation/crawl/queue.json (docid, số hiệu)
+  → crawl_fulltext.py    → luatvietnam.vn content-body → van-ban/&lt;group&gt;/&lt;so&gt;.md
+  → ocr_quality_gate_scan.py
+  → node scripts/build.mjs → docs/*.html
+  → node scripts/check.mjs
+  → PR + auto merge (legal-sync.yml, cron 3h)
+</code></pre>
+<h3>2.2. Những gì <strong>KHÔNG</strong> có trong quy trình (lỗ hổng Sếp nêu)</h3>
+<table>
+<thead>
+<tr>
+<th>Bước Sếp yêu cầu</th>
+<th>Thực tế</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Lưu PDF</strong></td>
+<td><strong>Không có</strong>. Pipeline chỉ lấy HTML text từ luatvietnam. Chỉ 12 file có <code>pdf_url</code> trong metadata, 1 PDF tải vào <code>tmp/</code> (không track)</td>
+</tr>
+<tr>
+<td><strong>OCR PDF → văn bản</strong></td>
+<td><strong>Không có</strong> trong workflow. <code>scripts/ocr_pdf.py</code> tồn tại (pdftoppm + tesseract) nhưng <strong>không được gọi</strong> ở đâu</td>
+</tr>
+<tr>
+<td><strong>Đối chiếu PDF gốc</strong></td>
+<td>Không có. Nội dung lấy từ nguồn thứ ba (luatvietnam), chưa xác thực với PDF ký số</td>
+</tr>
+<tr>
+<td><strong>Hiển thị metadata</strong></td>
+<td>Front matter <code>ngay_ban_hanh</code>, <code>nguoi_ky</code>, <code>nguon_url</code>... <strong>không được render</strong> ra trang</td>
+</tr>
+<tr>
+<td><strong>Phân biệt loại nội dung</strong></td>
+<td>Không có — trang pháp điển và văn bản thật render giống nhau</td>
+</tr>
+</tbody></table>
+<h3>2.3. Đặc điểm nguồn PDF (đo thực tế)</h3>
+<table>
+<thead>
+<tr>
+<th>Mẫu</th>
+<th>Trang</th>
+<th>Text layer</th>
+<th>Cần OCR?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>179/2026/TT-BTC</td>
+<td>77</td>
+<td><strong>330 ký tự</strong> (chỉ chữ ký số)</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>356/2026/NĐ-CP</td>
+<td>4</td>
+<td>232 ký tự</td>
+<td>Có</td>
+</tr>
+<tr>
+<td>2430/QĐ-TTg</td>
+<td>2</td>
+<td>230 ký tự</td>
+<td>Có</td>
+</tr>
+</tbody></table>
+<p>⇒ PDF <strong>scan-only</strong>, cần OCR. Chi phí đo được: tesseract 150 DPI ~<strong>3,9 giây/trang</strong>
+(1 process); với 4 worker ~0,63 s/trang. Văn bản 77 trang ≈ <strong>50 giây OCR</strong>.
+Kích thước PDF: 595 KB – 37 MB (mẫu 8 file trung bình <strong>8 MB</strong>).</p>
+<p>⚠️ Nhưng như Đệ #2 đã chứng minh: OCR sai ở các chỗ nguy hiểm
+(số hiệu <code>279/2026/NĐ-CP</code> → <code>279/2020</code>; <code>Chương III</code> → <code>Chương II l</code>;
+<code>Điều 14</code> → <code>Điền 14</code>), gate hiện chỉ bắt <strong>~22%</strong> lỗi.</p>
+<hr>
+<h2>3. Phương án</h2>
+<h3>3.1. Nguyên tắc</h3>
+<ol>
+<li><strong>Không trộn</strong> văn bản pháp luật thật với trang đề mục pháp điển — dùng URL khác nhau.</li>
+<li><strong>Toàn văn</strong> lấy từ luatvietnam (text sạch) làm chính, <strong>PDF ký số</strong> làm đối chiếu.</li>
+<li><strong>PDF lưu ngoài git</strong> (artifact/storage), OCR chỉ là fallback khi nguồn text không có.</li>
+<li><strong>Metadata hiển thị</strong> trên trang — không nằm chết trong front matter.</li>
+</ol>
+<h3>3.2. Tách 2 loại nội dung thành 2 URL space</h3>
+<table>
+<thead>
+<tr>
+<th>Loại</th>
+<th>URL mới</th>
+<th>Nguồn</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Văn bản pháp luật</td>
+<td><code>/van-ban/&lt;nhóm&gt;/&lt;slug&gt;/</code> (giữ nguyên)</td>
+<td>PDF ký số + text</td>
+</tr>
+<tr>
+<td>Bộ Pháp điển (đề mục)</td>
+<td><code>/phap-dien/&lt;chủ đề&gt;/</code></td>
+<td>JSON pháp điển</td>
+</tr>
+</tbody></table>
+<p>Chuyển 256 trang pháp điển từ <code>/van-ban/*</code> sang <code>/phap-dien/*</code>, kèm <code>301</code> redirect
+(hoặc giữ URL cũ nhưng thêm badge &quot;Trang đề mục — không phải văn bản&quot;).
+<strong>Việc này cần Sếp quyết</strong> vì đổi URL ảnh hưởng SEO.</p>
+<h3>3.3. Hiển thị văn bản pháp luật (đúng chuẩn)</h3>
+<p><strong>Trang chi tiết văn bản</strong> — cấu trúc đề xuất:</p>
+<pre><code>&lt;Văn bản&gt;                        ← title
+[Badge: Thông tư | Bộ Tài chính] ← loại + cơ quan
+─────────────────────────────────
+| Số hiệu       | 179/2026/TT-BTC          |
+| Ngày ban hành | 12/12/2026               |
+| Ngày hiệu lực | ...                      |
+| Người ký      | Nguyễn Đức Chi           |
+| Cơ quan       | Bộ Tài chính             |
+| Trích yếu     | ...                      |
+| Trạng thái    | Còn hiệu lực             |
+| Nguồn         | luatvietnam.vn · PDF ký số|
+─────────────────────────────────
+Toàn văn
+  Chương I ...
+  Điều 1. ...
+</code></pre>
+<ul>
+<li>Bảng metadata: <strong>lấy từ front matter</strong>, hiện ở đầu trang.</li>
+<li>Toàn văn: giữ <code>## Chương</code>, <code>### Điều</code> như hiện tại.</li>
+<li>Thêm <strong>TOC</strong> (mục lục) cho văn bản dài + <strong>nút tải PDF gốc</strong> (khi có).</li>
+<li>Breadcrumb: Trang chủ › Văn bản pháp luật › &lt;nhóm&gt; › &lt;văn bản&gt;.</li>
+</ul>
+<p><strong>Trang đề mục pháp điển</strong> — hiển thị khác hẳn:</p>
+<pre><code>[Bảng nguồn: Bộ Pháp điển — Bộ Tư pháp]
+Lưu ý: Đây là trang tổng hợp điều khoản theo chủ đề, KHÔNG phải một văn bản.
+  • Chương I NHỮNG QUY ĐỊNH CHUNG
+    - Điều 8.1.LQ.1. Trẻ em            ← rút gọn, KHÔNG hiện mã MAPC thô
+    - Điều 8.1.LQ.2. Phạm vi điều chỉnh
+</code></pre>
+<ul>
+<li><strong>Bỏ mã MAPC</strong> (<code>08001000000000001000</code>) khỏi tiêu đề — hiện mã là rác.</li>
+<li>Ẩn phần <code>...</code> (truncated) hoặc tải bản đầy đủ.</li>
+<li>Link sang từng văn bản gốc (nếu có trong kho).</li>
+</ul>
+<h3>3.4. Quy trình crawl → lưu PDF → OCR (bổ sung)</h3>
+<pre><code>1. Discovery (giữ)          vanban.chinhphu.vn → queue (docid, số hiệu, PDF url)
+2. Tải PDF                  datafiles.chinhphu.vn → cache ngoài git (không commit)
+3. Phân loại text layer     pdftotext: &gt;500 chars/trang → dùng text
+                            &lt;50 chars/trang → OCR (pdftoppm + tesseract 150 DPI, 4 worker)
+4. Đối chiếu                metadata PDF vs luatvietnam (số hiệu, ngày, người ký)
+5. Lưu PDF                  nơi ngoài repo (xem 3.5)
+6. Gate                     OCR gate + số hiệu + Chương/Điều + page-coverage
+7. Build + hiển thị         metadata table + toàn văn + TOC
+</code></pre>
+<h3>3.5. Lưu PDF ở đâu (quan trọng — repo đã 469 MB)</h3>
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>Lưu PDF</th>
+<th>Ưu</th>
+<th>Nhược</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>A. Release asset</strong></td>
+<td>GitHub Releases (tag <code>vanban-&lt;năm&gt;</code>)</td>
+<td>Miễn phí, &lt;2GB/file, link ổn định, không phình git</td>
+<td>cần workflow upload</td>
+</tr>
+<tr>
+<td><strong>B. Cloudflare R2/S3</strong></td>
+<td>CDN riêng</td>
+<td>nhanh, CDN</td>
+<td>cần cấu hình + tiền</td>
+</tr>
+<tr>
+<td><del>C. Commit vào repo</del></td>
+<td><code>van-ban/pdf/</code></td>
+<td>đơn giản</td>
+<td><strong>KHÔNG</strong> — repo đã 469 MB, PDF trung bình 8 MB</td>
+</tr>
+</tbody></table>
+<p><strong>Đề xuất A</strong>: PDF upload lên GitHub Release theo tháng, metadata giữ <code>pdf_url</code> trong front matter.
+Như vậy URL PDF có cố định, không cần storage ngoài.</p>
+<h3>3.6. Số liệu chi phí</h3>
+<table>
+<thead>
+<tr>
+<th>Việc</th>
+<th>Số lượng</th>
+<th>Chi phí</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>PDF cần tải (nếu lấy 440 văn bản)</td>
+<td>440 × ~8 MB</td>
+<td><strong>~3,5 GB</strong> → dùng Release</td>
+</tr>
+<tr>
+<td>OCR nếu làm toàn bộ</td>
+<td>440 × ~50 trang × 0,63 s</td>
+<td><strong>~3,8 giờ</strong> (4 worker)</td>
+</tr>
+<tr>
+<td>Thời gian/tick (9 văn bản)</td>
+<td>9 × 50 s ≈ 8 phút</td>
+<td>nằm trong 240 phút timeout</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Thứ tự thực hiện</h2>
+<table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Việc</th>
+<th>Ưu tiên</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>P0</strong></td>
+<td>Thêm <strong>bảng metadata</strong> vào trang chi tiết văn bản (front matter → HTML)</td>
+<td>ngay</td>
+</tr>
+<tr>
+<td><strong>P0</strong></td>
+<td><strong>Tách/đánh dấu</strong> 256 trang pháp điển (badge &quot;Trang đề mục&quot;)</td>
+<td>ngay</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Bỏ <strong>mã MAPC thô</strong> khỏi heading đề mục</td>
+<td>ngay</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Tải PDF → GitHub Release, ghi <code>pdf_url</code> vào front matter</td>
+<td>ngay</td>
+</tr>
+<tr>
+<td><strong>P1</strong></td>
+<td>Bot OCR fallback (<code>ocr_pdf.py</code>) nối vào workflow</td>
+<td>ngay</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>Đối chiếu metadata PDF vs luatvietnam trước khi ghi</td>
+<td>sau</td>
+</tr>
+<tr>
+<td><strong>P2</strong></td>
+<td>TOC + nút tải PDF + breadcrumb</td>
+<td>sau</td>
+</tr>
+<tr>
+<td><strong>P3</strong></td>
+<td>Đổi URL <code>/phap-dien/</code> + redirect 301</td>
+<td>cần Sếp quyết</td>
+</tr>
+</tbody></table>
+<h2>5. Cần Sếp quyết</h2>
+<ol>
+<li><strong>Đổi URL</strong> pháp điển sang <code>/phap-dien/</code> (kèm redirect) hay giữ URL cũ +
+chỉ thêm badge? — ảnh hưởng SEO.</li>
+<li><strong>Lưu PDF</strong> ở GitHub Releases (đề xuất) hay Cloudflare R2?</li>
+<li><strong>OCR fallback</strong>: có cần chạy tự động cho văn bản chưa có text không?
+(chi phí ~8 phút/tick, chấp nhận được)</li>
+<li><strong>Mức độ can thiệp</strong>: chỉ thêm hiển thị, hay chuyển hẳn 256 trang pháp điển
+ra khỏi <code>van-ban/</code>?</li>
+</ol>
+</article>
+  </div>
+</section>
+</main>
+
+<footer class="dx-footer">
+  <div class="dx-container dx-footer__inner">
+    <p>&copy; <span data-current-year>2026</span> Công ty TNHH Điệp Xuân.</p>
+    <ul class="dx-footer__links">
+      <li><a href="/">Trang chủ</a></li>
+      <li><a href="/news/">Tin tức</a></li>
+      <li><a href="/documents/">Tài liệu</a></li>
+      <li><a href="/van-ban/">Văn bản pháp luật</a></li>
+      <li><a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>
