@@ -559,10 +559,11 @@
    "so_hieu_norm": "88/2026/NQHDND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/nghi-quyet-88-2026-nq-hdnd-460776-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:53",
+   "output": "van-ban/chua-phan-loai/88-2026-nq-hdnd.md"
   },
   {
    "docid": "",
@@ -570,10 +571,11 @@
    "so_hieu_norm": "57/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-57-2026-qh16-dau-tu-xay-dung-cao-toc-quang-ngai-kon-tum-460693-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:55",
+   "output": "van-ban/dau-tu/57-2026-qh16.md"
   },
   {
    "docid": "",
@@ -581,10 +583,11 @@
    "so_hieu_norm": "56/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-56-2026-qh16-dau-tu-cao-toc-bao-ha-lai-chau-460692-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:56",
+   "output": "van-ban/dau-tu/56-2026-qh16.md"
   },
   {
    "docid": "",
@@ -592,10 +595,11 @@
    "so_hieu_norm": "67/2026/NQHDND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/nghi-quyet-67-2026-nq-hdnd-460446-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:58",
+   "output": "van-ban/chua-phan-loai/67-2026-nq-hdnd.md"
   },
   {
    "docid": "",
@@ -603,10 +607,11 @@
    "so_hieu_norm": "89/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-89-2002-qd-ttg-thanh-lap-khu-rung-quoc-gia-den-hung-459782-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:59",
+   "output": "van-ban/chinh-phu/89-2002-qd-ttg.md"
   },
   {
    "docid": "",
