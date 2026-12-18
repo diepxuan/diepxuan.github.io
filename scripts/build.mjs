@@ -124,6 +124,68 @@ const built = [];      // { outRel, html }
 const seen = new Map(); // outRel -> source, phát hiện trùng
 const conflicts = [];
 
+// Pass 1: lập bản đồ nguồn -> đường dẫn output để resolve link tương đối.
+// Link trong nội dung viết theo đường dẫn repo (vd "bao-hiem/bao-hiem-xa-hoi/"),
+// không theo URL trang — khi trang nằm ở /van-ban/<nhom>/ thì browser hiểu sai.
+const OUT_BY_REL = new Map();   // "van-ban/bao-hiem/bao-hiem-xa-hoi.md" -> "/van-ban/bao-hiem/bao-hiem-xa-hoi/"
+const OUT_BY_DIR = new Map();   // "van-ban/bao-hiem/bao-hiem-xa-hoi"     -> same URL
+const subPath = (p) => relative(root, p).replace(/\\/g, "/");
+
+function urlOfOutRel(outRel) {
+  if (outRel === "index.html") return "/";
+  if (outRel.endsWith("/index.html")) return "/" + outRel.slice(0, -"index.html".length);
+  return "/" + outRel;
+}
+
+for (const f of mdSources) {
+  const raw = readFileSync(f, "utf8");
+  const { meta } = parseFrontMatter(raw);
+  const rel = subPath(f);
+  const outRel = outPathFor(rel, meta);
+  const url = urlOfOutRel(outRel);
+  OUT_BY_REL.set(rel, url);
+  OUT_BY_REL.set(rel.replace(/\.md$/, ".md"), url);
+  OUT_BY_DIR.set(rel.replace(/\.md$/, ""), url);
+  OUT_BY_DIR.set(rel.replace(/\/index\.md$/, ""), url);
+}
+
+// Resolve href tương đối: tính theo thư mục của file nguồn, KHÔNG theo URL.
+function resolveRelative(href, srcRel) {
+  if (!href || href.startsWith("#") || href.startsWith("/") || href.startsWith("http")
+      || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("data:")) {
+    return null;
+  }
+  const [target, hash = ""] = href.split("#");
+  if (!target) return null;
+  const base = srcRel.slice(0, srcRel.lastIndexOf("/") + 1);
+  const parts = [];
+  for (const seg of (base + target).split("/")) {
+    if (!seg || seg === ".") continue;
+    if (seg === "..") { parts.pop(); continue; }
+    parts.push(seg);
+  }
+  let key = parts.join("/");
+  let suffix = "";
+  if (key.endsWith(".md")) {
+    suffix = hash ? "#" + hash : "";
+    key = key.replace(/\.md$/, ".md");
+    if (OUT_BY_REL.has(key)) return OUT_BY_REL.get(key) + suffix;
+    return null;
+  }
+  key = key.replace(/\/$/, "");
+  if (OUT_BY_DIR.has(key)) return OUT_BY_DIR.get(key) + (hash ? "#" + hash : "");
+  if (OUT_BY_REL.has(key + ".md")) return OUT_BY_REL.get(key + ".md") + (hash ? "#" + hash : "");
+  return null;
+}
+
+// Sửa link tương đối trong HTML đã render (chỉ trong phần nội dung bài).
+function fixRelativeLinks(html, srcRel) {
+  return html.replace(/href="([^"]+)"/g, (whole, href) => {
+    const resolved = resolveRelative(href, srcRel);
+    return resolved ? `href="${resolved}"` : whole;
+  });
+}
+
 function renderOne(absPath) {
   const rel = relative(root, absPath).replace(/\\/g, "/");
   const raw = readFileSync(absPath, "utf8");
@@ -139,7 +201,7 @@ function renderOne(absPath) {
   // Link noi bo kieu markdown (.md) -> .html de HTML tinh khong bi gay.
   const bodyFixed = body.replace(/(\]\()([^)\s]+\.md)(#[^)]*)?(\))/g,
     (_, a, pth, hash = "", c) => `${a}${pth.replace(/\.md$/, ".html")}${hash}${c}`);
-  const html = marked.parse(bodyFixed);
+  const html = fixRelativeLinks(marked.parse(bodyFixed), rel);
   const title = meta.title || rel.replace(/\.md$/, "");
   const active = "/" + outRel.split("/")[0] + "/";
   const page = layout.page({
@@ -187,10 +249,10 @@ const posts = walkMd(join(root, "_posts"))
     if (Array.isArray(cats)) cats = cats.map((c) => String(c).toLowerCase().replace(/\s+/g, "-")).join("/");
     else cats = String(cats).trim().toLowerCase().replace(/\s+/g, "-");
     const href = "/" + (cats ? cats + "/" : "") + `${y}/${mo}/${d}/${slug}.html`;
-    return { title: meta.title || slug, date: `${d}/${mo}/${y}`, href };
+    return { title: meta.title || slug, date: `${d}/${mo}/${y}`, iso: `${y}-${mo}-${d}`, href };
   })
   .filter(Boolean)
-  .sort((a, b) => b.href.localeCompare(a.href));
+  .sort((a, b) => (b.iso + b.href).localeCompare(a.iso + a.href));
 
 const newsPage = layout.page({
   title: "Tin tức",

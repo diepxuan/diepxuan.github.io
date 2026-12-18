@@ -90,10 +90,10 @@ ${body}
       <div class="copyright" style="margin-top:0.25rem;font-size:0.75rem">Documentation powered by GitHub Pages</div>
     </div>
     <div class="footer-links">
-      <a href="/">Trang chu</a>
-      <a href="/news/">Tin tuc</a>
-      <a href="/documents/">Tai lieu</a>
-      <a href="/van-ban/">Van ban phap luat</a>
+      <a href="/">Trang chủ</a>
+      <a href="/news/">Tin tức</a>
+      <a href="/documents/">Tài liệu</a>
+      <a href="/van-ban/">Văn bản pháp luật</a>
       <a href="https://github.com/diepxuan" target="_blank" rel="noopener">GitHub</a>
     </div>
   </div>
@@ -107,6 +107,7 @@ export function notFound() {
   return page({
     title: "Không tìm thấy trang",
     active: "/__none__",
+    extraHead: '<meta name="robots" content="noindex, follow">',
     body: `<h1>404 — Không tìm thấy trang</h1>
 <p>Đường dẫn bạn mở không tồn tại hoặc đã được di chuyển.</p>
 <p><a href="/">Về trang chủ</a> · <a href="/van-ban/">Văn bản pháp luật</a></p>`,
