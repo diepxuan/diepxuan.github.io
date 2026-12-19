@@ -679,10 +679,11 @@
    "so_hieu_norm": "58/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-58-2026-qh16-dau-tu-cao-toc-moc-chau-son-la-dien-bien-459406-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:27",
+   "output": "van-ban/dau-tu/58-2026-qh16.md"
   },
   {
    "docid": "",
@@ -690,10 +691,11 @@
    "so_hieu_norm": "54/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su-36-2026-qh16-459102-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:28",
+   "output": "van-ban/chua-phan-loai/54-2026-qh16.md"
   },
   {
    "docid": "",
@@ -701,10 +703,11 @@
    "so_hieu_norm": "91/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-91-2026-qd-ubnd-458975-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:30",
+   "output": "van-ban/chua-phan-loai/91-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -712,10 +715,11 @@
    "so_hieu_norm": "112/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-112-2026-qd-ubnd-458974-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:32",
+   "output": "van-ban/chua-phan-loai/112-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -723,10 +727,11 @@
    "so_hieu_norm": "121/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-121-2026-qd-ubnd-458861-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:33",
+   "output": "van-ban/chua-phan-loai/121-2026-qd-ubnd.md"
   },
   {
    "docid": "",
