@@ -739,10 +739,11 @@
    "so_hieu_norm": "111/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-111-2026-qd-ubnd-458858-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:15",
+   "output": "van-ban/chua-phan-loai/111-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -750,10 +751,11 @@
    "so_hieu_norm": "53/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/an-ninh-trat-tu/nghi-quyet-53-2026-qh16-phe-duyet-chuong-trinh-phong-chong-ma-tuy-458798-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:17",
+   "output": "van-ban/chua-phan-loai/53-2026-qh16.md"
   },
   {
    "docid": "",
@@ -761,10 +763,11 @@
    "so_hieu_norm": "123/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-123-2026-qd-ubnd-458789-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:18",
+   "output": "van-ban/chua-phan-loai/123-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -772,10 +775,11 @@
    "so_hieu_norm": "61/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san-khong-ket-toi-458772-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:19",
+   "output": "van-ban/chua-phan-loai/61-2026-qh16.md"
   },
   {
    "docid": "",
@@ -783,10 +787,11 @@
    "so_hieu_norm": "60/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su-458770-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:21",
+   "output": "van-ban/chua-phan-loai/60-2026-qh16.md"
   },
   {
    "docid": "",
