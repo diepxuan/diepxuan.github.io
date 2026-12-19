@@ -619,10 +619,11 @@
    "so_hieu_norm": "102/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-102-2002-qd-ttg-chuyen-khu-bao-ton-vu-quang-thanh-vuon-quoc-gia-459780-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:01",
+   "output": "van-ban/chinh-phu/102-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -630,10 +631,11 @@
    "so_hieu_norm": "92/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-92-2002-qd-ttg-chuyen-khu-bao-ton-chu-yang-sin-459779-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:02",
+   "output": "van-ban/chinh-phu/92-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -641,10 +643,11 @@
    "so_hieu_norm": "91/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-91-2002-qd-ttg-chuyen-khu-bao-ton-lo-gio-xa-mat-459771-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:04",
+   "output": "van-ban/chinh-phu/91-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -652,10 +655,11 @@
    "so_hieu_norm": "108/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-108-2026-qd-ubnd-459769-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:05",
+   "output": "van-ban/chua-phan-loai/108-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -663,10 +667,11 @@
    "so_hieu_norm": "599/2000/QDBVHTT",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/co-cau-to-chuc/quyet-dinh-599-2000-qd-bvhtt-thanh-lap-ban-chi-dao-phong-trao-459470-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:07",
+   "output": "van-ban/co-cau-to-chuc/599-2000-qd-bvhtt.md"
   },
   {
    "docid": "",
