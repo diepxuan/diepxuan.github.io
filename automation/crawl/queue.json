@@ -799,10 +799,11 @@
    "so_hieu_norm": "51/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-51-2026-qh16-ket-thuc-nghi-quyet-38-2004-qh11-va-66-2013-qh13-458667-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:24",
+   "output": "van-ban/dau-tu/51-2026-qh16.md"
   },
   {
    "docid": "",
@@ -810,10 +811,11 @@
    "so_hieu_norm": "59/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-59-2026-qh16-co-che-chinh-sach-dac-thu-phat-trien-du-lich-viet-nam-458612-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:25",
+   "output": "van-ban/chua-phan-loai/59-2026-qh16.md"
   },
   {
    "docid": "",
@@ -821,10 +823,11 @@
    "so_hieu_norm": "64/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-64-2026-qh16-quy-dinh-moi-tu-quoc-hoi-khoa-xvi-hieu-luc-2027-458571-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:27",
+   "output": "van-ban/chua-phan-loai/64-2026-qh16.md"
   },
   {
    "docid": "",
@@ -832,10 +835,11 @@
    "so_hieu_norm": "54/2026/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hanh-chinh/quyet-dinh-54-2026-qd-ttg-ve-xu-ly-va-luu-tru-van-ban-dien-tu-bi-mat-nha-nuoc-458464-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:28",
+   "output": "van-ban/hanh-chinh/54-2026-qd-ttg.md"
   },
   {
    "docid": "",
@@ -843,10 +847,11 @@
    "so_hieu_norm": "103/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/nong-nghiep/quyet-dinh-103-2002-qd-ttg-chuyen-khu-bao-ton-chu-mom-ray-thanh-vuon-quoc-gia-kon-tum-458408-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:30",
+   "output": "van-ban/nong-nghiep/103-2002-qd-ttg.md"
   },
   {
    "docid": "",
