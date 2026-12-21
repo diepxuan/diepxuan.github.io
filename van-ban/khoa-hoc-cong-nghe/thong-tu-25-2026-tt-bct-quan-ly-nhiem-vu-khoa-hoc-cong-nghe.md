@@ -238,7 +238,7 @@ Xet tai tro, dat hang; Phe duyet nhiem vu va ky Hop dong; Danh gia, dieu chinh, 
 
 ## VAN BAN LIEN QUAN
 
-- [Khoa hoc cong nghe - Trang tong hop](/van-ban/khoa-hoc-cong-nghe/)
+- [Khoa hoc cong nghe - Trang tong hop](/phap-dien/khoa-hoc-cong-nghe/)
 - Thong tu so 36/2025/TT-BKHCN
 - Nghi dinh so 267/2025/ND-CP
 - Nghi dinh so 268/2025/ND-CP

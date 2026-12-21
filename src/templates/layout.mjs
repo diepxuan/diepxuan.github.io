@@ -30,6 +30,7 @@ const NAV = [
   { href: "/news/", label: "Tin tức" },
   { href: "/documents/", label: "Văn bản Nội bộ" },
   { href: "/van-ban/", label: "Văn bản Pháp luật" },
+  { href: "/phap-dien/", label: "Bộ Pháp điển" },
 ];
 
 const LOGO_SRC = "/assets/img/logo-diep-xuan.svg";

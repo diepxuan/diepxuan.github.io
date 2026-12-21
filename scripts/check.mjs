@@ -113,9 +113,9 @@ check("số trang HTML > 700", htmlFiles.length > 700, `${htmlFiles.length} tran
     })(dir);
     return n;
   };
-  const SKIP = ["node_modules", ".git", "venv", "memory", "tmp", "workspace", "crawled", "phap-dien", "2026-archive"];
-  const srcCount = countMd(join(root, "van-ban"), SKIP) + countMd(join(root, "documents"), SKIP)
-                 + countMd(join(root, "_posts"), SKIP);
+  const SKIP = ["node_modules", ".git", "venv", "memory", "tmp", "workspace", "crawled", "2026-archive", "sqlite", "scripts", "json"];
+  const srcCount = countMd(join(root, "van-ban"), SKIP) + countMd(join(root, "phap-dien"), SKIP)
+                 + countMd(join(root, "documents"), SKIP) + countMd(join(root, "_posts"), SKIP);
   check("số trang sinh ra khớp số markdown nguồn", htmlFiles.length >= srcCount,
         `${htmlFiles.length} html vs ${srcCount} md`);
 }

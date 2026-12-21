@@ -162,4 +162,4 @@ d) Phân phối lợi nhuận sau thuế và trích lập các quỹ.
 
 ## VAN BAN LIEN QUAN
 
-- [Thuong mai / Chung khoan - Trang tong hop](/van-ban/thuong-mai-dau-tu-chung-khoan/chung-khoan/)
+- [Thuong mai / Chung khoan - Trang tong hop](/phap-dien/thuong-mai-dau-tu-chung-khoan/chung-khoan/)

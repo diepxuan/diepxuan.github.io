@@ -448,100 +448,110 @@
    "so_hieu": "51/2026/L-CTN",
    "so_hieu_norm": "51/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:38",
+   "output": "van-ban/chua-phan-loai/51-2026-l-ctn.md"
   },
   {
    "docid": "220600",
    "so_hieu": "50/2026/L-CTN",
    "so_hieu_norm": "50/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:39",
+   "output": "van-ban/chua-phan-loai/50-2026-l-ctn.md"
   },
   {
    "docid": "220620",
    "so_hieu": "49/2026/L-CTN",
    "so_hieu_norm": "49/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:41",
+   "output": "van-ban/hanh-chinh/49-2026-l-ctn.md"
   },
   {
    "docid": "220599",
    "so_hieu": "48/2026/L-CTN",
    "so_hieu_norm": "48/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:42",
+   "output": "van-ban/tai-chinh/48-2026-l-ctn.md"
   },
   {
    "docid": "220598",
    "so_hieu": "47/2026/L-CTN",
    "so_hieu_norm": "47/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T11:55:44",
+   "output": "van-ban/chua-phan-loai/47-2026-l-ctn.md"
   },
   {
    "docid": "220619",
    "so_hieu": "46/2026/L-CTN",
    "so_hieu_norm": "46/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T17:20:48",
+   "output": "van-ban/dat-dai/46-2026-l-ctn.md"
   },
   {
    "docid": "220597",
    "so_hieu": "45/2026/L-CTN",
    "so_hieu_norm": "45/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T17:20:49",
+   "output": "van-ban/hanh-chinh/45-2026-l-ctn.md"
   },
   {
    "docid": "220596",
    "so_hieu": "44/2026/L-CTN",
    "so_hieu_norm": "44/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T17:20:51",
+   "output": "van-ban/hanh-chinh/44-2026-l-ctn.md"
   },
   {
    "docid": "220595",
    "so_hieu": "43/2026/L-CTN",
    "so_hieu_norm": "43/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T17:20:52",
+   "output": "van-ban/hanh-chinh/43-2026-l-ctn.md"
   },
   {
    "docid": "220594",
    "so_hieu": "41/2026/L-CTN",
    "so_hieu_norm": "41/2026/LCTN",
    "issue_date": "03/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T17:20:54",
+   "output": "van-ban/tai-chinh/41-2026-l-ctn.md"
   },
   {
    "docid": "",
@@ -549,10 +559,11 @@
    "so_hieu_norm": "88/2026/NQHDND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/nghi-quyet-88-2026-nq-hdnd-460776-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:53",
+   "output": "van-ban/chua-phan-loai/88-2026-nq-hdnd.md"
   },
   {
    "docid": "",
@@ -560,10 +571,11 @@
    "so_hieu_norm": "57/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-57-2026-qh16-dau-tu-xay-dung-cao-toc-quang-ngai-kon-tum-460693-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:55",
+   "output": "van-ban/dau-tu/57-2026-qh16.md"
   },
   {
    "docid": "",
@@ -571,10 +583,11 @@
    "so_hieu_norm": "56/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-56-2026-qh16-dau-tu-cao-toc-bao-ha-lai-chau-460692-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:56",
+   "output": "van-ban/dau-tu/56-2026-qh16.md"
   },
   {
    "docid": "",
@@ -582,10 +595,11 @@
    "so_hieu_norm": "67/2026/NQHDND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/nghi-quyet-67-2026-nq-hdnd-460446-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:58",
+   "output": "van-ban/chua-phan-loai/67-2026-nq-hdnd.md"
   },
   {
    "docid": "",
@@ -593,10 +607,11 @@
    "so_hieu_norm": "89/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-89-2002-qd-ttg-thanh-lap-khu-rung-quoc-gia-den-hung-459782-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-18T21:31:59",
+   "output": "van-ban/chinh-phu/89-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -604,10 +619,11 @@
    "so_hieu_norm": "102/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-102-2002-qd-ttg-chuyen-khu-bao-ton-vu-quang-thanh-vuon-quoc-gia-459780-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:01",
+   "output": "van-ban/chinh-phu/102-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -615,10 +631,11 @@
    "so_hieu_norm": "92/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-92-2002-qd-ttg-chuyen-khu-bao-ton-chu-yang-sin-459779-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:02",
+   "output": "van-ban/chinh-phu/92-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -626,10 +643,11 @@
    "so_hieu_norm": "91/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-91-2002-qd-ttg-chuyen-khu-bao-ton-lo-gio-xa-mat-459771-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:04",
+   "output": "van-ban/chinh-phu/91-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -637,10 +655,11 @@
    "so_hieu_norm": "108/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-108-2026-qd-ubnd-459769-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:05",
+   "output": "van-ban/chua-phan-loai/108-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -648,10 +667,11 @@
    "so_hieu_norm": "599/2000/QDBVHTT",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/co-cau-to-chuc/quyet-dinh-599-2000-qd-bvhtt-thanh-lap-ban-chi-dao-phong-trao-459470-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T03:42:07",
+   "output": "van-ban/co-cau-to-chuc/599-2000-qd-bvhtt.md"
   },
   {
    "docid": "",
@@ -659,10 +679,11 @@
    "so_hieu_norm": "58/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-58-2026-qh16-dau-tu-cao-toc-moc-chau-son-la-dien-bien-459406-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:27",
+   "output": "van-ban/dau-tu/58-2026-qh16.md"
   },
   {
    "docid": "",
@@ -670,10 +691,11 @@
    "so_hieu_norm": "54/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-54-2026-qh16-thi-hanh-bo-luat-hinh-su-36-2026-qh16-459102-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:28",
+   "output": "van-ban/chua-phan-loai/54-2026-qh16.md"
   },
   {
    "docid": "",
@@ -681,10 +703,11 @@
    "so_hieu_norm": "91/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-91-2026-qd-ubnd-458975-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:30",
+   "output": "van-ban/chua-phan-loai/91-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -692,10 +715,11 @@
    "so_hieu_norm": "112/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-112-2026-qd-ubnd-458974-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:32",
+   "output": "van-ban/chua-phan-loai/112-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -703,10 +727,11 @@
    "so_hieu_norm": "121/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-121-2026-qd-ubnd-458861-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T11:26:33",
+   "output": "van-ban/chua-phan-loai/121-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -714,10 +739,11 @@
    "so_hieu_norm": "111/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-111-2026-qd-ubnd-458858-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:15",
+   "output": "van-ban/chua-phan-loai/111-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -725,10 +751,11 @@
    "so_hieu_norm": "53/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/an-ninh-trat-tu/nghi-quyet-53-2026-qh16-phe-duyet-chuong-trinh-phong-chong-ma-tuy-458798-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:17",
+   "output": "van-ban/chua-phan-loai/53-2026-qh16.md"
   },
   {
    "docid": "",
@@ -736,10 +763,11 @@
    "so_hieu_norm": "123/2026/QDUBND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/linh-vuc-khac/quyet-dinh-123-2026-qd-ubnd-458789-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:18",
+   "output": "van-ban/chua-phan-loai/123-2026-qd-ubnd.md"
   },
   {
    "docid": "",
@@ -747,10 +775,11 @@
    "so_hieu_norm": "61/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-61-2026-qh16-thi-diem-thu-hoi-tai-san-khong-ket-toi-458772-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:19",
+   "output": "van-ban/chua-phan-loai/61-2026-qh16.md"
   },
   {
    "docid": "",
@@ -758,10 +787,11 @@
    "so_hieu_norm": "60/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hinh-su/nghi-quyet-60-2026-qh16-thi-hanh-bo-luat-to-tung-hinh-su-458770-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T16:28:21",
+   "output": "van-ban/chua-phan-loai/60-2026-qh16.md"
   },
   {
    "docid": "",
@@ -769,10 +799,11 @@
    "so_hieu_norm": "51/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-51-2026-qh16-ket-thuc-nghi-quyet-38-2004-qh11-va-66-2013-qh13-458667-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:24",
+   "output": "van-ban/dau-tu/51-2026-qh16.md"
   },
   {
    "docid": "",
@@ -780,10 +811,11 @@
    "so_hieu_norm": "59/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-59-2026-qh16-co-che-chinh-sach-dac-thu-phat-trien-du-lich-viet-nam-458612-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:25",
+   "output": "van-ban/chua-phan-loai/59-2026-qh16.md"
   },
   {
    "docid": "",
@@ -791,10 +823,11 @@
    "so_hieu_norm": "64/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-64-2026-qh16-quy-dinh-moi-tu-quoc-hoi-khoa-xvi-hieu-luc-2027-458571-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:27",
+   "output": "van-ban/chua-phan-loai/64-2026-qh16.md"
   },
   {
    "docid": "",
@@ -802,10 +835,11 @@
    "so_hieu_norm": "54/2026/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hanh-chinh/quyet-dinh-54-2026-qd-ttg-ve-xu-ly-va-luu-tru-van-ban-dien-tu-bi-mat-nha-nuoc-458464-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:28",
+   "output": "van-ban/hanh-chinh/54-2026-qd-ttg.md"
   },
   {
    "docid": "",
@@ -813,10 +847,11 @@
    "so_hieu_norm": "103/2002/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/nong-nghiep/quyet-dinh-103-2002-qd-ttg-chuyen-khu-bao-ton-chu-mom-ray-thanh-vuon-quoc-gia-kon-tum-458408-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-19T20:50:30",
+   "output": "van-ban/nong-nghiep/103-2002-qd-ttg.md"
   },
   {
    "docid": "",
@@ -945,6 +980,36 @@
    "so_hieu_norm": "46/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-chinh/nghi-quyet-46-2026-nq-cp-ve-chia-co-tuc-cua-tong-cong-ty-hang-hai-viet-nam-ctcp-455870-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220724",
+   "so_hieu": "82/2026/TT-BNNMT",
+   "so_hieu_norm": "82/2026/TTBNNMT",
+   "issue_date": "17/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220719",
+   "so_hieu": "443/2026/NĐ-CP",
+   "so_hieu_norm": "443/2026/NDCP",
+   "issue_date": "15/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220729",
+   "so_hieu": "94/2026/QĐ-UBND",
+   "so_hieu_norm": "94/2026/QDUBND",
+   "issue_date": "11/12/2026",
    "stage": "discover",
    "status": "queued",
    "attempts": 0,
