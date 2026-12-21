@@ -32,6 +32,7 @@
           <li><a class="dx-nav__link" href="/news/">Tin tức</a></li>
           <li><a class="dx-nav__link" href="/documents/" aria-current="page">Văn bản Nội bộ</a></li>
           <li><a class="dx-nav__link" href="/van-ban/">Văn bản Pháp luật</a></li>
+          <li><a class="dx-nav__link" href="/phap-dien/">Bộ Pháp điển</a></li>
       </ul>
     </nav>
   </div>
@@ -41,15 +42,20 @@
 <section class="dx-section">
   <div class="dx-container">
     <article class="dx-prose"><h1>PLAN_HIEN_THI_VAN_BAN.md — Phương án hiển thị văn bản pháp luật</h1>
-<p><strong>Ngày</strong>: 2026-12-18
+<p><strong>Ngày</strong>: 2026-12-21 (cập nhật sau PR #289)
 <strong>Người yêu cầu</strong>: Sếp
 <strong>Trang được nêu</strong>: <a href="https://docs.diepxuan.com/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/">https://docs.diepxuan.com/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/</a>
 <strong>Liên quan</strong>: <code>PLAN_CRAWL_LEGAL_AUTOMATION.md</code>, <code>OCR_QUALITY_GATE.md</code>, <code>LEGISLATION_TRACKING.md</code></p>
+<blockquote>
+<p><strong>Trạng thái</strong>: 4 quyết định của Sếp (2026-12-18) <strong>đã triển khai</strong> trong PR #289
+(merge <code>9db9a007</code>). Tài liệu này cập nhật lại trạng thái, số liệu và phần còn
+thiếu so với phương án ban đầu.</p>
+</blockquote>
 <hr>
-<h2>1. Vấn đề</h2>
-<p>Sếp mở <code>/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/</code> và thấy <strong>đây không phải văn bản pháp luật</strong>.
-Kiểm tra xác nhận: đây là <strong>trang đề mục của Bộ Pháp điển</strong> (do Bộ Tư pháp tổng hợp theo chủ đề),
-không phải một văn bản pháp luật duy nhất.</p>
+<h2>1. Vấn đề (đã xử lý)</h2>
+<p>Sếp mở <code>/van-ban/dan-so-gia-dinh-tre-em-binh-dang-gioi/</code> và thấy <strong>đây không phải văn
+bản pháp luật</strong>. Kiểm tra xác nhận: đây là <strong>trang đề mục của Bộ Pháp điển</strong> (Bộ Tư
+pháp tổng hợp theo chủ đề), không phải một văn bản pháp luật duy nhất.</p>
 <h3>Bằng chứng</h3>
 <table>
 <thead>
@@ -72,17 +78,16 @@ không phải một văn bản pháp luật duy nhất.</p>
 </tr>
 <tr>
 <td>Toàn văn</td>
-<td><strong>Không có</strong> — chỉ tiêu đề/tóm tắt; 121 dòng bị cắt <code>...</code></td>
+<td><strong>Không có ở trang gốc</strong> — 121 dòng bị cắt <code>...</code>; toàn văn nằm ở trang con</td>
 </tr>
 <tr>
-<td>Footer trang</td>
-<td><code>Nguồn: Cổng thông tin điện tử Chính phủ</code> (không phải nguồn pháp điển)</td>
+<td>Trích dẫn</td>
+<td>Trang gốc 0 trích dẫn; trang con <code>tre-em</code> 376 trích dẫn / 113 &quot;Luật số&quot;</td>
 </tr>
 </tbody></table>
-<p>Nội dung thực chất là <strong>chỉ mục</strong>: 80 văn bản trích dẫn khác nhau được xếp theo chủ đề
-&quot;trẻ em&quot;, &quot;bình đẳng giới&quot;... Mỗi <code>Điều 8.1.LQ.1</code> là <strong>Điều 1 của Luật 102/2016/QH13</strong>
-được trích vào pháp điển — không phải Điều 1 của một văn bản riêng.</p>
-<h3>3 loại nội dung đang trộn trong <code>van-ban/</code></h3>
+<p>Nội dung thực chất là <strong>chỉ mục</strong>: trang gốc có <strong>689 điều</strong> trích từ <strong>687 nguồn</strong>;
+nhóm <code>dan-so-…</code> có <strong>76 văn bản nguồn</strong> khác nhau (theo số hiệu, gộp cả 4 trang con).</p>
+<h3>3 loại nội dung từng trộn trong <code>van-ban/</code></h3>
 <table>
 <thead>
 <tr>
@@ -93,22 +98,22 @@ không phải một văn bản pháp luật duy nhất.</p>
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>Văn bản pháp luật thật</strong> (<code>layout: vanban</code>)</td>
-<td>440</td>
+<td>Văn bản pháp luật thật</td>
+<td>440 (lúc viết)</td>
 <td>28 MB</td>
 <td>đúng — có toàn văn Điều/Chương</td>
 </tr>
 <tr>
-<td><strong>Trang đề mục pháp điển</strong> (<code>## Danh sách điều khoản</code>)</td>
-<td>42 (root)</td>
+<td>Trang đề mục pháp điển (root)</td>
+<td>42</td>
 <td>14 MB</td>
-<td><strong>SAI — trông như văn bản</strong></td>
+<td>đã tách sang <code>/phap-dien/</code></td>
 </tr>
 <tr>
-<td><strong>Trang đề mục con pháp điển</strong></td>
+<td>Trang đề mục con pháp điển</td>
 <td>214</td>
 <td>118 MB</td>
-<td><strong>SAI — trông như văn bản</strong></td>
+<td>đã tách sang <code>/phap-dien/</code></td>
 </tr>
 <tr>
 <td>Khác (page, document, thiếu layout)</td>
@@ -117,45 +122,54 @@ không phải một văn bản pháp luật duy nhất.</p>
 <td>—</td>
 </tr>
 </tbody></table>
-<p>Tổng <code>van-ban/</code>: 783 file, 164 MB — <strong>80% dung lượng là pháp điển</strong> (256 file, 132 MB).</p>
+<p>Lúc viết: <code>van-ban/</code> 783 file, 164 MB — <strong>80% dung lượng là pháp điển</strong> (256 file, 132 MB).</p>
 <hr>
-<h2>2. Kiểm tra lại quá trình crawl → lưu → build → hiển thị</h2>
-<h3>2.1. Quy trình hiện tại (đã chạy)</h3>
+<h2>2. Quy trình crawl → lưu PDF → OCR → build → hiển thị</h2>
+<h3>2.1. Quy trình hiện tại (sau PR #289)</h3>
 <pre><code>vanban.chinhphu.vn (listing)
   → crawl_discover.py    → automation/crawl/queue.json (docid, số hiệu)
-  → crawl_fulltext.py    → luatvietnam.vn content-body → van-ban/&lt;group&gt;/&lt;so&gt;.md
+  → crawl_fulltext.py    → luatvietnam.vn content-body → van-ban/&lt;nhóm&gt;/&lt;so&gt;.md
+  → crawl_pdf.py         → tìm link PDF (datafiles.chinhphu.vn), XÁC THỰC tiêu đề
+  → pdf_release_upload.py→ upload GitHub Releases (tag vanban-pdf)
+  → ocr_fallback.py      → pdftotext / pdftoppm+tesseract cho văn bản STUB
   → ocr_quality_gate_scan.py
   → node scripts/build.mjs → docs/*.html
   → node scripts/check.mjs
   → PR + auto merge (legal-sync.yml, cron 3h)
 </code></pre>
-<h3>2.2. Những gì <strong>KHÔNG</strong> có trong quy trình (lỗ hổng Sếp nêu)</h3>
+<h3>2.2. Lỗ hổng ban đầu — trạng thái hiện tại</h3>
 <table>
 <thead>
 <tr>
-<th>Bước Sếp yêu cầu</th>
-<th>Thực tế</th>
+<th>Bước</th>
+<th>Lúc viết plan</th>
+<th>Hiện tại</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>Lưu PDF</strong></td>
-<td><strong>Không có</strong>. Pipeline chỉ lấy HTML text từ luatvietnam. Chỉ 12 file có <code>pdf_url</code> trong metadata, 1 PDF tải vào <code>tmp/</code> (không track)</td>
+<td>Không có; 12 file có <code>pdf_url</code></td>
+<td><strong>Đã làm</strong> — 31 file <code>pdf_url</code>, 30 file <code>pdf_release</code>; Release <code>vanban-pdf</code> 30 asset</td>
 </tr>
 <tr>
 <td><strong>OCR PDF → văn bản</strong></td>
-<td><strong>Không có</strong> trong workflow. <code>scripts/ocr_pdf.py</code> tồn tại (pdftoppm + tesseract) nhưng <strong>không được gọi</strong> ở đâu</td>
+<td>Không có trong workflow; <code>ocr_pdf.py</code> không được gọi</td>
+<td><strong>Đã làm</strong> — <code>ocr_fallback.py</code> (pdftotext trước; &lt;300 ký tự/trang → pdftoppm 200 DPI + tesseract vie), tự chạy OCR gate trước khi ghi; đã nối <code>legal-sync.yml</code></td>
 </tr>
 <tr>
-<td><strong>Đối chiếu PDF gốc</strong></td>
-<td>Không có. Nội dung lấy từ nguồn thứ ba (luatvietnam), chưa xác thực với PDF ký số</td>
+<td><strong>Đối chiếu metadata gốc</strong></td>
+<td>Không có</td>
+<td><strong>Chưa</strong> — <code>crawl_pdf.py</code> chỉ xác thực tiêu đề detail chứa số hiệu</td>
 </tr>
 <tr>
 <td><strong>Hiển thị metadata</strong></td>
-<td>Front matter <code>ngay_ban_hanh</code>, <code>nguoi_ky</code>, <code>nguon_url</code>... <strong>không được render</strong> ra trang</td>
+<td>Không render</td>
+<td><strong>Đã làm</strong> — bảng <code>.dx-meta-table</code>; 187 trang</td>
 </tr>
 <tr>
 <td><strong>Phân biệt loại nội dung</strong></td>
-<td>Không có — trang pháp điển và văn bản thật render giống nhau</td>
+<td>Không có</td>
+<td><strong>Đã làm</strong> — tách <code>/phap-dien/</code>, badge &quot;Đây là trang đề mục Bộ Pháp điển&quot;, bỏ mã MAPC khỏi heading</td>
 </tr>
 </tbody></table>
 <h3>2.3. Đặc điểm nguồn PDF (đo thực tế)</h3>
@@ -171,7 +185,7 @@ không phải một văn bản pháp luật duy nhất.</p>
 <tbody><tr>
 <td>179/2026/TT-BTC</td>
 <td>77</td>
-<td><strong>330 ký tự</strong> (chỉ chữ ký số)</td>
+<td>330 ký tự (chỉ chữ ký số)</td>
 <td>Có</td>
 </tr>
 <tr>
@@ -187,34 +201,33 @@ không phải một văn bản pháp luật duy nhất.</p>
 <td>Có</td>
 </tr>
 </tbody></table>
-<p>⇒ PDF <strong>scan-only</strong>, cần OCR. Chi phí đo được: tesseract 150 DPI ~<strong>3,9 giây/trang</strong>
-(1 process); với 4 worker ~0,63 s/trang. Văn bản 77 trang ≈ <strong>50 giây OCR</strong>.
-Kích thước PDF: 595 KB – 37 MB (mẫu 8 file trung bình <strong>8 MB</strong>).</p>
-<p>⚠️ Nhưng như Đệ #2 đã chứng minh: OCR sai ở các chỗ nguy hiểm
-(số hiệu <code>279/2026/NĐ-CP</code> → <code>279/2020</code>; <code>Chương III</code> → <code>Chương II l</code>;
-<code>Điều 14</code> → <code>Điền 14</code>), gate hiện chỉ bắt <strong>~22%</strong> lỗi.</p>
+<p>⇒ PDF <strong>scan-only</strong>, cần OCR. Chi phí đo (2026-12-21): <strong>~2,8 s/trang</strong> ở 150 DPI
+1 tiến trình; 4 worker + <code>OMP_THREAD_LIMIT=1</code>: ~0,81 s/trang; <strong>không ép thread
+limit: 11,3 s/trang</strong>. Code đã ship (<code>ocr_fallback.py</code>) chạy <strong>200 DPI tuần tự</strong>:
+đo <strong>~3,5 s/trang</strong> ⇒ văn bản 77 trang ≈ <strong>4,5 phút</strong> (không phải ~50 giây).</p>
+<p>Kích thước PDF: 5 PDF hiện có 0,63–15,8 MB, trung bình <strong>3,8 MB</strong> (mẫu nhỏ).</p>
 <hr>
-<h2>3. Phương án</h2>
+<h2>3. Phương án — đã thực thi</h2>
 <h3>3.1. Nguyên tắc</h3>
 <ol>
 <li><strong>Không trộn</strong> văn bản pháp luật thật với trang đề mục pháp điển — dùng URL khác nhau.</li>
 <li><strong>Toàn văn</strong> lấy từ luatvietnam (text sạch) làm chính, <strong>PDF ký số</strong> làm đối chiếu.</li>
-<li><strong>PDF lưu ngoài git</strong> (artifact/storage), OCR chỉ là fallback khi nguồn text không có.</li>
+<li><strong>PDF lưu ngoài git</strong> (GitHub Releases), OCR chỉ là fallback khi nguồn text không có.</li>
 <li><strong>Metadata hiển thị</strong> trên trang — không nằm chết trong front matter.</li>
 </ol>
-<h3>3.2. Tách 2 loại nội dung thành 2 URL space</h3>
+<h3>3.2. Tách 2 loại nội dung thành 2 URL space (ĐÃ LÀM)</h3>
 <table>
 <thead>
 <tr>
 <th>Loại</th>
-<th>URL mới</th>
+<th>URL</th>
 <th>Nguồn</th>
 </tr>
 </thead>
 <tbody><tr>
 <td>Văn bản pháp luật</td>
 <td><code>/van-ban/&lt;nhóm&gt;/&lt;slug&gt;/</code> (giữ nguyên)</td>
-<td>PDF ký số + text</td>
+<td>text + PDF ký số</td>
 </tr>
 <tr>
 <td>Bộ Pháp điển (đề mục)</td>
@@ -222,56 +235,83 @@ Kích thước PDF: 595 KB – 37 MB (mẫu 8 file trung bình <strong>8 MB</str
 <td>JSON pháp điển</td>
 </tr>
 </tbody></table>
-<p>Chuyển 256 trang pháp điển từ <code>/van-ban/*</code> sang <code>/phap-dien/*</code>, kèm <code>301</code> redirect
-(hoặc giữ URL cũ nhưng thêm badge &quot;Trang đề mục — không phải văn bản&quot;).
-<strong>Việc này cần Sếp quyết</strong> vì đổi URL ảnh hưởng SEO.</p>
-<h3>3.3. Hiển thị văn bản pháp luật (đúng chuẩn)</h3>
-<p><strong>Trang chi tiết văn bản</strong> — cấu trúc đề xuất:</p>
-<pre><code>&lt;Văn bản&gt;                        ← title
-[Badge: Thông tư | Bộ Tài chính] ← loại + cơ quan
-─────────────────────────────────
-| Số hiệu       | 179/2026/TT-BTC          |
-| Ngày ban hành | 12/12/2026               |
-| Ngày hiệu lực | ...                      |
-| Người ký      | Nguyễn Đức Chi           |
-| Cơ quan       | Bộ Tài chính             |
-| Trích yếu     | ...                      |
-| Trạng thái    | Còn hiệu lực             |
-| Nguồn         | luatvietnam.vn · PDF ký số|
-─────────────────────────────────
-Toàn văn
-  Chương I ...
-  Điều 1. ...
-</code></pre>
 <ul>
-<li>Bảng metadata: <strong>lấy từ front matter</strong>, hiện ở đầu trang.</li>
-<li>Toàn văn: giữ <code>## Chương</code>, <code>### Điều</code> như hiện tại.</li>
-<li>Thêm <strong>TOC</strong> (mục lục) cho văn bản dài + <strong>nút tải PDF gốc</strong> (khi có).</li>
-<li>Breadcrumb: Trang chủ › Văn bản pháp luật › &lt;nhóm&gt; › &lt;văn bản&gt;.</li>
+<li>256 trang (42 đề mục + 214 đề mục con) đã chuyển sang <code>phap-dien/</code>.</li>
+<li>URL cũ: <strong>228 trang redirect meta-refresh</strong> (canonical + <code>noindex, follow</code>) — GitHub
+Pages tĩnh <strong>không tạo được 301</strong>; 28 URL cũ vẫn là trang nhóm văn bản thật nên giữ.</li>
+<li><code>src/data/redirects.json</code>: 256 map cũ→mới (<code>scripts/gen_redirects.py</code>).</li>
+<li>0 trang pháp điển còn trong <code>van-ban/</code>.</li>
 </ul>
-<p><strong>Trang đề mục pháp điển</strong> — hiển thị khác hẳn:</p>
-<pre><code>[Bảng nguồn: Bộ Pháp điển — Bộ Tư pháp]
-Lưu ý: Đây là trang tổng hợp điều khoản theo chủ đề, KHÔNG phải một văn bản.
-  • Chương I NHỮNG QUY ĐỊNH CHUNG
-    - Điều 8.1.LQ.1. Trẻ em            ← rút gọn, KHÔNG hiện mã MAPC thô
-    - Điều 8.1.LQ.2. Phạm vi điều chỉnh
-</code></pre>
+<h3>3.3. Hiển thị văn bản pháp luật (ĐÃ LÀM một phần)</h3>
 <ul>
-<li><strong>Bỏ mã MAPC</strong> (<code>08001000000000001000</code>) khỏi tiêu đề — hiện mã là rác.</li>
-<li>Ẩn phần <code>...</code> (truncated) hoặc tải bản đầy đủ.</li>
-<li>Link sang từng văn bản gốc (nếu có trong kho).</li>
+<li>Bảng metadata từ front matter: <code>so_hieu</code>, <code>loai_van_ban</code>, <code>co_quan_ban_hanh</code>,
+<code>nguoi_ky</code>, <code>chuc_danh_nguoi_ky</code>, <code>ngay_ban_hanh</code>, <code>ngay_hieu_luc</code>, <code>trang_thai</code>,
+<code>linh_vuc</code>, <code>trich_yeu</code>, <code>ngon_ngu</code>, <code>thay_the</code> (alias <code>sohieu</code>, <code>ngaybanhanh</code>, …).</li>
+<li>Nút <strong>&quot;Tải PDF gốc (bản ký số)&quot;</strong> khi có <code>pdf_url</code> / <code>pdf_release</code>.</li>
+<li>Bỏ qua trang đã có bảng <code>THÔNG TIN VĂN BẢN</code> trong thân bài để tránh trùng.</li>
+<li>Trang đề mục: <strong>bỏ mã MAPC thô</strong> khỏi heading, giữ tiêu đề <code>Chương</code>/<code>Điều</code>.</li>
 </ul>
-<h3>3.4. Quy trình crawl → lưu PDF → OCR (bổ sung)</h3>
-<pre><code>1. Discovery (giữ)          vanban.chinhphu.vn → queue (docid, số hiệu, PDF url)
-2. Tải PDF                  datafiles.chinhphu.vn → cache ngoài git (không commit)
-3. Phân loại text layer     pdftotext: &gt;500 chars/trang → dùng text
-                            &lt;50 chars/trang → OCR (pdftoppm + tesseract 150 DPI, 4 worker)
-4. Đối chiếu                metadata PDF vs luatvietnam (số hiệu, ngày, người ký)
-5. Lưu PDF                  nơi ngoài repo (xem 3.5)
-6. Gate                     OCR gate + số hiệu + Chương/Điều + page-coverage
-7. Build + hiển thị         metadata table + toàn văn + TOC
+<p><strong>Còn thiếu so với phương án ban đầu:</strong></p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trạng thái</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>TOC tự động</td>
+<td>Chưa</td>
+<td>0 trang có <code>dx-toc</code></td>
+</tr>
+<tr>
+<td>Breadcrumb</td>
+<td>Chưa</td>
+<td>0 occurrence <code>breadcrumb</code></td>
+</tr>
+<tr>
+<td>Badge loại + cơ quan</td>
+<td>Chưa</td>
+<td>hiển thị bằng 2 dòng trong bảng metadata</td>
+</tr>
+<tr>
+<td>Ẩn dòng cắt <code>...</code></td>
+<td>Chưa</td>
+<td>121 dòng ở trang gốc; 138/256 trang pháp điển còn <code>...</code></td>
+</tr>
+<tr>
+<td>Link từng điều → văn bản gốc</td>
+<td>Chưa đủ</td>
+<td>chỉ 19/256 trang pháp điển có link <code>/van-ban/...</code></td>
+</tr>
+<tr>
+<td>Row &quot;Nguồn&quot; trong bảng</td>
+<td>Chưa</td>
+<td><code>nguon_url</code> 44 file chưa render</td>
+</tr>
+<tr>
+<td>Đối chiếu metadata PDF vs luatvietnam</td>
+<td>Chưa</td>
+<td>script chưa có</td>
+</tr>
+<tr>
+<td>Page-coverage gate</td>
+<td>Chưa</td>
+<td>gate không đếm số trang</td>
+</tr>
+</tbody></table>
+<h3>3.4. Quy trình crawl → lưu PDF → OCR (ĐÃ LÀM)</h3>
+<pre><code>1. Discovery              vanban.chinhphu.vn → queue (docid, số hiệu)
+2. Tìm + tải PDF          datafiles.chinhphu.vn → tmp/pdf-cache/ (gitignored)
+3. Phân loại text layer   pdftotext: ≥300 ký tự/trang → dùng text
+                          &lt;300 → OCR (pdftoppm 200 DPI + tesseract vie)
+4. Xác thực PDF           tiêu đề trang detail phải chứa số hiệu văn bản
+5. Lưu PDF                GitHub Releases (tag vanban-pdf)
+6. Gate                   OCR gate (tự chạy trước khi ghi file OCR)
+7. Build + hiển thị       metadata table + nút PDF
 </code></pre>
-<h3>3.5. Lưu PDF ở đâu (quan trọng — repo đã 469 MB)</h3>
+<h3>3.5. Lưu PDF ở đâu (ĐÃ QUYẾT)</h3>
 <table>
 <thead>
 <tr>
@@ -282,13 +322,13 @@ Lưu ý: Đây là trang tổng hợp điều khoản theo chủ đề, KHÔNG p
 </tr>
 </thead>
 <tbody><tr>
-<td><strong>A. Release asset</strong></td>
-<td>GitHub Releases (tag <code>vanban-&lt;năm&gt;</code>)</td>
-<td>Miễn phí, &lt;2GB/file, link ổn định, không phình git</td>
+<td><strong>A. Release asset</strong> (đã chọn)</td>
+<td>GitHub Releases (tag <code>vanban-pdf</code>)</td>
+<td>Miễn phí, link ổn định, không phình git</td>
 <td>cần workflow upload</td>
 </tr>
 <tr>
-<td><strong>B. Cloudflare R2/S3</strong></td>
+<td>B. Cloudflare R2/S3</td>
 <td>CDN riêng</td>
 <td>nhanh, CDN</td>
 <td>cần cấu hình + tiền</td>
@@ -297,97 +337,193 @@ Lưu ý: Đây là trang tổng hợp điều khoản theo chủ đề, KHÔNG p
 <td><del>C. Commit vào repo</del></td>
 <td><code>van-ban/pdf/</code></td>
 <td>đơn giản</td>
-<td><strong>KHÔNG</strong> — repo đã 469 MB, PDF trung bình 8 MB</td>
+<td><strong>KHÔNG</strong> — repo đã phình</td>
 </tr>
 </tbody></table>
-<p><strong>Đề xuất A</strong>: PDF upload lên GitHub Release theo tháng, metadata giữ <code>pdf_url</code> trong front matter.
-Như vậy URL PDF có cố định, không cần storage ngoài.</p>
-<h3>3.6. Số liệu chi phí</h3>
+<h3>3.6. Số liệu hiện tại (2026-12-21)</h3>
 <table>
 <thead>
 <tr>
-<th>Việc</th>
-<th>Số lượng</th>
-<th>Chi phí</th>
+<th>Thông số</th>
+<th>Giá trị</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>PDF cần tải (nếu lấy 440 văn bản)</td>
-<td>440 × ~8 MB</td>
-<td><strong>~3,5 GB</strong> → dùng Release</td>
+<td><code>van-ban/</code></td>
+<td>563 file <code>.md</code>, 120 MB</td>
 </tr>
 <tr>
-<td>OCR nếu làm toàn bộ</td>
-<td>440 × ~50 trang × 0,63 s</td>
-<td><strong>~3,8 giờ</strong> (4 worker)</td>
+<td><code>phap-dien/</code></td>
+<td>256 file <code>.md</code>, 39 MB</td>
 </tr>
 <tr>
-<td>Thời gian/tick (9 văn bản)</td>
-<td>9 × 50 s ≈ 8 phút</td>
-<td>nằm trong 240 phút timeout</td>
+<td><code>docs/</code></td>
+<td>59 MB, 1159 file <code>.html</code></td>
+</tr>
+<tr>
+<td><code>.git</code></td>
+<td>540 MB</td>
+</tr>
+<tr>
+<td>Trang <code>/phap-dien/</code></td>
+<td>257 <code>.html</code></td>
+</tr>
+<tr>
+<td><code>dx-meta-table</code></td>
+<td>187 trang</td>
+</tr>
+<tr>
+<td><code>dx-pdf-link</code></td>
+<td>30 trang</td>
+</tr>
+<tr>
+<td>redirect meta-refresh</td>
+<td>228 trang</td>
+</tr>
+<tr>
+<td>Release <code>vanban-pdf</code></td>
+<td>30 asset</td>
+</tr>
+<tr>
+<td>Link gãy toàn site</td>
+<td>86</td>
+</tr>
+<tr>
+<td>Stub cần OCR</td>
+<td>1</td>
 </tr>
 </tbody></table>
 <hr>
-<h2>4. Thứ tự thực hiện</h2>
+<h2>4. Thứ tự thực hiện — trạng thái</h2>
 <table>
 <thead>
 <tr>
 <th>Phase</th>
 <th>Việc</th>
-<th>Ưu tiên</th>
+<th>Trạng thái</th>
 </tr>
 </thead>
 <tbody><tr>
 <td><strong>P0</strong></td>
-<td>Thêm <strong>bảng metadata</strong> vào trang chi tiết văn bản (front matter → HTML)</td>
-<td>ngay</td>
+<td>Bảng metadata vào trang chi tiết</td>
+<td><strong>Xong</strong> (PR #289)</td>
 </tr>
 <tr>
 <td><strong>P0</strong></td>
-<td><strong>Tách/đánh dấu</strong> 256 trang pháp điển (badge &quot;Trang đề mục&quot;)</td>
-<td>ngay</td>
+<td>Tách/đánh dấu 256 trang pháp điển</td>
+<td><strong>Xong</strong></td>
 </tr>
 <tr>
 <td><strong>P1</strong></td>
-<td>Bỏ <strong>mã MAPC thô</strong> khỏi heading đề mục</td>
-<td>ngay</td>
+<td>Bỏ mã MAPC thô</td>
+<td><strong>Xong</strong></td>
 </tr>
 <tr>
 <td><strong>P1</strong></td>
-<td>Tải PDF → GitHub Release, ghi <code>pdf_url</code> vào front matter</td>
-<td>ngay</td>
+<td>Tải PDF → Releases, ghi <code>pdf_url</code></td>
+<td><strong>Xong</strong> (31 file)</td>
 </tr>
 <tr>
 <td><strong>P1</strong></td>
-<td>Bot OCR fallback (<code>ocr_pdf.py</code>) nối vào workflow</td>
-<td>ngay</td>
+<td>OCR fallback vào workflow</td>
+<td><strong>Xong</strong></td>
 </tr>
 <tr>
 <td><strong>P2</strong></td>
-<td>Đối chiếu metadata PDF vs luatvietnam trước khi ghi</td>
-<td>sau</td>
+<td>Đối chiếu metadata PDF vs luatvietnam</td>
+<td><strong>Chưa</strong></td>
 </tr>
 <tr>
 <td><strong>P2</strong></td>
-<td>TOC + nút tải PDF + breadcrumb</td>
-<td>sau</td>
+<td>TOC / breadcrumb</td>
+<td><strong>Chưa</strong></td>
 </tr>
 <tr>
 <td><strong>P3</strong></td>
-<td>Đổi URL <code>/phap-dien/</code> + redirect 301</td>
-<td>cần Sếp quyết</td>
+<td>URL <code>/phap-dien/</code> + redirect</td>
+<td><strong>Xong</strong> (meta-refresh, không 301)</td>
 </tr>
 </tbody></table>
-<h2>5. Cần Sếp quyết</h2>
+<hr>
+<h2>5. Cần Sếp quyết (đã trả lời 2026-12-18)</h2>
 <ol>
-<li><strong>Đổi URL</strong> pháp điển sang <code>/phap-dien/</code> (kèm redirect) hay giữ URL cũ +
-chỉ thêm badge? — ảnh hưởng SEO.</li>
-<li><strong>Lưu PDF</strong> ở GitHub Releases (đề xuất) hay Cloudflare R2?</li>
-<li><strong>OCR fallback</strong>: có cần chạy tự động cho văn bản chưa có text không?
-(chi phí ~8 phút/tick, chấp nhận được)</li>
-<li><strong>Mức độ can thiệp</strong>: chỉ thêm hiển thị, hay chuyển hẳn 256 trang pháp điển
-ra khỏi <code>van-ban/</code>?</li>
+<li><strong>Đổi URL</strong> pháp điển → <code>/phap-dien/</code>: <strong>Sếp quyết chuyển hẳn</strong> (đã làm).</li>
+<li><strong>Lưu PDF</strong>: <strong>GitHub Releases</strong> (đã làm).</li>
+<li><strong>OCR fallback</strong>: <strong>bật</strong> (đã làm).</li>
+<li><strong>Mức can thiệp</strong>: <strong>chuyển hẳn 256 trang</strong> ra khỏi <code>van-ban/</code> (đã làm).</li>
 </ol>
+<hr>
+<h2>6. Còn hở sau khi triển khai (đề xuất ưu tiên)</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Việc</th>
+<th>Vì sao</th>
+<th>Mức</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><code>transformPhapdien()</code> đang hạ <strong>29.723 heading</strong> <code>Điều</code> thành đoạn văn khi tiêu đề &gt;160 ký tự hoặc endsWith <code>...</code> → nên giữ heading <code>Điều</code> bất kể độ dài</td>
+<td>mất cấu trúc lớn nhất; 76.362 <code>&lt;p&gt;Điều X.Y.</code> trong HTML</td>
+<td>cao</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>hasBodyTable</code> so khớp <code>THÔNG TIN VĂN BẢN</code> phân biệt hoa/thường → <strong>20 trang trùng 2 bảng</strong></td>
+<td>sửa regex <code>/thông tin văn bản/i</code></td>
+<td>trung bình</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Key legacy <code>pdf_goc</code>/<code>nguon_pdf</code>/<code>pdf</code> không sinh nút PDF → <strong>26 file</strong></td>
+<td>thêm alias vào <code>pdfLinkBlock</code></td>
+<td>trung bình</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Field gạch nối (<code>so-hieu</code>, <code>ngay-ban-hanh</code>, <code>nguoi-ky</code>…) không nằm trong alias → <strong>42 file</strong> mất field; 21 trang không có bảng nào</td>
+<td>thêm alias + row &quot;Nguồn&quot;</td>
+<td>trung bình</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Link tương đối trong 42 trang đề mục gốc <strong>lặp thư mục</strong> → <strong>64 link gãy</strong></td>
+<td>sinh link tuyệt đối <code>/phap-dien/...</code></td>
+<td>trung bình</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Workflow **7 chỗ `</td>
+<td></td>
+<td>true<code>** che lỗi PDF/OCR/Release; </code>pdf_release_upload.py<code>luôn return 0; gate chỉ quét</code>van-ban/<code>, không quét </code>phap-dien/`</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>crawl_pdf.py</code>: 346 văn bản chưa có <code>pdf_url</code>; 15/20 lần no-pdf/mismatch do docid rác; không lưu trạng thái no-pdf</td>
+<td>đánh dấu/skip docid rác, lưu trạng thái</td>
+<td>trung bình</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Release có <strong>7 asset mồ côi</strong> (30 asset vs 23 tham chiếu)</td>
+<td>đồng bộ lại</td>
+<td>thấp</td>
+</tr>
+<tr>
+<td>9</td>
+<td>OCR fallback bỏ sót 1 STUB thật (<code>nghi-quyet-291-2026-nq-tpqh16</code>, <code>status: STUB</code>, không pdf_url)</td>
+<td>thêm PDF cho văn bản này</td>
+<td>thấp</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Ẩn <code>...</code>, link điều → văn bản gốc, TOC/breadcrumb</td>
+<td>phần plan P2/P3 còn thiếu</td>
+<td>trung bình</td>
+</tr>
+</tbody></table>
 </article>
   </div>
 </section>
