@@ -979,10 +979,11 @@
    "so_hieu_norm": "47/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dau-tu/nghi-quyet-47-2026-nq-cp-sua-doi-bo-sung-co-che-chinh-sach-cho-du-an-xay-dung-chuyen-giao-455898-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T21:42:23",
+   "output": "van-ban/dau-tu/47-2026-nq-cp.md"
   },
   {
    "docid": "",
@@ -990,40 +991,44 @@
    "so_hieu_norm": "46/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-chinh/nghi-quyet-46-2026-nq-cp-ve-chia-co-tuc-cua-tong-cong-ty-hang-hai-viet-nam-ctcp-455870-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T21:42:25",
+   "output": "van-ban/tai-chinh/46-2026-nq-cp.md"
   },
   {
    "docid": "220724",
    "so_hieu": "82/2026/TT-BNNMT",
    "so_hieu_norm": "82/2026/TTBNNMT",
    "issue_date": "17/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T21:42:26",
+   "output": "van-ban/nong-nghiep/82-2026-tt-bnnmt.md"
   },
   {
    "docid": "220719",
    "so_hieu": "443/2026/NĐ-CP",
    "so_hieu_norm": "443/2026/NDCP",
    "issue_date": "15/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T21:42:27",
+   "output": "van-ban/giao-duc/443-2026-nd-cp.md"
   },
   {
    "docid": "220729",
    "so_hieu": "94/2026/QĐ-UBND",
    "so_hieu_norm": "94/2026/QDUBND",
    "issue_date": "11/12/2026",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T21:42:29",
+   "output": "van-ban/co-cau-to-chuc/94-2026-qd-ubnd.md"
   },
   {
    "docid": "",
