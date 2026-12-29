@@ -859,10 +859,11 @@
    "so_hieu_norm": "52/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-52-2026-qh16-cho-thoi-nhiem-vu-dai-bieu-quoc-hoi-ong-ho-sy-hung-458348-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T05:45:17",
+   "output": "van-ban/hanh-chinh/52-2026-qh16.md"
   },
   {
    "docid": "",
@@ -870,10 +871,11 @@
    "so_hieu_norm": "55/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/hanh-chinh/nghi-quyet-55-2026-qh16-ve-chat-van-tai-ky-hop-thu-2-quoc-hoi-khoa-xvi-hieu-luc-tu-05-01-2027-458206-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T05:45:19",
+   "output": "van-ban/hanh-chinh/55-2026-qh16.md"
   },
   {
    "docid": "",
@@ -881,10 +883,11 @@
    "so_hieu_norm": "47/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/chinh-sach/nghi-quyet-47-2026-qh16-ke-hoach-phat-trien-kinh-te-xa-hoi-nam-2027-cua-quoc-hoi-458205-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T05:45:20",
+   "output": "van-ban/chua-phan-loai/47-2026-qh16.md"
   },
   {
    "docid": "",
@@ -892,10 +895,11 @@
    "so_hieu_norm": "62/2026/QH16",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/dia-gioi-hanh-chinh/nghi-quyet-62-2026-qh16-dieu-chinh-dia-gioi-hanh-chinh-ha-noi-va-phu-tho-458089-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T05:45:21",
+   "output": "van-ban/chua-phan-loai/62-2026-qh16.md"
   },
   {
    "docid": "",
@@ -903,10 +907,11 @@
    "so_hieu_norm": "53/2026/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/an-ninh-trat-tu/quyet-dinh-53-2026-qd-ttg-thu-tuong-chinh-phu-457613-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-29T05:45:23",
+   "output": "van-ban/chinh-phu/53-2026-qd-ttg.md"
   },
   {
    "docid": "",
@@ -1010,6 +1015,561 @@
    "so_hieu": "94/2026/QĐ-UBND",
    "so_hieu_norm": "94/2026/QDUBND",
    "issue_date": "11/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "38/2026/NQ-HDND",
+   "so_hieu_norm": "38/2026/NQHDND",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/tai-chinh/nghi-quyet-38-2026-nq-hdnd-phan-cap-nguon-thu-ngan-sach-nghe-an-462450-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "51/2026/NQ-CP",
+   "so_hieu_norm": "51/2026/NQCP",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/thue/nghi-quyet-51-2026-nq-cp-ve-chinh-sach-dac-thu-quan-ly-thue-462260-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "58/2026/QD-TTG",
+   "so_hieu_norm": "58/2026/QDTTG",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-58-2026-qd-ttg-sua-doi-quy-che-xu-ly-no-rui-ro-462232-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "50/2026/NQ-CP",
+   "so_hieu_norm": "50/2026/NQCP",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/y-te/nghi-quyet-50-2026-nq-cp-sua-doi-nghi-quyet-26-2026-nq-cp-461934-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "57/2026/QD-TTG",
+   "so_hieu_norm": "57/2026/QDTTG",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/nong-nghiep/quyet-dinh-57-2026-qd-ttg-tieu-chi-ho-gia-dinh-nong-nghiep-2027-2030-461533-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220896",
+   "so_hieu": "82/2026/TT-BCT",
+   "so_hieu_norm": "82/2026/TTBCT",
+   "issue_date": "26/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220879",
+   "so_hieu": "457/2026/NĐ-CP",
+   "so_hieu_norm": "457/2026/NDCP",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220884",
+   "so_hieu": "455/2026/NĐ-CP",
+   "so_hieu_norm": "455/2026/NDCP",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220878",
+   "so_hieu": "453/2026/NĐ-CP",
+   "so_hieu_norm": "453/2026/NDCP",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220898",
+   "so_hieu": "187/2026/TT-BTC",
+   "so_hieu_norm": "187/2026/TTBTC",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220895",
+   "so_hieu": "79/2026/TT-BKHCN",
+   "so_hieu_norm": "79/2026/TTBKHCN",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220886",
+   "so_hieu": "66/2026/TT-BYT",
+   "so_hieu_norm": "66/2026/TTBYT",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220872",
+   "so_hieu": "65/2026/TT-BYT",
+   "so_hieu_norm": "65/2026/TTBYT",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220882",
+   "so_hieu": "51/2026/NQ-CP",
+   "so_hieu_norm": "51/2026/NQCP",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220850",
+   "so_hieu": "117/2026/TT-BGDĐT",
+   "so_hieu_norm": "117/2026/TTBGDDT",
+   "issue_date": "24/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220894",
+   "so_hieu": "78/2026/TT-BKHCN",
+   "so_hieu_norm": "78/2026/TTBKHCN",
+   "issue_date": "24/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220852",
+   "so_hieu": "64/2026/TT-BYT",
+   "so_hieu_norm": "64/2026/TTBYT",
+   "issue_date": "24/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220845",
+   "so_hieu": "63/2026/TT-BYT",
+   "so_hieu_norm": "63/2026/TTBYT",
+   "issue_date": "24/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220870",
+   "so_hieu": "58/2026/QĐ-TTg",
+   "so_hieu_norm": "58/2026/QDTTG",
+   "issue_date": "24/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220833",
+   "so_hieu": "452/2026/NĐ-CP",
+   "so_hieu_norm": "452/2026/NDCP",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220844",
+   "so_hieu": "184/2026/TT-BTC",
+   "so_hieu_norm": "184/2026/TTBTC",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220843",
+   "so_hieu": "183/2026/TT-BTC",
+   "so_hieu_norm": "183/2026/TTBTC",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220839",
+   "so_hieu": "77/2026/TT-BKHCN",
+   "so_hieu_norm": "77/2026/TTBKHCN",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220847",
+   "so_hieu": "62/2026/TT-NHNN",
+   "so_hieu_norm": "62/2026/TTNHNN",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220836",
+   "so_hieu": "16/2026/TT-BNG",
+   "so_hieu_norm": "16/2026/TTBNG",
+   "issue_date": "23/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220795",
+   "so_hieu": "451/2026/NĐ-CP",
+   "so_hieu_norm": "451/2026/NDCP",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220798",
+   "so_hieu": "450/2026/NĐ-CP",
+   "so_hieu_norm": "450/2026/NDCP",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220819",
+   "so_hieu": "449/2026/NĐ-CP",
+   "so_hieu_norm": "449/2026/NDCP",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220864",
+   "so_hieu": "234/2026/TT-BQP",
+   "so_hieu_norm": "234/2026/TTBQP",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220809",
+   "so_hieu": "194/2026/TT-BCA",
+   "so_hieu_norm": "194/2026/TTBCA",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220804",
+   "so_hieu": "172/2026/QĐ-UBND",
+   "so_hieu_norm": "172/2026/QDUBND",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220841",
+   "so_hieu": "116/2026/TT-BGDĐT",
+   "so_hieu_norm": "116/2026/TTBGDDT",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220840",
+   "so_hieu": "115/2026/TT-BGDĐT",
+   "so_hieu_norm": "115/2026/TTBGDDT",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220821",
+   "so_hieu": "114/2026/TT-BGDĐT",
+   "so_hieu_norm": "114/2026/TTBGDDT",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220820",
+   "so_hieu": "113/2026/TT-BGDĐT",
+   "so_hieu_norm": "113/2026/TTBGDDT",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220849",
+   "so_hieu": "91/2026/TT-BXD",
+   "so_hieu_norm": "91/2026/TTBXD",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220838",
+   "so_hieu": "76/2026/TT-BKHCN",
+   "so_hieu_norm": "76/2026/TTBKHCN",
+   "issue_date": "22/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220842",
+   "so_hieu": "182/2026/TT-BTC",
+   "so_hieu_norm": "182/2026/TTBTC",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220803",
+   "so_hieu": "113/2026/QĐ-UBND",
+   "so_hieu_norm": "113/2026/QDUBND",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220766",
+   "so_hieu": "89/2026/TT-BNNMT",
+   "so_hieu_norm": "89/2026/TTBNNMT",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220765",
+   "so_hieu": "88/2026/TT-BNNMT",
+   "so_hieu_norm": "88/2026/TTBNNMT",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220762",
+   "so_hieu": "87/2026/TT-BNNMT",
+   "so_hieu_norm": "87/2026/TTBNNMT",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220807",
+   "so_hieu": "61/2026/TT-NHNN",
+   "so_hieu_norm": "61/2026/TTNHNN",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220818",
+   "so_hieu": "50/2026/NQ-CP",
+   "so_hieu_norm": "50/2026/NQCP",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220846",
+   "so_hieu": "15/2026/TT-BNG",
+   "so_hieu_norm": "15/2026/TTBNG",
+   "issue_date": "21/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220799",
+   "so_hieu": "97/2026/QĐ-UBND",
+   "so_hieu_norm": "97/2026/QDUBND",
+   "issue_date": "20/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220914",
+   "so_hieu": "22/2026/TT-BTP",
+   "so_hieu_norm": "22/2026/TTBTP",
+   "issue_date": "20/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220746",
+   "so_hieu": "57/2026/QĐ-TTg",
+   "so_hieu_norm": "57/2026/QDTTG",
+   "issue_date": "19/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220805",
+   "so_hieu": "448/2026/NĐ-CP",
+   "so_hieu_norm": "448/2026/NDCP",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220730",
+   "so_hieu": "447/2026/NĐ-CP",
+   "so_hieu_norm": "447/2026/NDCP",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220797",
+   "so_hieu": "446/2026/NĐ-CP",
+   "so_hieu_norm": "446/2026/NDCP",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220731",
+   "so_hieu": "445/2026/NĐ-CP",
+   "so_hieu_norm": "445/2026/NDCP",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220759",
+   "so_hieu": "231/2026/TT-BQP",
+   "so_hieu_norm": "231/2026/TTBQP",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220743",
+   "so_hieu": "181/2026/TT-BTC",
+   "so_hieu_norm": "181/2026/TTBTC",
+   "issue_date": "18/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220742",
+   "so_hieu": "180/2026/TT-BTC",
+   "so_hieu_norm": "180/2026/TTBTC",
+   "issue_date": "18/12/2026",
    "stage": "discover",
    "status": "queued",
    "attempts": 0,
