@@ -1036,10 +1036,11 @@
    "so_hieu_norm": "38/2026/NQHDND",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-chinh/nghi-quyet-38-2026-nq-hdnd-phan-cap-nguon-thu-ngan-sach-nghe-an-462450-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-30T04:45:48",
+   "output": "van-ban/tai-chinh/38-2026-nq-hdnd.md"
   },
   {
    "docid": "",
@@ -1047,10 +1048,11 @@
    "so_hieu_norm": "51/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/thue/nghi-quyet-51-2026-nq-cp-ve-chinh-sach-dac-thu-quan-ly-thue-462260-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-30T04:45:50",
+   "output": "van-ban/thue/51-2026-nq-cp.md"
   },
   {
    "docid": "",
@@ -1058,10 +1060,11 @@
    "so_hieu_norm": "58/2026/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/tai-chinh/quyet-dinh-58-2026-qd-ttg-sua-doi-quy-che-xu-ly-no-rui-ro-462232-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-30T04:45:51",
+   "output": "van-ban/tai-chinh/58-2026-qd-ttg.md"
   },
   {
    "docid": "",
@@ -1069,10 +1072,11 @@
    "so_hieu_norm": "50/2026/NQCP",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/y-te/nghi-quyet-50-2026-nq-cp-sua-doi-nghi-quyet-26-2026-nq-cp-461934-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-30T04:45:53",
+   "output": "van-ban/y-te/50-2026-nq-cp.md"
   },
   {
    "docid": "",
@@ -1080,10 +1084,11 @@
    "so_hieu_norm": "57/2026/QDTTG",
    "issue_date": "",
    "nguon_url": "https://luatvietnam.vn/nong-nghiep/quyet-dinh-57-2026-qd-ttg-tieu-chi-ho-gia-dinh-nong-nghiep-2027-2030-461533-d1.html",
-   "stage": "discover",
+   "stage": "gate",
    "status": "queued",
    "attempts": 0,
-   "last_crawl": null
+   "last_crawl": "2026-12-30T04:45:54",
+   "output": "van-ban/nong-nghiep/57-2026-qd-ttg.md"
   },
   {
    "docid": "220896",
@@ -1701,6 +1706,117 @@
    "so_hieu": "92/2026/TT-BXD",
    "so_hieu_norm": "92/2026/TTBXD",
    "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "",
+   "so_hieu": "170/2002/QD-TTG",
+   "so_hieu_norm": "170/2002/QDTTG",
+   "issue_date": "",
+   "nguon_url": "https://luatvietnam.vn/tai-nguyen/quyet-dinh-170-2002-qd-ttg-chuyen-khu-bao-ton-bu-gia-map-462722-d1.html",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220939",
+   "so_hieu": "461/2026/NĐ-CP",
+   "so_hieu_norm": "461/2026/NDCP",
+   "issue_date": "29/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220955",
+   "so_hieu": "194/2026/TT-BTC",
+   "so_hieu_norm": "194/2026/TTBTC",
+   "issue_date": "29/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220948",
+   "so_hieu": "37/2026/TT-BNV",
+   "so_hieu_norm": "37/2026/TTBNV",
+   "issue_date": "29/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220947",
+   "so_hieu": "36/2026/TT-BNV",
+   "so_hieu_norm": "36/2026/TTBNV",
+   "issue_date": "29/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220954",
+   "so_hieu": "192/2026/TT-BTC",
+   "so_hieu_norm": "192/2026/TTBTC",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220953",
+   "so_hieu": "190/2026/TT-BTC",
+   "so_hieu_norm": "190/2026/TTBTC",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220957",
+   "so_hieu": "186/2026/TT-BTC",
+   "so_hieu_norm": "186/2026/TTBTC",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220938",
+   "so_hieu": "106/2026/QĐ-UBND",
+   "so_hieu_norm": "106/2026/QDUBND",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220949",
+   "so_hieu": "63/2026/TT-NHNN",
+   "so_hieu_norm": "63/2026/TTNHNN",
+   "issue_date": "25/12/2026",
+   "stage": "discover",
+   "status": "queued",
+   "attempts": 0,
+   "last_crawl": null
+  },
+  {
+   "docid": "220952",
+   "so_hieu": "185/2026/TT-BTC",
+   "so_hieu_norm": "185/2026/TTBTC",
+   "issue_date": "24/12/2026",
    "stage": "discover",
    "status": "queued",
    "attempts": 0,
